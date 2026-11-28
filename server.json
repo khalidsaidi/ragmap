@@ -3,22 +3,37 @@
   "name": "io.github.khalidsaidi/ragmap",
   "title": "RAGMap",
   "description": "Find a retrieval MCP server that works today: a daily-checked list of servers that search knowledge.",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "repository": {
     "id": "1153981814",
     "url": "https://github.com/khalidsaidi/ragmap",
     "source": "github"
   },
-  "websiteUrl": "https://github.com/khalidsaidi/ragmap",
+  "websiteUrl": "https://ragmap.xyz",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@khalidsaidi/ragmap-mcp",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
       }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ragmap.xyz/mcp"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://ragmap.xyz/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
     }
   ]
 }

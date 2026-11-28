@@ -9,3 +9,7 @@ node_modules/
 dist/
 *.log
 .DS_Store
+
+# Vercel
+.vercel
+public/servers.json

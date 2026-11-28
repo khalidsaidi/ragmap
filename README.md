@@ -4,18 +4,18 @@ Find a retrieval MCP server that works today.
 
 RAGMap is a list of remote MCP servers that search a body of knowledge: the web, documentation, papers, laws, a domain. Every day it takes the [official MCP Registry](https://registry.modelcontextprotocol.io), connects to each candidate server with no API key, lists its tools, and keeps only the ones that answer and really do retrieval.
 
-Use it as an MCP server so your agent can ask "who knows about X?", or just read the list below.
+Use it as an MCP server so your agent can ask "who knows about X?", search it at [ragmap.xyz](https://ragmap.xyz), or just read the list below.
 
 ## Use it from an agent
 
-```bash
-npx -y @khalidsaidi/ragmap-mcp@latest
-```
+Hosted, no install or sign-in: `https://ragmap.xyz/mcp` (streamable HTTP).
+
+Claude (web and desktop): Settings → Connectors → Add custom connector, URL `https://ragmap.xyz/mcp`.
 
 Claude Code:
 
 ```bash
-claude mcp add ragmap -- npx -y @khalidsaidi/ragmap-mcp@latest
+claude mcp add --transport http ragmap https://ragmap.xyz/mcp
 ```
 
 Any MCP client:
@@ -23,9 +23,15 @@ Any MCP client:
 ```json
 {
   "mcpServers": {
-    "ragmap": { "command": "npx", "args": ["-y", "@khalidsaidi/ragmap-mcp@latest"] }
+    "ragmap": { "type": "http", "url": "https://ragmap.xyz/mcp" }
   }
 }
+```
+
+Or run it locally over stdio:
+
+```bash
+npx -y @khalidsaidi/ragmap-mcp@latest
 ```
 
 Tools:

@@ -1,7 +1,7 @@
 {
   "name": "@khalidsaidi/ragmap-mcp",
-  "version": "2.0.0",
-  "description": "Find a retrieval MCP server that works today. A daily-checked list of remote MCP servers that search a body of knowledge, served as a local stdio MCP server.",
+  "version": "2.1.0",
+  "description": "Find a retrieval MCP server that works today. A daily-checked list of remote MCP servers that search a body of knowledge, as a local stdio MCP server or hosted at ragmap.xyz/mcp.",
   "keywords": [
     "mcp",
     "model-context-protocol",
@@ -15,7 +15,7 @@
     "agents"
   ],
   "license": "MIT",
-  "homepage": "https://github.com/khalidsaidi/ragmap#readme",
+  "homepage": "https://ragmap.xyz",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/khalidsaidi/ragmap.git"

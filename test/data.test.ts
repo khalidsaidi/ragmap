@@ -73,3 +73,23 @@ test('bundled data file is valid', async () => {
     assert.ok(s.name && s.url.startsWith('https://') && s.knowledge, s.name);
   }
 });
+
+test('tools are annotated read-only and the server has instructions', async () => {
+  const { createServer } = await import('../src/tools.ts');
+  const { Client } = await import('@modelcontextprotocol/sdk/client/index.js');
+  const { InMemoryTransport } = await import('@modelcontextprotocol/sdk/inMemory.js');
+  const [a, b] = InMemoryTransport.createLinkedPair();
+  const client = new Client({ name: 'test', version: '0' });
+  await Promise.all([createServer().connect(a), client.connect(b)]);
+  const { tools } = await client.listTools();
+  assert.deepEqual(tools.map((t) => t.name).sort(), ['ragmap_find', 'ragmap_get', 'ragmap_install']);
+  for (const t of tools) {
+    assert.ok(t.title && t.annotations?.title, t.name);
+    assert.equal(t.annotations?.readOnlyHint, true);
+    assert.equal(t.annotations?.destructiveHint, false);
+    assert.equal(t.annotations?.idempotentHint, true);
+    assert.equal(t.annotations?.openWorldHint, false);
+  }
+  assert.match(client.getInstructions() ?? '', /third parties/);
+  await client.close();
+});

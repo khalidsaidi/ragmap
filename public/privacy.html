@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAGMap privacy</title>
+<meta name="description" content="What the RAGMap website and MCP server receive and keep.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+<header><img src="/icon.png" alt=""><a href="/">RAGMap</a></header>
+<h1>Privacy</h1>
+<p class="lead">Short version: RAGMap has no accounts, no cookies and no analytics, and it does not store what you ask it.</p>
+
+<h2>The MCP server (ragmap.xyz/mcp)</h2>
+<p>When an AI client calls RAGMap, the server receives the MCP request: the tool name and its arguments, such as the words you search for in <code>ragmap_find</code> or a server name in <code>ragmap_get</code>. It also receives what every web request carries: your IP address, user agent and HTTP headers.</p>
+<p>RAGMap uses the request only to answer it. The code does not write requests, arguments or IP addresses to a database, a file or its logs, and it sends nothing about you to anyone. To answer, it reads RAGMap's own public list from GitHub; that read contains nothing from your request.</p>
+
+<h2>The website</h2>
+<p>The site is static. Search on this page runs in your browser against a list downloaded from this site. There are no cookies, no tracking scripts, no analytics and no third-party fonts or embeds.</p>
+
+<h2>Hosting</h2>
+<p>RAGMap is hosted on <a href="https://vercel.com">Vercel</a>. Like any host, Vercel processes request metadata (IP address, time, path, user agent, status) to serve and protect the site, and keeps platform logs for a limited time under its own <a href="https://vercel.com/legal/privacy-policy">privacy policy</a>. RAGMap does not add Vercel Analytics or Speed Insights.</p>
+
+<h2>The servers RAGMap lists</h2>
+<p>Servers in the list are run by third parties. If you connect to one, what you send it is governed by that server's own policies, not this one.</p>
+
+<h2>Contact</h2>
+<p>Questions: open an issue at <a href="https://github.com/khalidsaidi/ragmap/issues">github.com/khalidsaidi/ragmap/issues</a>.</p>
+<p class="meta">Last updated 2026-11-28.</p>
+<footer>
+<a href="/">Home</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a><a href="https://github.com/khalidsaidi/ragmap">GitHub</a>
+</footer>
+</main>
+</body>
+</html>

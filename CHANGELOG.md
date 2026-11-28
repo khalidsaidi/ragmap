@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.1.0 - 2026-11-28
+- Hosted MCP endpoint at `https://ragmap.xyz/mcp` (streamable HTTP, stateless, no sign-in), from the same code as the npm package.
+- Website at ragmap.xyz: search the list, setup, privacy, terms and support pages.
+- Tools carry annotations (read-only, not destructive, idempotent, closed world) and the server has instructions.
+- The MCP Registry entry lists the remote next to the npm package.
+
 ## v2.0.0 - 2026-10-31
 Rewritten from scratch. The hosted API, database and web pages are gone.
 
