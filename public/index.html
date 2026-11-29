@@ -72,11 +72,11 @@
   let timer;
   q.addEventListener('input', () => {
     render();
-    // One search event per pause in typing, with how many servers matched.
+    // One search event per pause in typing: how many servers matched, never the words typed.
     clearTimeout(timer);
     timer = setTimeout(() => {
       const term = q.value.trim();
-      if (term.length > 1 && window.ragmapTrack) window.ragmapTrack('search', { search_term: term.slice(0, 100), results: meta.dataset.count });
+      if (term.length > 1 && window.ragmapTrack) window.ragmapTrack('search', { results: Number(meta.dataset.count) });
     }, 1200);
   });
 })();

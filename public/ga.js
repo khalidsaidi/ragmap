@@ -28,16 +28,16 @@ if (location.hostname !== 'ragmap.xyz') window['ga-disable-G-3XT8QRSQCL'] = true
     var a = e.target && e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     var url; try { url = new URL(a.getAttribute('href'), location.href); } catch (err) { return; }
-    if (url.host !== location.host) send('outbound_click', { link_domain: url.host, link_url: url.href.slice(0, 100), method: where(a) });
+    if (url.host !== location.host) send('outbound_click', { link_domain: url.host, method: where(a) });
     else if (a.closest('footer') || a.closest('header')) send('nav_click', { cta: (a.textContent || '').trim().slice(0, 50) });
   });
 
   // Copying a setup command or a server URL is the main thing people come here to do.
+  // Only where on the page it happened is sent, never the copied text.
   document.addEventListener('copy', function () {
     var sel = window.getSelection && window.getSelection();
     var node = sel && sel.anchorNode;
     var el = node && (node.nodeType === 1 ? node : node.parentElement);
-    var text = sel ? String(sel).trim() : '';
-    send('copy_text', { method: el ? where(el) : 'body', copied: text.slice(0, 100) });
+    send('copy_text', { method: el ? where(el) : 'body' });
   });
 })();

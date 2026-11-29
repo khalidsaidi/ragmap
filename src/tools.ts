@@ -23,6 +23,23 @@ function json(value: unknown) {
   return { content: [{ type: 'text' as const, text: JSON.stringify(value, null, 2) }] };
 }
 
+// What a tool call did, without its arguments. The hosted endpoint counts these; the npm package doesn't.
+export type ToolCall = { tool: string; outcome: 'ok' | 'no_match' | 'not_found' | 'error'; results?: number };
+type Report = (call: ToolCall) => void;
+
+function counted<A>(report: Report | undefined, tool: string, run: (args: A) => Promise<{ result: ReturnType<typeof json>; outcome: ToolCall['outcome']; results?: number }>) {
+  return async (args: A) => {
+    try {
+      const { result, outcome, results } = await run(args);
+      report?.({ tool, outcome, results });
+      return result;
+    } catch (err) {
+      report?.({ tool, outcome: 'error' });
+      throw err;
+    }
+  };
+}
+
 // The tools only read RAGMap's own list.
 function readOnly(title: string) {
   return { title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
@@ -36,7 +53,8 @@ const INSTRUCTIONS =
   'parties. RAGMap checks only that they answered with no key and do retrieval; it does not review their content, ' +
   'accuracy, privacy or safety.';
 
-export function createServer(): McpServer {
+export function createServer(opts: { onToolCall?: Report } = {}): McpServer {
+  const report = opts.onToolCall;
   const server = new McpServer(
     {
       name: 'ragmap',
@@ -62,16 +80,17 @@ export function createServer(): McpServer {
       },
       annotations: readOnly('Find knowledge servers')
     },
-    async ({ need, limit }) => {
+    counted(report, 'ragmap_find', async ({ need, limit }: { need?: string; limit?: number }) => {
       const data = await catalog();
       const results = findServers(data, need, limit ?? 10);
-      return json({
+      const result = json({
         checkedAt: data.generatedAt,
         count: results.length,
         servers: results.map((s) => ({ name: s.name, knowledge: s.knowledge, topics: s.topics, url: s.url, tools: s.tools, lastOk: s.lastOk })),
         ...(results.length ? {} : { hint: 'No match. Try broader words, or call with no need to see every server.' })
       });
-    }
+      return { result, outcome: results.length ? 'ok' : 'no_match', results: results.length };
+    })
   );
 
   server.registerTool(
@@ -82,10 +101,10 @@ export function createServer(): McpServer {
       inputSchema: { name: z.string() },
       annotations: readOnly('Get a server')
     },
-    async ({ name }) => {
+    counted(report, 'ragmap_get', async ({ name }: { name: string }) => {
       const found = getServer(await catalog(), name);
-      return found ? json(found) : json({ error: `Not in the list: ${name}` });
-    }
+      return found ? { result: json(found), outcome: 'ok' } : { result: json({ error: `Not in the list: ${name}` }), outcome: 'not_found' };
+    })
   );
 
   server.registerTool(
@@ -96,10 +115,12 @@ export function createServer(): McpServer {
       inputSchema: { name: z.string() },
       annotations: readOnly('Get connection config')
     },
-    async ({ name }) => {
+    counted(report, 'ragmap_install', async ({ name }: { name: string }) => {
       const found = getServer(await catalog(), name);
-      return found ? json({ name: found.name, url: found.url, ...installConfig(found) }) : json({ error: `Not in the list: ${name}` });
-    }
+      return found
+        ? { result: json({ name: found.name, url: found.url, ...installConfig(found) }), outcome: 'ok' }
+        : { result: json({ error: `Not in the list: ${name}` }), outcome: 'not_found' };
+    })
   );
 
   return server;

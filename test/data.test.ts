@@ -93,3 +93,23 @@ test('tools are annotated read-only and the server has instructions', async () =
   assert.match(client.getInstructions() ?? '', /third parties/);
   await client.close();
 });
+
+test('each tool call reports its tool and outcome, never its arguments', async () => {
+  const { createServer } = await import('../src/tools.ts');
+  const { Client } = await import('@modelcontextprotocol/sdk/client/index.js');
+  const { InMemoryTransport } = await import('@modelcontextprotocol/sdk/inMemory.js');
+  const calls: unknown[] = [];
+  const [a, b] = InMemoryTransport.createLinkedPair();
+  const client = new Client({ name: 'test', version: '0' });
+  await Promise.all([createServer({ onToolCall: (c) => calls.push(c) }).connect(a), client.connect(b)]);
+  await client.callTool({ name: 'ragmap_find', arguments: { need: 'qxzqvwk', limit: 3 } });
+  await client.callTool({ name: 'ragmap_get', arguments: { name: 'no.such/server' } });
+  const { servers } = (await import('../data/servers.json', { with: { type: 'json' } })).default as Catalog;
+  await client.callTool({ name: 'ragmap_install', arguments: { name: servers[0].name } });
+  assert.deepEqual(calls, [
+    { tool: 'ragmap_find', outcome: 'no_match', results: 0 },
+    { tool: 'ragmap_get', outcome: 'not_found', results: undefined },
+    { tool: 'ragmap_install', outcome: 'ok', results: undefined }
+  ]);
+  await client.close();
+});
