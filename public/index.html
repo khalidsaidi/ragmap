@@ -8,6 +8,8 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XT8QRSQCL"></script>
+<script src="/ga.js"></script>
 </head>
 <body>
 <main>
@@ -54,6 +56,7 @@
     const list = query.length
       ? servers.map((s) => [s, score(s, query)]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).map(([s]) => s)
       : servers;
+    meta.dataset.count = query.length ? list.length : servers.length;
     meta.textContent = query.length
       ? `${list.length} of ${servers.length} servers match. Checked ${checked}.`
       : `${servers.length} servers, checked ${checked}. Showing the first 50.`;
@@ -66,7 +69,16 @@
   fetch('/servers.json').then((r) => r.json()).then((d) => {
     servers = d.servers; checked = d.generatedAt.slice(0, 10); render();
   }).catch(() => { meta.textContent = 'Could not load the list. It is also on GitHub: github.com/khalidsaidi/ragmap'; });
-  q.addEventListener('input', render);
+  let timer;
+  q.addEventListener('input', () => {
+    render();
+    // One search event per pause in typing, with how many servers matched.
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const term = q.value.trim();
+      if (term.length > 1 && window.ragmapTrack) window.ragmapTrack('search', { search_term: term.slice(0, 100), results: meta.dataset.count });
+    }, 1200);
+  });
 })();
 </script>
 <footer>
