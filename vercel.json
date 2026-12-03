@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "npm run build && cp data/servers.json public/servers.json",
+  "buildCommand": "npm run build && cp data/servers.json public/servers.json && node scripts/stamp-assets.mjs",
   "outputDirectory": "public",
   "cleanUrls": true,
   "rewrites": [
@@ -15,5 +15,16 @@
       "maxDuration": 30,
       "includeFiles": "data/servers.json"
     }
-  }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Origin-Trial",
+          "value": "AnnSqGy2IgWbXTLWwdPEdw2q4IPPvbEjAI1zuPR1UC87MFu3qnMqXd5dZJmNBSrh2CSaUkLhPX3f+7g9RNl2MAEAAABdeyJvcmlnaW4iOiJodHRwczovL3JhZ21hcC54eXo6NDQzIiwiZmVhdHVyZSI6IldlYk1DUCIsImV4cGlyeSI6MTgwNjM2NDgwMCwiaXNTdWJkb21haW4iOnRydWV9"
+        }
+      ]
+    }
+  ]
 }

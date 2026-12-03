@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- Website: ragmap_find, ragmap_get and ragmap_install registered with WebMCP for in-browser agents, served with Chrome's WebMCP origin-trial token (expires 2027-03-29).
+- Website: Google Analytics (visits, searches without the words) and tool-call counts from the hosted endpoint.
+
 ## v2.1.0 - 2026-11-28
 - Hosted MCP endpoint at `https://ragmap.xyz/mcp` (streamable HTTP, stateless, no sign-in), from the same code as the npm package.
 - Website at ragmap.xyz: search the list, setup, privacy, terms and support pages.

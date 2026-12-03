@@ -42,6 +42,10 @@ Tools:
 
 The package reads the latest list from this repo and falls back to the copy it ships with when offline.
 
+## In the browser (WebMCP)
+
+The website registers the same three tools with [WebMCP](https://webmachinelearning.github.io/webmcp/) (`public/webmcp.js`), so an agent working inside the browser can call them on ragmap.xyz without connecting a server. They read the site's own `servers.json`, are read-only, and are marked as returning third-party text. Chrome turns WebMCP on for real users through an origin trial: the token is served as an `Origin-Trial` header from `vercel.json`. **The token expires on 2027-03-29**; renew it at developer.chrome.com/origintrials (registration "WebMCP", origin https://ragmap.xyz, all subdomains) and replace the header value before then.
+
 ## How a server gets listed
 
 1. It is in the official MCP Registry with a streamable HTTP endpoint that needs no key.

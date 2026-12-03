@@ -113,3 +113,40 @@ test('each tool call reports its tool and outcome, never its arguments', async (
   ]);
   await client.close();
 });
+
+test('webmcp.js registers the three tools within Chrome limits and answers from servers.json', async () => {
+  const vm = await import('node:vm');
+  const src = await fs.readFile(new URL('../public/webmcp.js', import.meta.url), 'utf8');
+  const data = await fs.readFile(new URL('../data/servers.json', import.meta.url), 'utf8');
+  const tools: any[] = [];
+  const context = {
+    document: { modelContext: { registerTool: (t: any) => { tools.push(t); } } },
+    fetch: async (url: string) => {
+      assert.equal(url, '/servers.json');
+      return { ok: true, json: async () => JSON.parse(data) };
+    }
+  };
+  vm.runInNewContext(src, context);
+  assert.deepEqual(tools.map((t) => t.name), ['ragmap_find', 'ragmap_get', 'ragmap_install']);
+  for (const t of tools) {
+    assert.ok(t.name.length <= 30 && t.description.length <= 500, t.name);
+    for (const p of Object.values<any>(t.inputSchema.properties)) assert.ok(p.description.length <= 150);
+    assert.deepEqual({ ...t.annotations }, { readOnlyHint: true, untrustedContentHint: true, consequentialHint: false });
+  }
+  const [find, get, install] = tools;
+  const first = (JSON.parse(data) as Catalog).servers[0];
+  const found = await find.execute(JSON.stringify({ need: 'pubmed', limit: 3 })); // older Chrome passes a JSON string
+  assert.match(found, /3 server\(s\)/);
+  assert.ok(found.length <= 1450);
+  assert.match(await find.execute({ need: 'qxzqvwk' }), /No server matches/);
+  assert.match(await get.execute({ name: first.name }), new RegExp(`URL: ${first.url.replace(/[.?]/g, '\\$&')}`));
+  assert.match(await get.execute({ name: 'no.such/server' }), /Not in the RAGMap list/);
+  assert.match(await install.execute({ name: first.name }), /claude mcp add --transport http /);
+});
+
+test('webmcp.js does nothing without WebMCP', async () => {
+  const vm = await import('node:vm');
+  const src = await fs.readFile(new URL('../public/webmcp.js', import.meta.url), 'utf8');
+  vm.runInNewContext(src, { document: {}, navigator: {} });
+  vm.runInNewContext(src, {});
+});
