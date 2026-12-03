@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RAGMap support</title>
-<meta name="description" content="Get help with RAGMap.">
+<title>RAGMap Support: Connect the MCP Server or Fix a Listing</title>
+<meta name="description" content="Connect RAGMap in Claude, Claude Code or any MCP client, use its WebMCP tools in Chrome, fix an HTTP 406, or report a missing or wrong MCP server listing.">
+<link rel="canonical" href="https://ragmap.xyz/support">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ContactPage", "name": "RAGMap support", "url": "https://ragmap.xyz/support", "dateModified": "2026-12-03", "about": {"@type": "SoftwareApplication", "name": "RAGMap", "url": "https://ragmap.xyz/"}}</script>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
@@ -31,7 +33,16 @@
 <p>Open an issue with the server's registry name and what is wrong.</p>
 
 <h2>Connect RAGMap</h2>
-<p>MCP endpoint: <code>https://ragmap.xyz/mcp</code> (streamable HTTP, no sign-in). See the <a href="/">home page</a> for setup.</p>
+<p>MCP endpoint: <code>https://ragmap.xyz/mcp</code> (streamable HTTP, no sign-in). See the <a href="/">home page</a> for setup. RAGMap is listed here:</p>
+<ul>
+  <li><a href="https://claude.ai/directory/connectors/ragmap">Claude connector directory</a>: add RAGMap in Claude with one click, no sign-in.</li>
+  <li><a href="https://www.npmjs.com/package/@khalidsaidi/ragmap-mcp">npm package</a> <code>@khalidsaidi/ragmap-mcp</code>: run it locally with <code>npx</code>.</li>
+  <li><a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.khalidsaidi/ragmap">Official MCP Registry</a>: <code>io.github.khalidsaidi/ragmap</code>.</li>
+</ul>
+
+<h2>Works with WebMCP in Chrome</h2>
+<p>On <a href="/">ragmap.xyz</a>, an agent inside Chrome can call <code>ragmap_find</code> (find servers for a topic), <code>ragmap_get</code> (one server by name) and <code>ragmap_install</code> (config to connect it) through WebMCP. All three are read-only. Script: <a href="https://github.com/khalidsaidi/ragmap/blob/main/public/webmcp.js">public/webmcp.js</a>.</p>
+<p class="meta">Updated 2026-12-03.</p>
 <footer>
 <a href="/">Home</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a><a href="https://github.com/khalidsaidi/ragmap">GitHub</a>
 </footer>

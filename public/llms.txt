@@ -1,0 +1,18 @@
+# RAGMap
+
+> A daily-checked list of remote MCP servers that search a body of knowledge (docs, papers, laws, the web, a product or a topic). Each listed server is in the official MCP Registry, answered an MCP connection with no API key, has a search tool, and Claude confirmed its main job is free retrieval.
+
+- [Home: search the list](https://ragmap.xyz/): find an MCP server for a topic and get the config to connect it.
+- [Support](https://ragmap.xyz/support): connect RAGMap, fix an HTTP 406 (send Accept: application/json, text/event-stream), report a listing.
+- [Privacy](https://ragmap.xyz/privacy): what the site and MCP server receive and keep.
+- [Terms](https://ragmap.xyz/terms)
+- [The list as JSON](https://ragmap.xyz/servers.json): every listed server, rebuilt daily.
+
+## Use it from an agent
+
+- MCP endpoint: https://ragmap.xyz/mcp (streamable HTTP, no sign-in). Tools: ragmap_find, ragmap_get, ragmap_install, all read-only.
+- WebMCP tools (in-browser agents, Chrome): ragmap_find, ragmap_get, ragmap_install, on https://ragmap.xyz/
+- Claude connector: https://claude.ai/directory/connectors/ragmap
+- npm package: https://www.npmjs.com/package/@khalidsaidi/ragmap-mcp
+- Official MCP Registry: io.github.khalidsaidi/ragmap (https://registry.modelcontextprotocol.io/v0/servers?search=io.github.khalidsaidi/ragmap)
+- Source: https://github.com/khalidsaidi/ragmap

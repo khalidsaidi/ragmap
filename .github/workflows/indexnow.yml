@@ -1,0 +1,28 @@
+name: indexnow
+
+# After a site change deploys on Vercel, tell Bing and other IndexNow engines which pages to recrawl.
+on:
+  push:
+    branches: [main]
+    paths: ['public/**']
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the deploy to serve this commit's sitemap
+        run: |
+          for i in $(seq 1 60); do
+            curl -s https://ragmap.xyz/sitemap.xml | cmp -s - public/sitemap.xml && exit 0
+            sleep 10
+          done
+          echo "sitemap on ragmap.xyz never matched this commit" && exit 1
+      - name: Ping IndexNow
+        run: |
+          urls=$(grep -o '<loc>[^<]*' public/sitemap.xml | sed 's/<loc>//' | jq -R . | jq -s -c .)
+          curl -sS -o /dev/null -w 'IndexNow HTTP %{http_code}\n' --fail-with-body https://api.indexnow.org/indexnow \
+            -H 'content-type: application/json; charset=utf-8' \
+            -d "{\"host\":\"ragmap.xyz\",\"key\":\"cd625911a002b959e3caffb3d578e22e\",\"keyLocation\":\"https://ragmap.xyz/cd625911a002b959e3caffb3d578e22e.txt\",\"urlList\":$urls}"

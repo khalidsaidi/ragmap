@@ -42,6 +42,13 @@ Tools:
 
 The package reads the latest list from this repo and falls back to the copy it ships with when offline.
 
+## Where it is listed
+
+- [Claude connector directory](https://claude.ai/directory/connectors/ragmap): add RAGMap in Claude, no sign-in.
+- [npm](https://www.npmjs.com/package/@khalidsaidi/ragmap-mcp): `@khalidsaidi/ragmap-mcp`.
+- [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.khalidsaidi/ragmap): `io.github.khalidsaidi/ragmap`.
+- Website: [ragmap.xyz](https://ragmap.xyz), with [llms.txt](https://ragmap.xyz/llms.txt).
+
 ## In the browser (WebMCP)
 
 The website registers the same three tools with [WebMCP](https://webmachinelearning.github.io/webmcp/) (`public/webmcp.js`), so an agent working inside the browser can call them on ragmap.xyz without connecting a server. They read the site's own `servers.json`, are read-only, and are marked as returning third-party text. Chrome turns WebMCP on for real users through an origin trial: the token is served as an `Origin-Trial` header from `vercel.json`. **The token expires on 2027-03-29**; renew it at developer.chrome.com/origintrials (registration "WebMCP", origin https://ragmap.xyz, all subdomains) and replace the header value before then.

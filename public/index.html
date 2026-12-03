@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RAGMap: find a knowledge MCP server that works today</title>
-<meta name="description" content="A daily-checked list of remote MCP servers that search knowledge: docs, web, papers, laws and more. Connect it to Claude as an MCP connector.">
+<title>MCP Servers for Search and RAG: Daily-Checked List | RAGMap</title>
+<meta name="description" content="3,000+ remote MCP servers that search docs, papers, laws and the web, checked daily, no API key. Search the list, add it to Claude, or use it with WebMCP in Chrome.">
+<link rel="canonical" href="https://ragmap.xyz/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "RAGMap", "url": "https://ragmap.xyz/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "MCP server that finds remote MCP servers which search a body of knowledge.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Khalid Saidi", "url": "https://github.com/khalidsaidi"}, "license": "https://opensource.org/licenses/MIT", "codeRepository": "https://github.com/khalidsaidi/ragmap", "sameAs": ["https://claude.ai/directory/connectors/ragmap", "https://www.npmjs.com/package/@khalidsaidi/ragmap-mcp", "https://github.com/khalidsaidi/ragmap"]}, {"@type": "Dataset", "name": "RAGMap list of retrieval MCP servers", "url": "https://ragmap.xyz/", "description": "Remote MCP servers from the official MCP Registry that answered with no API key and whose main job is free retrieval, re-checked daily.", "license": "https://opensource.org/licenses/MIT", "creator": {"@type": "Person", "name": "Khalid Saidi", "url": "https://github.com/khalidsaidi"}, "dateModified": "2026-12-03", "isAccessibleForFree": true, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://ragmap.xyz/servers.json"}]}]}</script>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
@@ -16,7 +18,7 @@
 <main>
 <header><img src="/icon.png" alt=""><a href="/">RAGMap</a></header>
 <h1>Find a knowledge MCP server that works today.</h1>
-<p class="lead">RAGMap is a list of remote MCP servers that search a body of knowledge: the web, documentation, papers, laws, a product or a topic. Every day it checks each server in the official MCP Registry and keeps the ones that answer with no API key and really do retrieval.</p>
+<p class="lead">RAGMap is a list of remote MCP servers that search a body of knowledge: the web, documentation, papers, laws, a product or a topic. Every day it checks the keyless remote servers in the official MCP Registry that describe search or knowledge, and keeps the ones that answer, offer a search tool and really do retrieval.</p>
 
 <h2>Search the list</h2>
 <input type="search" id="q" placeholder="What do you need to know about? e.g. EU regulation, PubMed, Kubernetes docs" autocomplete="off">
@@ -26,11 +28,27 @@
 <h2>Connect RAGMap to your AI</h2>
 <p>Let your agent ask RAGMap which server knows about something, then connect it.</p>
 <div class="cards">
-  <div class="card"><h3>Claude (web and desktop)</h3><p>Settings → Connectors → Add custom connector, URL <code>https://ragmap.xyz/mcp</code>. No sign-in.</p></div>
+  <div class="card"><h3>Claude (web and desktop)</h3><p>Add RAGMap from <a href="https://claude.ai/directory/connectors/ragmap">Claude's connector directory</a>, or as a custom connector with URL <code>https://ragmap.xyz/mcp</code>. No sign-in.</p></div>
   <div class="card"><h3>Claude Code</h3><p><code>claude mcp add --transport http ragmap https://ragmap.xyz/mcp</code></p></div>
   <div class="card"><h3>Any MCP client</h3><p>Streamable HTTP at <code>https://ragmap.xyz/mcp</code>, or locally: <code>npx -y @khalidsaidi/ragmap-mcp</code></p></div>
 </div>
 <p>Tools: <code>ragmap_find</code> (servers that know about what you need), <code>ragmap_get</code> (one server by name), <code>ragmap_install</code> (copy-paste config to connect it). All three only read the list.</p>
+
+<h2>Where RAGMap is listed</h2>
+<ul>
+  <li><a href="https://claude.ai/directory/connectors/ragmap">Claude connector directory</a>: add RAGMap in Claude with one click, no sign-in.</li>
+  <li><a href="https://www.npmjs.com/package/@khalidsaidi/ragmap-mcp">npm package</a> <code>@khalidsaidi/ragmap-mcp</code>: run it locally with <code>npx</code>.</li>
+  <li><a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.khalidsaidi/ragmap">Official MCP Registry</a>: <code>io.github.khalidsaidi/ragmap</code>.</li>
+</ul>
+
+<h2>Works with WebMCP in Chrome</h2>
+<p>This page registers RAGMap's tools with <a href="https://webmachinelearning.github.io/webmcp/">WebMCP</a>, so an agent working inside Chrome can call them here without connecting a server. They read this site's own list:</p>
+<ul>
+  <li><code>ragmap_find</code>: find servers that search the knowledge you need. Read-only.</li>
+  <li><code>ragmap_get</code>: one server by its registry name. Read-only.</li>
+  <li><code>ragmap_install</code>: copy-paste config to connect a server. Read-only.</li>
+</ul>
+<p>Building your own web MCP tools? The script that registers these is public: <a href="https://github.com/khalidsaidi/ragmap/blob/main/public/webmcp.js">public/webmcp.js</a>.</p>
 
 <h2>How a server gets listed</h2>
 <ol>
@@ -82,6 +100,7 @@
   });
 })();
 </script>
+<p class="meta">Updated 2026-12-03.</p>
 <footer>
 <a href="/">Home</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a><a href="https://github.com/khalidsaidi/ragmap">GitHub</a>
 </footer>
