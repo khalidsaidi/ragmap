@@ -1,11 +1,14 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.ragmap.app",
       "sha256_cert_fingerprints": [
-        "40:2D:A6:A9:20:61:DE:44:43:35:D6:D9:E9:B8:FC:E3:14:90:A4:94:7E:5D:5A:64:D7:F9:84:26:30:21:3E:11"
+        "40:2D:A6:A9:20:61:DE:44:43:35:D6:D9:E9:B8:FC:E3:14:90:A4:94:7E:5D:5A:64:D7:F9:84:26:30:21:3E:11",
+        "DE:E0:62:90:34:1A:C9:0B:CC:9A:20:D5:A6:E8:30:32:AA:59:06:A7:21:99:B6:08:71:CC:5A:FF:83:52:C2:35"
       ]
     }
   }

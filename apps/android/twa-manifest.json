@@ -1,0 +1,76 @@
+{
+  "packageId": "com.ragmap.app",
+  "host": "ragmap.xyz",
+  "name": "RAGMap",
+  "launcherName": "RAGMap",
+  "display": "standalone",
+  "themeColor": "#113440",
+  "themeColorDark": "#113440",
+  "navigationColor": "#113440",
+  "navigationColorDark": "#113440",
+  "navigationDividerColor": "#113440",
+  "navigationDividerColorDark": "#113440",
+  "backgroundColor": "#113440",
+  "enableNotifications": true,
+  "startUrl": "/?source=app",
+  "iconUrl": "https://ragmap.xyz/icons/icon-512.png",
+  "maskableIconUrl": "https://ragmap.xyz/icons/icon-maskable-512.png",
+  "monochromeIconUrl": "https://ragmap.xyz/icons/icon-monochrome-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "/home/khali/ragmap-android-keys/upload.jks",
+    "alias": "upload"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "Search the list",
+      "shortName": "Search",
+      "url": "https://ragmap.xyz/?source=app#search",
+      "chosenIconUrl": "https://ragmap.xyz/icons/icon-192.png"
+    },
+    {
+      "name": "New servers",
+      "shortName": "New",
+      "url": "https://ragmap.xyz/?view=new&source=app",
+      "chosenIconUrl": "https://ragmap.xyz/icons/icon-192.png"
+    },
+    {
+      "name": "Connect RAGMap to your AI",
+      "shortName": "Connect",
+      "url": "https://ragmap.xyz/support?source=app",
+      "chosenIconUrl": "https://ragmap.xyz/icons/icon-192.png"
+    }
+  ],
+  "generatorApp": "unknown",
+  "webManifestUrl": "https://ragmap.xyz/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://ragmap.xyz/",
+  "minSdkVersion": 24,
+  "orientation": "portrait",
+  "fingerprints": [
+    {
+      "name": "upload",
+      "value": "40:2D:A6:A9:20:61:DE:44:43:35:D6:D9:E9:B8:FC:E3:14:90:A4:94:7E:5D:5A:64:D7:F9:84:26:30:21:3E:11"
+    },
+    {
+      "name": "play-app-signing",
+      "value": "DE:E0:62:90:34:1A:C9:0B:CC:9A:20:D5:A6:E8:30:32:AA:59:06:A7:21:99:B6:08:71:CC:5A:FF:83:52:C2:35"
+    }
+  ],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "protocolHandlers": [],
+  "fileHandlers": [],
+  "launchHandlerClientMode": "",
+  "displayOverride": [],
+  "appVersion": "1.0.0"
+}
