@@ -1,0 +1,21 @@
+name: push-test
+
+# Manual end-to-end check: send one test notification to one subscribed browser.
+on:
+  workflow_dispatch:
+    inputs:
+      endpoint:
+        description: Push endpoint of the subscribed test browser
+        required: true
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          PUSH_NOTIFY_SECRET: ${{ secrets.PUSH_NOTIFY_SECRET }}
+          ENDPOINT: ${{ inputs.endpoint }}
+        run: |
+          body=$(jq -n --arg e "$ENDPOINT" '{test: true, endpoint: $e}')
+          curl -sS --fail-with-body https://ragmap.xyz/api/push-notify \
+            -H "authorization: Bearer $PUSH_NOTIFY_SECRET" -H 'content-type: application/json' -d "$body"

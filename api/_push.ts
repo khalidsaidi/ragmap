@@ -73,6 +73,18 @@ export async function sendTopic(topic: Topic, payload: Payload) {
   return { sent, removed, failed };
 }
 
+// One push to one browser, for the end-to-end test workflow. Returns false when it isn't subscribed.
+export async function sendOne(endpoint: string, payload: Payload) {
+  const publicKey = process.env.VAPID_PUBLIC_KEY;
+  const privateKey = process.env.VAPID_PRIVATE_KEY;
+  if (!publicKey || !privateKey) return false;
+  webpush.setVapidDetails('https://ragmap.xyz/support', publicKey, privateKey);
+  const snap = await col().doc(idFor(endpoint)).get();
+  if (!snap.exists) return false;
+  await webpush.sendNotification({ endpoint: snap.get('endpoint'), keys: snap.get('keys') }, JSON.stringify(payload), { TTL: 600 });
+  return true;
+}
+
 export function readJson(body: unknown): any {
   if (typeof body === 'string') {
     try { return JSON.parse(body); } catch { return {}; }
