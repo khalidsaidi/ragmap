@@ -12,6 +12,8 @@ export type Server = {
   tools: string[];
   repository: string | null;
   lastOk: string;
+  /** Day the server first made the list; null for servers listed before this was tracked. */
+  added?: string | null;
 };
 
 export type Catalog = {

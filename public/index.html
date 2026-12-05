@@ -9,12 +9,16 @@
 <meta name="msvalidate.01" content="5C1A24C3242C41B297262A6357DAF284">
 <link rel="canonical" href="https://ragmap.xyz/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "RAGMap", "url": "https://ragmap.xyz/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "MCP server that finds remote MCP servers which search a body of knowledge.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Khalid Saidi", "url": "https://github.com/khalidsaidi"}, "license": "https://opensource.org/licenses/MIT", "codeRepository": "https://github.com/khalidsaidi/ragmap", "sameAs": ["https://claude.ai/directory/connectors/ragmap", "https://www.npmjs.com/package/@khalidsaidi/ragmap-mcp", "https://github.com/khalidsaidi/ragmap"]}, {"@type": "Dataset", "name": "RAGMap list of retrieval MCP servers", "url": "https://ragmap.xyz/", "description": "Remote MCP servers from the official MCP Registry that answered with no API key and whose main job is free retrieval, re-checked daily.", "license": "https://opensource.org/licenses/MIT", "creator": {"@type": "Person", "name": "Khalid Saidi", "url": "https://github.com/khalidsaidi"}, "dateModified": "2026-12-03", "isAccessibleForFree": true, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://ragmap.xyz/servers.json"}]}]}</script>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1a1f" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3XT8QRSQCL"></script>
 <script src="/ga.js"></script>
 <script src="/webmcp.js" defer></script>
+<script src="/app.js" defer></script>
 </head>
 <body>
 <main>
@@ -22,8 +26,10 @@
 <h1>Find a knowledge MCP server that works today.</h1>
 <p class="lead">RAGMap is a list of remote MCP servers that search a body of knowledge: the web, documentation, papers, laws, a product or a topic. Every day it checks the keyless remote servers in the official MCP Registry that describe search or knowledge, and keeps the ones that answer, offer a search tool and really do retrieval.</p>
 
-<h2>Search the list</h2>
+<h2 id="search">Search the list</h2>
 <input type="search" id="q" placeholder="What do you need to know about? e.g. EU regulation, PubMed, Kubernetes docs" autocomplete="off">
+<p class="views"><a href="/" id="view-all">All servers</a> · <a href="/?view=new" id="view-new">New servers</a></p>
+<label class="notify" id="notify" hidden><input type="checkbox"> Notify me when new servers are listed<span class="meta"></span></label>
 <div class="meta" id="meta">Loading the list…</div>
 <div id="results"></div>
 
@@ -72,20 +78,27 @@
     for (const w of query) for (const [have, weight] of fields) if (have.some((h) => h === w || (w.length > 3 && h.startsWith(w)))) total += weight;
     return total;
   }
+  // ?view=new: servers first listed in the last 14 days, newest first.
+  const onlyNew = new URLSearchParams(location.search).get('view') === 'new';
+  document.getElementById(onlyNew ? 'view-new' : 'view-all').setAttribute('aria-current', 'page');
+  const since = new Date(Date.now() - 14 * 86400000).toISOString().slice(0, 10);
   function render() {
     const query = words(q.value);
+    const pool = onlyNew ? servers.filter((s) => s.added && s.added >= since).sort((a, b) => b.added.localeCompare(a.added) || a.name.localeCompare(b.name)) : servers;
     const list = query.length
-      ? servers.map((s) => [s, score(s, query)]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).map(([s]) => s)
-      : servers;
-    meta.dataset.count = query.length ? list.length : servers.length;
-    meta.textContent = query.length
-      ? `${list.length} of ${servers.length} servers match. Checked ${checked}.`
-      : `${servers.length} servers, checked ${checked}. Showing the first 50.`;
+      ? pool.map((s) => [s, score(s, query)]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).map(([s]) => s)
+      : pool;
+    meta.dataset.count = list.length;
+    meta.textContent = onlyNew
+      ? (pool.length ? `${list.length} new server${list.length === 1 ? '' : 's'} listed in the last 14 days. Checked ${checked}.` : `No new servers in the last 14 days yet (first-listed dates are tracked from 2026-12-05). Checked ${checked}.`)
+      : query.length
+        ? `${list.length} of ${servers.length} servers match. Checked ${checked}.`
+        : `${servers.length} servers, checked ${checked}. Showing the first 50.`;
     out.innerHTML = list.slice(0, 50).map((s) => `<div class="result">
       <div class="name">${esc(s.title || s.name)}</div>
       <div class="knows">${esc(s.knowledge)}</div>
       <div>${s.topics.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
-      <div class="url">${esc(s.name)} · ${esc(s.url)}</div></div>`).join('');
+      <div class="url">${esc(s.name)} · ${esc(s.url)}${onlyNew ? ` · listed ${esc(s.added)}` : ''}</div></div>`).join('');
   }
   fetch('/servers.json').then((r) => r.json()).then((d) => {
     servers = d.servers; checked = d.generatedAt.slice(0, 10); render();
@@ -102,7 +115,7 @@
   });
 })();
 </script>
-<p class="meta">Updated 2026-12-03.</p>
+<p class="meta">Updated 2026-12-05.</p>
 <footer>
 <a href="/">Home</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a><a href="https://github.com/khalidsaidi/ragmap">GitHub</a>
 </footer>

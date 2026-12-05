@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 
 const dir = new URL('../public/', import.meta.url);
-const assets = ['webmcp.js', 'ga.js'];
+const assets = ['webmcp.js', 'ga.js', 'app.js'];
 const version = Object.fromEntries(
   assets.map((a) => [a, createHash('sha256').update(fs.readFileSync(new URL(a, dir))).digest('hex').slice(0, 10)])
 );

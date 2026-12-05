@@ -6,39 +6,65 @@
 <title>RAGMap privacy</title>
 <meta name="description" content="What the RAGMap website and MCP server receive and keep.">
 <link rel="canonical" href="https://ragmap.xyz/privacy">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "RAGMap privacy", "url": "https://ragmap.xyz/privacy", "dateModified": "2026-11-29"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "RAGMap privacy", "url": "https://ragmap.xyz/privacy", "dateModified": "2026-12-05"}</script>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1a1f" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3XT8QRSQCL"></script>
 <script src="/ga.js"></script>
 <script src="/webmcp.js" defer></script>
+<script src="/app.js" defer></script>
 </head>
 <body>
 <main>
 <header><img src="/icon.png" alt=""><a href="/">RAGMap</a></header>
 <h1>Privacy</h1>
-<p class="lead">Short version: RAGMap has no accounts and never stores or sends what you ask it. Google Analytics counts website visits and which MCP tools are called, without the words.</p>
+<p class="lead">Short version: RAGMap has no accounts and never stores or sends what you search for. Google Analytics counts website visits and which MCP tools are called, without the words. If you turn on notifications, your browser's push address is stored until you turn them off.</p>
+
+<h2>Who runs RAGMap</h2>
+<p>RAGMap is an open-source project run by Khalid Saidi. Contact: <a href="mailto:khalidsaidi66@gmail.com">khalidsaidi66@gmail.com</a>, or open an issue at <a href="https://github.com/khalidsaidi/ragmap/issues">github.com/khalidsaidi/ragmap/issues</a>.</p>
+
+<h2>Accounts</h2>
+<p>RAGMap has no accounts and no sign-in, on the website, in the Android app or on the MCP server. There is nothing you post or upload.</p>
 
 <h2>The MCP server (ragmap.xyz/mcp)</h2>
 <p>When an AI client calls RAGMap, the server receives the MCP request: the tool name and its arguments, such as the words you search for in <code>ragmap_find</code> or a server name in <code>ragmap_get</code>. It also receives what every web request carries: your IP address, user agent and HTTP headers.</p>
 <p>RAGMap uses the request only to answer it. The code does not write requests, arguments or IP addresses to a database, a file or its logs. To answer, it reads RAGMap's own public list from GitHub; that read contains nothing from your request.</p>
 <p>To count usage, the hosted server sends one event per tool call to Google Analytics, from the server: the tool name, the outcome (<code>ok</code>, <code>no_match</code>, <code>not_found</code> or <code>error</code>) and how many results it returned. It never sends what you searched for, the server name you asked about, any other argument, or your IP address, and it uses a random id per request, so calls can't be linked to you or to each other. The npm package sends nothing.</p>
 
-<h2>The website</h2>
-<p>The site is static. Search runs in your browser against a list downloaded from this site.</p>
-<p>The website (not the MCP server) uses <a href="https://policies.google.com/technologies/partner-sites">Google Analytics</a> to see how many people visit and what they use. Google Analytics sets cookies (<code>_ga</code>, <code>_ga_*</code>) and receives: the pages you view, your browser, device, language and approximate location (Google derives it from your IP address and does not log or store IP addresses for this), where you came from, and these actions on the site: that you searched and how many servers matched (not the words you typed), that you copied something and from which part of the page (not the text), and the domain of links you follow to other sites. Data is kept for 14 months. It is not used for advertising and not combined with other data by RAGMap.</p>
+<h2>The website and the Android app</h2>
+<p>The Android app opens this website full screen in Chrome, so everything in this section applies to both. Search runs on your device against the list downloaded from this site; the words you type are not sent anywhere.</p>
+<p>The site saves the pages you open and the server list in your browser's storage (a service worker cache), so they keep working offline. That copy stays on your device; clearing the app's or site's data removes it.</p>
+
+<h2>Analytics</h2>
+<p>The website and app use <a href="https://policies.google.com/technologies/partner-sites">Google Analytics</a> to see how many people visit and what they use. It runs for every visitor; there is no consent banner, because nothing it receives identifies you by name and it is not used for advertising. Google Analytics sets cookies (<code>_ga</code>, <code>_ga_*</code>) and receives: the pages you view, your browser, device, language and approximate location (Google derives it from your IP address and does not log or store IP addresses for this), where you came from, and these actions: that you searched and how many servers matched (not the words you typed), that you copied something and from which part of the page (not the text), and the domain of links you follow to other sites. Analytics data is kept for 14 months, then deleted. It is not used for advertising and not combined with other data by RAGMap.</p>
 <p>To opt out, block cookies for this site or use Google's <a href="https://tools.google.com/dlpage/gaoptout">opt-out browser add-on</a>. The rest of the site works the same without it.</p>
 
-<h2>Hosting</h2>
-<p>RAGMap is hosted on <a href="https://vercel.com">Vercel</a>. Like any host, Vercel processes request metadata (IP address, time, path, user agent, status) to serve and protect the site, and keeps platform logs for a limited time under its own <a href="https://vercel.com/legal/privacy-policy">privacy policy</a>. RAGMap does not add Vercel Analytics or Speed Insights.</p>
+<h2>Notifications</h2>
+<p>Notifications are off until you switch on "Notify me when new servers are listed" and allow notifications. Then your browser gives RAGMap a push address (an endpoint URL at your browser's push service, such as Google's for Chrome) and two encryption keys. RAGMap stores them with the topic you chose and the time, in Google Cloud Firestore. It stores nothing else: no name, email, IP address or device id. RAGMap uses it only to send one notification on days new servers are listed.</p>
+<p>The record is deleted when you switch notifications off, and automatically when the push service reports the address no longer exists (for example after you uninstall the app or clear site data).</p>
+
+<h2>Who processes data for RAGMap</h2>
+<ul>
+  <li><a href="https://vercel.com">Vercel</a> hosts the website, app pages and MCP server. Like any host, it processes request metadata (IP address, time, path, user agent, status) to serve and protect the site and keeps platform logs for a limited time under its <a href="https://vercel.com/legal/privacy-policy">privacy policy</a>. RAGMap does not add Vercel Analytics or Speed Insights.</li>
+  <li>Google: Google Analytics (above), Google Cloud Firestore (notification records) and, for Chrome, Firebase Cloud Messaging, which delivers the notifications. Other browsers use their own push service.</li>
+  <li>GitHub hosts the code and the public server list.</li>
+</ul>
+<p>RAGMap does not sell or share data with anyone else.</p>
+
+<h2>Retention and deletion</h2>
+<p>Analytics: 14 months. Notification records: until you turn notifications off or the push address stops working. Offline copies: on your device until you clear the app's data. MCP requests: not stored by RAGMap. To ask about or delete anything, email <a href="mailto:khalidsaidi66@gmail.com">khalidsaidi66@gmail.com</a>.</p>
+
+<h2>Children</h2>
+<p>RAGMap is a developer tool and is not directed at children under 13. It does not knowingly collect data from children.</p>
 
 <h2>The servers RAGMap lists</h2>
 <p>Servers in the list are run by third parties. If you connect to one, what you send it is governed by that server's own policies, not this one.</p>
 
-<h2>Contact</h2>
-<p>Questions: open an issue at <a href="https://github.com/khalidsaidi/ragmap/issues">github.com/khalidsaidi/ragmap/issues</a>.</p>
-<p class="meta">Last updated 2026-11-29.</p>
+<p class="meta">Last updated 2026-12-05.</p>
 <footer>
 <a href="/">Home</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a><a href="https://github.com/khalidsaidi/ragmap">GitHub</a>
 </footer>

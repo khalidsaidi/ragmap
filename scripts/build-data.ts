@@ -284,6 +284,12 @@ async function main() {
 
   const previous = await readJson<Catalog>(SERVERS_PATH, { generatedAt: today, source: REGISTRY, count: 0, servers: [] });
   const byName = new Map<string, Server>();
+  // The day a server first made the list, for "new servers" alerts. Servers listed before this field
+  // existed keep null: their real first day is unknown.
+  const before = new Map(previous.servers.map((s) => [s.name, s]));
+  const tracked = previous.servers.some((s) => 'added' in s);
+  const firstListed = (name: string): string | null =>
+    before.has(name) ? (before.get(name)!.added ?? null) : tracked || !previous.servers.length ? today.slice(0, 10) : null;
   for (const p of probed) {
     const l = labels[p.server.name];
     if (!l?.retrieval || !l.free) continue;
@@ -296,14 +302,15 @@ async function main() {
       topics: l.topics,
       tools: p.tools.map((t) => t.name),
       repository: p.server.repository?.url ?? null,
-      lastOk: today.slice(0, 10)
+      lastOk: today.slice(0, 10),
+      added: firstListed(p.server.name)
     });
   }
   // A server that failed today stays listed for a few days, so one bad check doesn't drop it.
   const cutoff = new Date(Date.now() - KEEP_FAILING_DAYS * 86400000).toISOString().slice(0, 10);
   const stillRegistered = new Set(registry.map((s) => s.name));
   for (const s of previous.servers) {
-    if (!byName.has(s.name) && s.lastOk >= cutoff && stillRegistered.has(s.name) && labels[s.name]?.retrieval && labels[s.name]?.free) byName.set(s.name, s);
+    if (!byName.has(s.name) && s.lastOk >= cutoff && stillRegistered.has(s.name) && labels[s.name]?.retrieval && labels[s.name]?.free) byName.set(s.name, { ...s, added: s.added ?? null });
   }
 
   for (const name of Object.keys(labels)) if (!stillRegistered.has(name)) delete labels[name];
@@ -316,7 +323,8 @@ async function main() {
   const readme = await fs.readFile(README_PATH, 'utf8');
   const updated = readme.replace(/(<!-- list:start -->\n)[\s\S]*?(<!-- list:end -->)/, `$1${readmeList(servers, today)}\n$2`);
   await fs.writeFile(README_PATH, updated);
-  console.log(`listed ${servers.length}`);
+  const added = servers.filter((s) => s.added === today.slice(0, 10));
+  console.log(`listed ${servers.length}, new today ${added.length}`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

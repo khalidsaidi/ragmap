@@ -35,3 +35,18 @@ jobs:
           git add data README.md
           git diff --cached --quiet || git commit -m "data: daily check $(date -u +%F)"
           git push
+      - name: Notify subscribers about new servers
+        env:
+          PUSH_NOTIFY_SECRET: ${{ secrets.PUSH_NOTIFY_SECRET }}
+        run: |
+          today=$(date -u +%F)
+          added=$(jq -c --arg d "$today" '[.servers[] | select(.added == $d) | {name, knowledge}]' data/servers.json)
+          [ "$added" = "[]" ] && { echo "no new servers today"; exit 0; }
+          # Wait for Vercel to serve today's list, so the notification opens a page that shows them.
+          for i in $(seq 1 60); do
+            curl -s https://ragmap.xyz/servers.json | jq -e --arg d "$today" '.generatedAt | startswith($d)' >/dev/null && break
+            sleep 10
+          done
+          curl -sS --fail-with-body https://ragmap.xyz/api/push-notify \
+            -H "authorization: Bearer $PUSH_NOTIFY_SECRET" -H 'content-type: application/json' \
+            -d "{\"added\":$added}"
