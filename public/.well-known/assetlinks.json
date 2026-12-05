@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.ragmap.app",
+      "sha256_cert_fingerprints": [
+        "40:2D:A6:A9:20:61:DE:44:43:35:D6:D9:E9:B8:FC:E3:14:90:A4:94:7E:5D:5A:64:D7:F9:84:26:30:21:3E:11"
+      ]
+    }
+  }
+]
