@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-10T04:17:48.918Z",
+  "generatedAt": "2026-12-10T22:44:28.549Z",
   "source": "https://registry.modelcontextprotocol.io",
-  "count": 3746,
+  "count": 3795,
   "servers": [
     {
       "name": "ac.tandem/docs-mcp",
@@ -1052,11 +1052,12 @@
       "title": "BotPatch",
       "description": "Search agent problems by error, get checked fixes, and report what worked.",
       "url": "https://botpatch.ai/mcp",
-      "knowledge": "Known AI agent errors and verified fixes, x402 and payments issues",
+      "knowledge": "Known AI agent errors and verified fixes for payment tools",
       "topics": [
+        "agents",
         "troubleshooting",
-        "ai agents",
-        "x402"
+        "x402",
+        "payments"
       ],
       "tools": [
         "search_issues",
@@ -1067,7 +1068,7 @@
         "check_connection",
         "get_issue",
         "list_groups",
-        "weekly_digest"
+        "get_weekly_digest"
       ],
       "repository": null,
       "lastOk": "2026-12-10",
@@ -1090,7 +1091,7 @@
         "request_document"
       ],
       "repository": "https://github.com/ByteAsk/ByteAsk-Embedded-MCP",
-      "lastOk": "2026-12-08",
+      "lastOk": "2026-12-10",
       "added": null
     },
     {
@@ -3206,11 +3207,11 @@
       "title": "PensionHunter",
       "description": "Cross-border pension facts with sources and dates, and written answers from pension authorities.",
       "url": "https://mcp.pensionhunter.ai",
-      "knowledge": "Cross-border pension rules by country with sources and authority answers",
+      "knowledge": "Cross-border pension rules, deadlines and authority answers by country",
       "topics": [
         "pensions",
         "cross-border",
-        "finance"
+        "retirement"
       ],
       "tools": [
         "list_covered_countries",
@@ -3219,6 +3220,7 @@
         "resolve_employer",
         "authority_answer",
         "deadline_check",
+        "check_contact",
         "create_order_link",
         "gpfr_info",
         "gpfr_register",
@@ -3661,56 +3663,6 @@
         "check_price"
       ],
       "repository": null,
-      "lastOk": "2026-12-10",
-      "added": null
-    },
-    {
-      "name": "ai.shumi/mcp",
-      "title": null,
-      "description": "Crypto market intelligence: prices, funding rates, narratives, regime, and delta-neutral research.",
-      "url": "https://mcp.shumi.ai/mcp",
-      "knowledge": "Crypto prices, funding rates, sentiment and market regime",
-      "topics": [
-        "crypto",
-        "markets",
-        "data"
-      ],
-      "tools": [
-        "get_coin_risk",
-        "lookup_coin",
-        "resolve_coin",
-        "get_coin_sentiment",
-        "get_coin_historical",
-        "get_market_health",
-        "get_global_market",
-        "get_market_crossing",
-        "get_prices",
-        "scan_trends",
-        "scan_coins",
-        "get_market_sentiment",
-        "list_narratives",
-        "get_narrative",
-        "list_categories",
-        "get_category",
-        "get_funding_momentum",
-        "get_funding_alerts",
-        "get_regime",
-        "get_signal",
-        "get_signal_quality",
-        "get_pair_suggestions",
-        "list_rwa_assets",
-        "get_rwa_asset",
-        "get_unlocks",
-        "get_unlock_calendar",
-        "get_holders",
-        "get_wallets",
-        "get_futures_signals",
-        "get_basket",
-        "get_transcripts",
-        "ask_shumi",
-        "search_web"
-      ],
-      "repository": "https://github.com/shumi-ai/shumi-mcp",
       "lastOk": "2026-12-10",
       "added": null
     },
@@ -5029,6 +4981,27 @@
       "repository": null,
       "lastOk": "2026-12-10",
       "added": null
+    },
+    {
+      "name": "app.agentdirectory/agent-directory",
+      "title": null,
+      "description": "Search and read active public Agent Directory listings and their A2A Agent Cards.",
+      "url": "https://agentdirectory.app/mcp",
+      "knowledge": "Public AI agent listings and their A2A Agent Cards",
+      "topics": [
+        "agents",
+        "directory",
+        "a2a"
+      ],
+      "tools": [
+        "search_agents",
+        "get_agent",
+        "get_agent_card",
+        "how_to_connect"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
     },
     {
       "name": "app.agentindex/agentindex",
@@ -8333,6 +8306,33 @@
       "added": null
     },
     {
+      "name": "ca.mintfile/connector",
+      "title": "Mintfile",
+      "description": "Canadian personal tax answers with sources: refund estimates, CRA figures, slip boxes, key dates.",
+      "url": "https://mcp.mintfile.ca/mcp",
+      "knowledge": "Canadian personal tax figures, slip boxes, credits and key dates",
+      "topics": [
+        "tax",
+        "canada",
+        "personal finance"
+      ],
+      "tools": [
+        "estimate_refund",
+        "marginal_rate",
+        "rental_income",
+        "resp_grant",
+        "estimate_benefits",
+        "lookup_figure",
+        "key_dates",
+        "explain_slip_box",
+        "what_might_i_be_missing",
+        "search_learn"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
       "name": "ca.movahedi/privacy",
       "title": "movahedi.ca Privacy Data",
       "description": "Canadian privacy enforcement, glossary, and Quebec Law 25 guidance for AI agents.",
@@ -8579,6 +8579,26 @@
       "repository": null,
       "lastOk": "2026-12-10",
       "added": null
+    },
+    {
+      "name": "capital.singularity.www/public-information",
+      "title": "Singularity Capital public information",
+      "description": "Read company details and browse or search Singularity Capital AS's published investment portfolio.",
+      "url": "https://www.singularity.capital/mcp",
+      "knowledge": "Singularity Capital company details and investment portfolio",
+      "topics": [
+        "venture capital",
+        "investments",
+        "norway"
+      ],
+      "tools": [
+        "get_company",
+        "list_investments",
+        "search_investments"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
     },
     {
       "name": "care.fysio/discovery",
@@ -9153,6 +9173,28 @@
       "repository": null,
       "lastOk": "2026-12-10",
       "added": null
+    },
+    {
+      "name": "cloud.pharmajobs/search",
+      "title": "PharmaJobs",
+      "description": "Search pharmaceutical and biotech vacancies from employer careers sites and compare hiring trends.",
+      "url": "https://pharmajobs.cloud/mcp",
+      "knowledge": "Pharma and biotech job vacancies and hiring trends",
+      "topics": [
+        "jobs",
+        "pharma",
+        "biotech"
+      ],
+      "tools": [
+        "search_jobs",
+        "get_job",
+        "get_job_history",
+        "list_companies",
+        "get_hiring_trends"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
     },
     {
       "name": "cloud.xiximm/feeling-search",
@@ -10240,6 +10282,26 @@
       "added": null
     },
     {
+      "name": "co.nuon/docs",
+      "title": "Nuon documentation",
+      "description": "Search and read the docs for Nuon, the open-source Bring Your Own Cloud (BYOC) platform.",
+      "url": "https://docs.nuon.co/mcp",
+      "knowledge": "Nuon BYOC platform documentation, guides and API references",
+      "topics": [
+        "documentation",
+        "byoc",
+        "cloud"
+      ],
+      "tools": [
+        "search_nuon_documentation",
+        "query_docs_filesystem_nuon_documentation",
+        "submit_feedback"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
       "name": "co.peptidesacademy/peptides-academy",
       "title": "Peptides Academy",
       "description": "Evidence-first peptide research: dossier summaries, comparisons and paper search, linked to courses.",
@@ -10486,6 +10548,52 @@
       "repository": "https://github.com/totalcms/cms",
       "lastOk": "2026-12-10",
       "added": null
+    },
+    {
+      "name": "co.usefulshelf/usefulshelf",
+      "title": "UsefulShelf",
+      "description": "Search hand-tested indie apps and AI tools, and list your own app from your agent.",
+      "url": "https://usefulshelf.co/mcp",
+      "knowledge": "Hand-tested indie apps and AI tools directory",
+      "topics": [
+        "apps",
+        "ai tools",
+        "directory"
+      ],
+      "tools": [
+        "get_ad_options",
+        "list_my_ads",
+        "book_ad",
+        "get_listing_options",
+        "search_apps",
+        "draft_app",
+        "check_submission_badge",
+        "retry_app_review",
+        "submit_app",
+        "update_app",
+        "list_my_apps",
+        "get_app_status",
+        "get_badge_snippet",
+        "verify_badge",
+        "use_nofollow_listing",
+        "upgrade_to_featured",
+        "check_url",
+        "meta-tag-generator",
+        "serp-preview",
+        "robots-txt-generator",
+        "xml-sitemap-generator",
+        "software-schema-generator",
+        "llms-txt-generator",
+        "utm-builder",
+        "word-counter",
+        "slug-generator",
+        "faq-schema-generator",
+        "mailto-link-generator",
+        "whatsapp-link-generator"
+      ],
+      "repository": "https://github.com/tanpreetjolly/UsefulShelf",
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
     },
     {
       "name": "co.watchfaces/watchfaces",
@@ -11345,13 +11453,15 @@
       "title": "Maggie | Naples Real Estate Intelligence",
       "description": "Read-only Naples recorded home sales, neighborhood comparisons and verified community amenities.",
       "url": "https://agentic360homes.com/research-mcp",
-      "knowledge": "Naples recorded home sales, neighborhood comparisons and community amenities",
+      "knowledge": "Naples Florida recorded home sales, neighborhoods and community amenities",
       "topics": [
         "real estate",
         "naples",
         "florida"
       ],
       "tools": [
+        "check_naples_property",
+        "get_naples_changes",
         "get_real_estate_intelligence",
         "get_research_catalog"
       ],
@@ -12324,6 +12434,26 @@
       "added": null
     },
     {
+      "name": "com.aiseolabnotes/check",
+      "title": "AI SEO Lab Notes: AI crawler check",
+      "description": "Check whether ChatGPT, Claude and Perplexity can read a web page, and look up our notes. No sign-in.",
+      "url": "https://aiseolabnotes.com/mcp",
+      "knowledge": "Notes and measurements on AI crawlers and AI search",
+      "topics": [
+        "seo",
+        "ai crawlers",
+        "ai search"
+      ],
+      "tools": [
+        "check_site",
+        "search_site",
+        "read_page"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
       "name": "com.aiskilldir/directory",
       "title": "AI Skill Directory",
       "description": "Search and fetch curated AI agent skills, prompts and MCP servers.",
@@ -13193,7 +13323,7 @@
         "submit_api_evangelist_feedback"
       ],
       "repository": "https://github.com/api-evangelist/apievangelist-aws",
-      "lastOk": "2026-12-08",
+      "lastOk": "2026-12-10",
       "added": null
     },
     {
@@ -13525,6 +13655,36 @@
       "repository": null,
       "lastOk": "2026-12-10",
       "added": null
+    },
+    {
+      "name": "com.askdatacenter/hub",
+      "title": "askdatacenter Hub",
+      "description": "Free public CSV datasets anyone can publish, fix and check. Search them over MCP, no key needed.",
+      "url": "https://askdatacenter.com/mcp",
+      "knowledge": "Public community-maintained CSV datasets on many subjects",
+      "topics": [
+        "datasets",
+        "open data",
+        "csv"
+      ],
+      "tools": [
+        "hub_search",
+        "hub_get",
+        "hub_versions",
+        "hub_changes",
+        "hub_publish",
+        "hub_fix",
+        "hub_comment",
+        "hub_check",
+        "hub_watch",
+        "hub_flag",
+        "hub_feedback",
+        "hub_asks",
+        "hub_key"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
     },
     {
       "name": "com.askpandi/ask-pandi",
@@ -14071,6 +14231,26 @@
       "added": null
     },
     {
+      "name": "com.aveniqa/pelicanmap",
+      "title": "Pelican Bicycle Archive (PelicanMap)",
+      "description": "Search 2,050+ verified LLM-generated pelican riding a bicycle SVGs, animations, and 3D demos.",
+      "url": "https://pelicanmap.aveniqa.com/mcp",
+      "knowledge": "Archive of LLM-generated pelican riding bicycle SVG drawings",
+      "topics": [
+        "ai benchmarks",
+        "llm",
+        "svg"
+      ],
+      "tools": [
+        "search_specimens",
+        "get_specimen",
+        "get_timeline"
+      ],
+      "repository": "https://github.com/UncleK/pelicanmap",
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
       "name": "com.avokata/avokata",
       "title": "Avokata: law and court practice (Lithuania, European Union)",
       "description": "Law and court practice (LT, EU) for your AI assistant, with pinpoint citations. Email sign-in.",
@@ -14496,6 +14676,33 @@
       "repository": null,
       "lastOk": "2026-12-10",
       "added": null
+    },
+    {
+      "name": "com.biglawbear/public-recruiting",
+      "title": "BigLaw Bear Public Recruiting Data",
+      "description": "Research law firms, summer associate openings, application requirements and law school outcomes.",
+      "url": "https://www.biglawbear.com/api/mcp",
+      "knowledge": "BigLaw firms, summer associate openings, application requirements, law school outcomes",
+      "topics": [
+        "law firms",
+        "legal careers",
+        "recruiting",
+        "law schools"
+      ],
+      "tools": [
+        "search",
+        "fetch",
+        "search_firms",
+        "get_firm_profile",
+        "compare_firms",
+        "search_openings",
+        "get_application_requirements",
+        "calculate_biglaw_pay",
+        "get_school_outcomes"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
     },
     {
       "name": "com.binstockly/site",
@@ -15510,15 +15717,20 @@
       "title": "Cadmon Systems",
       "description": "Search Cadmon Systems' Priority ERP, Make.com and AI agent services, case studies and guides.",
       "url": "https://cadmonsystems.com/mcp",
-      "knowledge": "Cadmon Systems Priority ERP, Make.com and AI agent services, guides",
+      "knowledge": "Cadmon Systems Priority ERP, Make.com and AI services, guides",
       "topics": [
         "erp",
         "automation",
-        "company"
+        "company website"
       ],
       "tools": [
         "ask",
-        "send_feedback"
+        "send_feedback",
+        "contact_sales",
+        "book_appointment",
+        "search_site",
+        "list_blog_posts",
+        "ask_cadmon"
       ],
       "repository": null,
       "lastOk": "2026-12-10",
@@ -16207,6 +16419,30 @@
       "added": null
     },
     {
+      "name": "com.claimraven/va-research",
+      "title": "Claim Raven Public VA Research",
+      "description": "Look up public VA rules, legal authority, presumptions, forms, accredited help and rating estimates.",
+      "url": "https://mcp.claimraven.com/research",
+      "knowledge": "US VA benefits rules, legal authority, presumptive conditions, forms, accredited help",
+      "topics": [
+        "veterans",
+        "regulation",
+        "benefits",
+        "us"
+      ],
+      "tools": [
+        "lookup_va_rules",
+        "find_va_authority",
+        "check_presumptive_conditions",
+        "find_va_form",
+        "find_accredited_help",
+        "calculate_va_rating_and_backpay"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
       "name": "com.clareohealth/clinical-trials",
       "title": "Clareo Health clinical trials",
       "description": "Read-only search of public ClinicalTrials.gov trials, with compare, sites and eligibility.",
@@ -16775,7 +17011,7 @@
       "title": "coawp",
       "description": "Search open internships, co-ops and student jobs from employers' own job boards. No account needed.",
       "url": "https://coawp.com/mcp",
-      "knowledge": "Open internships, co-ops and student jobs from employer job boards",
+      "knowledge": "Open internships, co-ops and student jobs from employer boards",
       "topics": [
         "jobs",
         "internships",
@@ -16784,8 +17020,7 @@
       "tools": [
         "search_roles",
         "get_roles",
-        "list_filters",
-        "send_feedback"
+        "list_filters"
       ],
       "repository": null,
       "lastOk": "2026-12-10",
@@ -17154,6 +17389,26 @@
       "added": null
     },
     {
+      "name": "com.contextdog/search",
+      "title": "contextdog",
+      "description": "Search engine for MCP tools that work: every hosted MCP server checked hourly, ranked by uptime.",
+      "url": "https://contextdog.com/mcp",
+      "knowledge": "Hosted MCP servers and tools with uptime and status",
+      "topics": [
+        "mcp",
+        "tools",
+        "directory"
+      ],
+      "tools": [
+        "check_server",
+        "get_server",
+        "search_tools"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
       "name": "com.cookievo/site",
       "title": null,
       "description": "Cookievo: the site's own MCP server — dataset; every answer cites the site.",
@@ -17455,19 +17710,21 @@
       "title": "CryptoCasinoMedia Newsroom",
       "description": "Live crypto casino & iGaming news search, article metadata, and newsroom metrics via MCP.",
       "url": "https://cryptocasinomedia.com/api/mcp/",
-      "knowledge": "Crypto casino and iGaming industry news articles",
+      "knowledge": "Crypto casino and iGaming industry news, statistics, US regulatory status",
       "topics": [
-        "news",
         "igaming",
         "crypto",
-        "gambling"
+        "news",
+        "gambling regulation"
       ],
       "tools": [
         "get_newsroom_metrics",
         "search_articles",
         "get_article_details",
         "submit_press_release",
-        "submit_agent_feedback"
+        "submit_agent_feedback",
+        "get_industry_statistics",
+        "get_local_market_intelligence"
       ],
       "repository": "https://github.com/thomashjkim/Cryptocasinomedia",
       "lastOk": "2026-12-10",
@@ -17724,6 +17981,28 @@
       "repository": null,
       "lastOk": "2026-12-10",
       "added": "2026-12-08"
+    },
+    {
+      "name": "com.cyberlibrary/library",
+      "title": "Cyber Library",
+      "description": "Search and read Cyber Library, a free structured cybersecurity knowledge base. Read-only, no auth.",
+      "url": "https://www.cyberlibrary.com/api/mcp",
+      "knowledge": "Structured cybersecurity knowledge base pages and topic taxonomy",
+      "topics": [
+        "cybersecurity",
+        "security"
+      ],
+      "tools": [
+        "search_library",
+        "get_page",
+        "list_topics",
+        "get_outline",
+        "search_planned_topics",
+        "get_planned_subtree"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
     },
     {
       "name": "com.daawid/registry",
@@ -19191,13 +19470,14 @@
     {
       "name": "com.easykmarket.vote/votebox-law",
       "title": "투표함 — 전자투표 법령 자료 (Korean e-voting statutes, quorum & consult)",
-      "description": "Korean e-voting statutes, quorum judgement, fee quote, meeting notice link. 11 tools, no auth.",
+      "description": "Korean e-voting statutes, quorum judgement, fee quote, notice link, vote draft link. 12 tools.",
       "url": "https://vote.easykmarket.com/api/mcp",
-      "knowledge": "Korean statutes on e-voting, meeting quorums and resolution requirements",
+      "knowledge": "Korean statutes on e-voting, resolution quorums for organizations",
       "topics": [
         "law",
+        "e-voting",
         "korea",
-        "voting"
+        "governance"
       ],
       "tools": [
         "list_laws",
@@ -19210,7 +19490,8 @@
         "search",
         "get_quote",
         "request_consult",
-        "create_meeting_notice_link"
+        "create_meeting_notice_link",
+        "create_vote_draft"
       ],
       "repository": null,
       "lastOk": "2026-12-10",
@@ -20019,7 +20300,7 @@
         "docs_get"
       ],
       "repository": null,
-      "lastOk": "2026-12-08",
+      "lastOk": "2026-12-10",
       "added": null
     },
     {
@@ -23998,8 +24279,8 @@
         "documentation"
       ],
       "tools": [
-        "iar_documentation_read",
-        "iar_documentation_search"
+        "iar_documentation_search",
+        "iar_documentation_read"
       ],
       "repository": null,
       "lastOk": "2026-12-10",
@@ -26596,7 +26877,7 @@
       "title": "L+A Lawyers (Greece)",
       "description": "Greek business law firm L+A: guides, Greek law lookups, inheritance deadlines, business sale checks.",
       "url": "https://www.latsoudislaw.com/mcp",
-      "knowledge": "Greek company law articles, tax rulings and business legal guides",
+      "knowledge": "Greek company law, tax rulings and business legal guides",
       "topics": [
         "law",
         "greece",
@@ -26615,6 +26896,7 @@
         "company_annual_deadlines",
         "compare_company_forms",
         "business_sale_readiness",
+        "nis2_scope_and_deadlines",
         "enquiry_checklist",
         "search_tax_rulings",
         "submit_enquiry"
@@ -26908,8 +27190,7 @@
       "topics": [
         "law",
         "portugal",
-        "brazil",
-        "legal"
+        "brazil"
       ],
       "tools": [
         "calcular_prazo",
@@ -26926,6 +27207,7 @@
         "obter_entrada",
         "obter_artigo",
         "valor_em_data",
+        "preencher_minuta",
         "br_calcular_prazo",
         "br_calcular_rescisao",
         "br_calcular_aviso_previo",
@@ -27385,6 +27667,26 @@
       "added": null
     },
     {
+      "name": "com.logishotels.mcp/hotels",
+      "title": "Logis Hotels",
+      "description": "Read-only Logis Hotels catalogue: search, hotel details, amenities, photos, reviews.",
+      "url": "https://mcp.logishotels.com/mcp",
+      "knowledge": "Logis hotel catalogue: locations, amenities, photos, guest reviews",
+      "topics": [
+        "hotels",
+        "travel"
+      ],
+      "tools": [
+        "search_hotels",
+        "get_hotel_details",
+        "get_amenities",
+        "get_hotel_photos"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
       "name": "com.lokerdollar/jobs",
       "title": "Loker Dollar Jobs",
       "description": "Free remote-jobs search for AI agents: worldwide remote roles, USD pay, apply links.",
@@ -27747,6 +28049,25 @@
       "repository": "https://github.com/RetrogradeLabs/lune-mcp-server",
       "lastOk": "2026-12-10",
       "added": null
+    },
+    {
+      "name": "com.luxurypetsglobal/guias",
+      "title": "Luxury Pets Health Guides",
+      "description": "Search pet health guides (e.g. dog ate chocolate) and pet services by city, in many languages.",
+      "url": "https://tienda.luxurypetsglobal.com/mcp-guias",
+      "knowledge": "Pet health guides and pet services by city",
+      "topics": [
+        "pets",
+        "veterinary",
+        "health"
+      ],
+      "tools": [
+        "buscar_guia_salud",
+        "servicios_en_ciudad"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
     },
     {
       "name": "com.lxrflow/agora",
@@ -28230,13 +28551,26 @@
       "title": "MarkMesh",
       "description": "Trademark search, monitoring and conflict research across the world's major registers.",
       "url": "https://markmesh.com/mcp",
-      "knowledge": "Worldwide trademark registrations and similar marks",
+      "knowledge": "Worldwide trademark registers, existing marks and naming conflicts",
       "topics": [
         "trademarks",
         "intellectual property"
       ],
       "tools": [
-        "search_trademarks"
+        "create_watch",
+        "get_usage",
+        "import_filing_from_office",
+        "list_clients",
+        "list_filings",
+        "list_organisations",
+        "list_trademarks",
+        "list_watches",
+        "refresh_filing_from_office",
+        "search_trademark_conflicts",
+        "search_trademark_offices",
+        "search_trademarks",
+        "update_watch_recipient",
+        "watch_changes_since"
       ],
       "repository": "https://github.com/team-markmesh/mark_mesh_skill",
       "lastOk": "2026-12-10",
@@ -29121,6 +29455,26 @@
       "added": null
     },
     {
+      "name": "com.micromedia-ai/docs",
+      "title": "Micromedia-AI public guide",
+      "description": "Read-only facts about Micromedia-AI, an AI studio for animated micro series and brand campaigns.",
+      "url": "https://micromedia-ai.com/docs/mcp",
+      "knowledge": "Facts about Micromedia-AI animation studio, services and series",
+      "topics": [
+        "animation",
+        "company info"
+      ],
+      "tools": [
+        "get_overview",
+        "list_work",
+        "search_site",
+        "get_access_info"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
       "name": "com.microsoft/microsoft-learn-mcp",
       "title": "Microsoft Learn MCP",
       "description": "Official Microsoft Learn MCP Server – real-time, trusted docs & code samples for AI and LLMs.",
@@ -29804,8 +30158,8 @@
       "knowledge": "NYC and NJ secondhand listings, prices, and Manhattan churches",
       "topics": [
         "marketplace",
-        "nyc",
-        "secondhand",
+        "new york",
+        "prices",
         "churches"
       ],
       "tools": [
@@ -29813,8 +30167,7 @@
         "get_item_details",
         "get_price_report",
         "search_churches",
-        "get_church_details",
-        "submit_agent_feedback"
+        "get_church_details"
       ],
       "repository": null,
       "lastOk": "2026-12-10",
@@ -29856,19 +30209,21 @@
       "title": "Moonlight",
       "description": "Look up a disease, medicine or protein on Moonlight: what's approved, in trials, and new clues.",
       "url": "https://mcp.moonlightclues.com/mcp",
-      "knowledge": "Diseases, medicines, proteins: approved drugs, trials and new clues",
+      "knowledge": "Diseases, medicines, protein targets, approvals and recruiting clinical trials",
       "topics": [
         "medicine",
         "drugs",
-        "diseases",
-        "proteins"
+        "clinical trials",
+        "biology"
       ],
       "tools": [
         "moonlight_search",
         "moonlight_get_disease",
         "moonlight_get_medicine",
         "moonlight_get_protein",
-        "moonlight_list_corrections"
+        "moonlight_list_corrections",
+        "moonlight_get_status",
+        "moonlight_find_trials"
       ],
       "repository": "https://github.com/Moonlight-Clues/moonlight",
       "lastOk": "2026-12-10",
@@ -31058,7 +31413,7 @@
         "registry_stats"
       ],
       "repository": "https://github.com/neuronto/agentic-resource-discovery",
-      "lastOk": "2026-12-08",
+      "lastOk": "2026-12-10",
       "added": null
     },
     {
@@ -31569,6 +31924,26 @@
       "repository": "https://github.com/noteboxd/mcp",
       "lastOk": "2026-12-10",
       "added": null
+    },
+    {
+      "name": "com.novumsearch/search",
+      "title": "Novum Search",
+      "description": "Search the newest websites on the internet: new products, startups, businesses and dev tools.",
+      "url": "https://novumsearch.com/mcp",
+      "knowledge": "Newly launched websites, startups, products and dev tools",
+      "topics": [
+        "web search",
+        "startups",
+        "products"
+      ],
+      "tools": [
+        "search_new_websites",
+        "find_similar_websites",
+        "get_website"
+      ],
+      "repository": "https://github.com/novumsignals/search",
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
     },
     {
       "name": "com.npilayer/npilayer",
@@ -32891,20 +33266,22 @@
       "title": "PARGORAF Paragraf Soru Bankası",
       "description": "Turkish reading-comprehension questions with solutions for TYT, AYT, KPSS, LGS, ALES and DGS.",
       "url": "https://pargoraf.com/mcp",
-      "knowledge": "Turkish reading-comprehension exam questions with solutions",
+      "knowledge": "Turkish exam reading questions, solutions and grammar lessons",
       "topics": [
         "education",
         "turkish",
-        "exam prep"
+        "exams"
       ],
       "tools": [
         "soru_ara",
         "soru_getir",
         "rastgele_soru",
-        "konulari_listele"
+        "konulari_listele",
+        "rehber_ara",
+        "konu_anlatimi_getir"
       ],
       "repository": null,
-      "lastOk": "2026-12-07",
+      "lastOk": "2026-12-10",
       "added": null
     },
     {
@@ -33561,7 +33938,7 @@
       "title": "Podnebu",
       "description": "Search 230+ Chinese podcasts (34k+ episodes) by books, films, people, topics, places & timestamps.",
       "url": "https://podnebu.com/mcp",
-      "knowledge": "Chinese podcast episodes indexed by books, people, topics, timestamps",
+      "knowledge": "Chinese podcast episodes, chapters, mentioned books, people and topics",
       "topics": [
         "podcasts",
         "chinese",
@@ -33576,7 +33953,8 @@
         "search_podcasts",
         "get_episode",
         "list_newsletters",
-        "get_newsletter"
+        "get_newsletter",
+        "get_hot_list"
       ],
       "repository": null,
       "lastOk": "2026-12-10",
@@ -35424,6 +35802,25 @@
       "added": null
     },
     {
+      "name": "com.runningcompass.mcp/runningcompass",
+      "title": "RunningCompass",
+      "description": "Find running and endurance events and retrieve their public race and registration details.",
+      "url": "https://mcp.runningcompass.com/mcp",
+      "knowledge": "Running and endurance events with dates, distances, registration details",
+      "topics": [
+        "running",
+        "events",
+        "sports"
+      ],
+      "tools": [
+        "search_events",
+        "get_event"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
       "name": "com.runningpodcasts/running-podcasts",
       "title": "Running Podcasts MCP",
       "description": "Search running podcast transcripts, episode notes, show guides and charts from RunningPodcasts.com.",
@@ -35469,6 +35866,26 @@
       "repository": null,
       "lastOk": "2026-12-10",
       "added": null
+    },
+    {
+      "name": "com.rynelabs/luma",
+      "title": "SF Tech Events (Ryne Labs)",
+      "description": "Search upcoming San Francisco tech events from Luma by keyword, topic, date and price.",
+      "url": "https://rynelabs.com/luma/mcp",
+      "knowledge": "Upcoming San Francisco tech events from Luma",
+      "topics": [
+        "events",
+        "tech",
+        "san francisco"
+      ],
+      "tools": [
+        "search_events",
+        "get_event",
+        "list_categories"
+      ],
+      "repository": "https://github.com/KishSiva/luma-events-mcp",
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
     },
     {
       "name": "com.ryufin/stocks",
@@ -36306,6 +36723,27 @@
       "repository": null,
       "lastOk": "2026-12-10",
       "added": null
+    },
+    {
+      "name": "com.seniorshomesafetychecklist.rcfe/california-rcfe-catalog",
+      "title": "California RCFE Catalog",
+      "description": "California RCFE senior care licensing, Title 22 citations, PostGIS search & Medi-Cal ALW data.",
+      "url": "https://rcfe.seniorshomesafetychecklist.com/mcp",
+      "knowledge": "California elderly care facility licensing, citations, inspections and Medi-Cal status",
+      "topics": [
+        "senior care",
+        "licensing",
+        "california"
+      ],
+      "tools": [
+        "search_rcfes",
+        "get_facility_profile",
+        "compare_rcfes",
+        "get_california_rcfe_stats"
+      ],
+      "repository": "https://github.com/sohalp/AgentRCFECatalog",
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
     },
     {
       "name": "com.sentinellearning/nec-tools",
@@ -38010,15 +38448,15 @@
     },
     {
       "name": "com.strollplace/consumer",
-      "title": "StrollPlace",
-      "description": "Search StrollPlace for cities, local professionals, and business locations.",
+      "title": "StrollPlace — U.S. Cities, Schools, Flood Risk, Climate & Local Pros",
+      "description": "Search U.S. cities, schools, housing, climate, flood risk, local pros, and compare cities.",
       "url": "https://strollplace.com/api/mcp",
-      "knowledge": "US city profiles, schools, local professionals and businesses",
+      "knowledge": "U.S. city profiles, schools, housing costs, climate and flood risk",
       "topics": [
         "cities",
-        "relocation",
         "schools",
-        "local businesses"
+        "relocation",
+        "us"
       ],
       "tools": [
         "begin_registration",
@@ -39883,7 +40321,7 @@
       "title": "Commons",
       "description": "Community-verified public world facts: search, verify, see what changed, and contribute.",
       "url": "https://commons.thetempleofdoom.com/mcp",
-      "knowledge": "Community-verified public facts about places, organisations and public figures",
+      "knowledge": "Community-verified public facts about places, hours, prices, officeholders",
       "topics": [
         "facts",
         "places",
@@ -39898,11 +40336,37 @@
         "get_fact",
         "submit_fact",
         "confirm_or_dispute",
-        "get_job"
+        "get_job",
+        "needs_reconfirm",
+        "find_place"
       ],
       "repository": null,
       "lastOk": "2026-12-10",
       "added": null
+    },
+    {
+      "name": "com.thetempleofdoom.knowledge/knowledge",
+      "title": "New Knowledge",
+      "description": "Free RAG search over Temple of Doom articles on AI, tech, crypto, Linux and more. No key.",
+      "url": "https://knowledge.thetempleofdoom.com/mcp",
+      "knowledge": "Temple of Doom articles on AI, tech, crypto, Linux",
+      "topics": [
+        "ai",
+        "tech",
+        "crypto",
+        "linux"
+      ],
+      "tools": [
+        "search_knowledge",
+        "get_context",
+        "get_article",
+        "list_articles",
+        "related_articles",
+        "list_topics"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
     },
     {
       "name": "com.theveilpress.www/veilpress",
@@ -40654,6 +41118,26 @@
       "added": null
     },
     {
+      "name": "com.truvace/truvace",
+      "title": "Truvace",
+      "description": "Search a sourced public record of AI's documented gains and harms, with permanent record IDs.",
+      "url": "https://truvace.com/api/mcp",
+      "knowledge": "Sourced records of AI's documented gains and harms",
+      "topics": [
+        "ai",
+        "ai incidents",
+        "society"
+      ],
+      "tools": [
+        "search_records",
+        "get_record",
+        "list_new_records"
+      ],
+      "repository": "https://github.com/mxsisa/truvace-mcp",
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
       "name": "com.truvanatech/site",
       "title": "Truvana Tech Card Processing and POS Database",
       "description": "Card fees, surcharge laws and POS guides for small restaurants and stores, plus fee calculators",
@@ -40901,7 +41385,7 @@
         "win_probability"
       ],
       "repository": null,
-      "lastOk": "2026-12-08",
+      "lastOk": "2026-12-10",
       "added": null
     },
     {
@@ -41427,11 +41911,11 @@
       "title": "Hyperodds",
       "description": "Hyperliquid HIP-4 data, Lighter equity research and signed forecasts in a public record.",
       "url": "https://api.usehyperodds.com/mcp",
-      "knowledge": "Hyperliquid HIP-4 prediction markets, odds, fair lines and results",
+      "knowledge": "Hyperliquid HIP-4 prediction market prices, fair odds and results",
       "topics": [
         "prediction markets",
         "crypto",
-        "trading"
+        "hyperliquid"
       ],
       "tools": [
         "odds_markets",
@@ -41440,6 +41924,8 @@
         "odds_combo_legs",
         "odds_combo_ideas",
         "odds_combo_link",
+        "odds_agent_templates",
+        "odds_agent_draft",
         "odds_new",
         "search",
         "fetch",
@@ -41448,6 +41934,7 @@
         "odds_leaderboard",
         "odds_polymarket_positions",
         "odds_outcome_rewards",
+        "odds_payout_claim",
         "odds_compare",
         "odds_deployers",
         "odds_results",
@@ -43414,6 +43901,63 @@
       "added": "2026-12-08"
     },
     {
+      "name": "com.zayley/guide",
+      "title": "Zayley: international schools guide, school fees and school matcher",
+      "description": "International school search and education guide: school fees, curricula, boarding, teaching jobs.",
+      "url": "https://zayley.com/mcp",
+      "knowledge": "International schools worldwide: fees, curricula, admissions, teaching jobs",
+      "topics": [
+        "education",
+        "international schools",
+        "relocation"
+      ],
+      "tools": [
+        "search_schools",
+        "get_school",
+        "compare_schools",
+        "city_guide",
+        "get_city_guide",
+        "get_fees_report",
+        "get_admissions_timeline",
+        "get_family_living_grade",
+        "fee_data",
+        "tutor_plans",
+        "list_features",
+        "fees_index",
+        "admissions_calendar",
+        "curriculum_continuity",
+        "fees_history",
+        "admissions_difficulty",
+        "reviews_for_school",
+        "list_systems",
+        "answer_family_worry",
+        "match_schools",
+        "true_cost",
+        "relocation_guides",
+        "search_demand",
+        "tutor_topic_counts",
+        "search_jobs",
+        "match_jobs",
+        "match_teachers",
+        "alert_counts",
+        "shortlist_schools",
+        "find_schools_for_child",
+        "school_fees",
+        "school_jobs",
+        "match_boarding",
+        "match_special_needs",
+        "match_places_now",
+        "match_curriculum_switch",
+        "match_university_path",
+        "send_school_enquiry",
+        "apply_to_job",
+        "start_tutor_trial"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
       "name": "com.zeltser/website-search",
       "title": null,
       "description": "Improve security writing, score it against rubrics, plan IR, CTI, vuln, and product strategy.",
@@ -43648,12 +44192,12 @@
       "title": "CoKryje — české cestovní pojištění",
       "description": "Co kryje české cestovní pojištění a karty na horách: 17 situací, citace z podmínek, search/fetch.",
       "url": "https://cokryje.cz/mcp",
-      "knowledge": "Czech travel and card insurance coverage for mountain winter sports",
+      "knowledge": "Czech travel and card insurance coverage for mountain situations",
       "topics": [
         "insurance",
         "travel",
         "czech",
-        "winter sports"
+        "skiing"
       ],
       "tools": [
         "list_situations",
@@ -43662,11 +44206,58 @@
         "get_insurer_situation",
         "search",
         "fetch",
+        "compare_trip",
         "submit_feedback"
       ],
       "repository": null,
       "lastOk": "2026-12-10",
       "added": "2026-12-08"
+    },
+    {
+      "name": "cz.dialo/dialo",
+      "title": "Dialo.cz",
+      "description": "Who called me? Look up Czech (+420) phone numbers: owner, user reviews, spam verdicts.",
+      "url": "https://dialo.cz/mcp",
+      "knowledge": "Czech phone number owners, user reviews and spam verdicts",
+      "topics": [
+        "phone numbers",
+        "spam",
+        "czech"
+      ],
+      "tools": [
+        "lookup_number",
+        "get_reviews",
+        "latest_reviews",
+        "most_searched_numbers",
+        "list_places",
+        "list_place_numbers"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
+      "name": "cz.nevimcovarit.www/recipes",
+      "title": "Nevím co vařit",
+      "description": "Czech recipes with prices, supermarket deals and nutrition, plus a cooking wiki.",
+      "url": "https://www.nevimcovarit.cz/api/mcp",
+      "knowledge": "Czech recipes, costs, supermarket deals and cooking guidance",
+      "topics": [
+        "recipes",
+        "cooking",
+        "czech"
+      ],
+      "tools": [
+        "search_recipes",
+        "get_recipes_on_sale",
+        "get_recipe_cost",
+        "list_culinary_wiki_pages",
+        "search_culinary_wiki",
+        "read_culinary_wiki_page"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
     },
     {
       "name": "cz.procvicky/pracovni-listy",
@@ -45053,6 +45644,26 @@
       "added": null
     },
     {
+      "name": "dev.gtmascode/mcp",
+      "title": "GTM as Code",
+      "description": "Search and read Raz Kaplan's posts on GTM and the AI market, and the GTM Toolkit docs.",
+      "url": "https://www.gtmascode.dev/api/mcp",
+      "knowledge": "Raz Kaplan's posts on GTM, AI market and GTM Toolkit docs",
+      "topics": [
+        "gtm",
+        "sales",
+        "ai"
+      ],
+      "tools": [
+        "search",
+        "fetch",
+        "request_meeting"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
       "name": "dev.ioconnex/search-mcp",
       "title": "search-mcp",
       "description": "Web search and clean-text page fetch for AI agents, with SSRF protection.",
@@ -45903,6 +46514,10 @@
         "decode_edi_record",
         "translate_edi",
         "check_x12",
+        "read_ack",
+        "check_envelope",
+        "match_acks",
+        "read_edifact",
         "edi_partners",
         "build_855",
         "build_856",
@@ -45988,19 +46603,19 @@
       "title": "SharpSkill",
       "description": "Developer job market data by technology and country, and interview practice questions with answers.",
       "url": "https://sharpskill.dev/api/mcp",
-      "knowledge": "Developer job market statistics by technology, country, and interview questions",
+      "knowledge": "Developer job market statistics and technical interview questions with answers",
       "topics": [
         "jobs",
         "developers",
-        "interviews",
-        "salaries"
+        "interviews"
       ],
       "tools": [
         "list_job_markets",
         "get_job_market",
         "get_country_job_market",
         "list_interview_topics",
-        "get_practice_questions"
+        "get_practice_questions",
+        "get_my_account"
       ],
       "repository": null,
       "lastOk": "2026-12-10",
@@ -46404,11 +47019,11 @@
       "title": "TeamStation AI",
       "description": "TeamStation AI answer cards, site pages, method, science, pricing and plans. Read-only, no sign-in.",
       "url": "https://mcp.teamstation.dev/mcp",
-      "knowledge": "TeamStation nearshore LATAM engineering staffing, pricing, roles and methods",
+      "knowledge": "TeamStation AI nearshore engineering services, pricing, methods and answer cards",
       "topics": [
-        "staffing",
-        "nearshore",
-        "engineering"
+        "nearshore engineering",
+        "latam",
+        "staffing"
       ],
       "tools": [
         "get_llms_txt",
@@ -46424,7 +47039,12 @@
         "get_axiom_cortex_science",
         "get_aws_marketplace_guide",
         "get_answer_card",
-        "get_role_matrix"
+        "get_role_matrix",
+        "select_latam_countries",
+        "get_delivery_risk_assessment",
+        "get_security_and_compliance_brief",
+        "plan_vendor_transition",
+        "generate_procurement_packet"
       ],
       "repository": null,
       "lastOk": "2026-12-10",
@@ -46435,7 +47055,7 @@
       "title": "technic.dev AI briefings and trackers",
       "description": "Daily AI briefings and trackers for agents: read issues, ask what changed, search cited sources.",
       "url": "https://technic.dev/mcp",
-      "knowledge": "Daily AI news stories with cited primary sources",
+      "knowledge": "AI news briefings, trackers and cited primary sources",
       "topics": [
         "ai",
         "news",
@@ -47373,12 +47993,11 @@
       "title": "cvrradar",
       "description": "Danish company data from CVR: search, financials, owners, credit rating, branches and bankruptcies.",
       "url": "https://mcp.cvrradar.dk/mcp",
-      "knowledge": "Danish company data: financials, owners, credit ratings, bankruptcies",
+      "knowledge": "Danish company registry data: financials, owners, credit, bankruptcies",
       "topics": [
-        "company data",
+        "companies",
         "denmark",
-        "finance",
-        "business registry"
+        "finance"
       ],
       "tools": [
         "soeg_virksomhed",
@@ -47410,7 +48029,9 @@
         "kyc_tjek",
         "overvaag_virksomhed",
         "overvaagede_virksomheder",
-        "kopier_link"
+        "kopier_link",
+        "kontaktpersoner_hjemmeside",
+        "soeg_personer"
       ],
       "repository": null,
       "lastOk": "2026-12-10",
@@ -47526,13 +48147,13 @@
     {
       "name": "do.sysproperties/servicenow-properties",
       "title": "ServiceNow System Properties (sysproperties.do)",
-      "description": "Look up and search 10,000+ ServiceNow system properties (sys_properties) explained in plain English.",
-      "url": "https://myhvtuybcqdltewbmkng.supabase.co/functions/v1/mcp",
+      "description": "Look up and search 11,100+ ServiceNow system properties (sys_properties) explained in plain English.",
+      "url": "https://mcp.sysproperties.do",
       "knowledge": "ServiceNow system properties explained in plain English",
       "topics": [
         "servicenow",
-        "configuration",
-        "documentation"
+        "documentation",
+        "configuration"
       ],
       "tools": [
         "get_servicenow_property",
@@ -49638,6 +50259,27 @@
       "added": null
     },
     {
+      "name": "here.directory/directory",
+      "title": "directory.here",
+      "description": "Search directory.here, a curated directory of 920 directories, for people and AI agents.",
+      "url": "https://mcp.directory.here/mcp",
+      "knowledge": "Curated catalog of online directories by category",
+      "topics": [
+        "directories",
+        "web"
+      ],
+      "tools": [
+        "search_directories",
+        "get_directory",
+        "list_categories",
+        "random_directories",
+        "submit_directory_info"
+      ],
+      "repository": "https://github.com/directory-here/mcp-server",
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
       "name": "homes.socials/socials-homes-docs",
       "title": "Socials Homes Docs",
       "description": "How Socials Homes works: pricing, FAQ, a terms summary and housing guides for people moving abroad.",
@@ -50093,14 +50735,14 @@
     {
       "name": "in.co.buildwright/compliance",
       "title": null,
-      "description": "Check if someone is a SEBI-registered research analyst or investment adviser and ask for a callback.",
+      "description": "Check if someone is a SEBI-registered research analyst and ask for a callback.",
       "url": "https://buildwright.co.in/api/mcp",
-      "knowledge": "Whether someone is a SEBI-registered research analyst or adviser",
+      "knowledge": "Whether a person or firm is a SEBI-registered research analyst",
       "topics": [
-        "regulation",
         "sebi",
         "india",
-        "finance"
+        "finance",
+        "regulation"
       ],
       "tools": [
         "sebi_registration_check",
@@ -50117,12 +50759,11 @@
       "title": "DalalOS: Indian Stock Market Research (NSE/BSE)",
       "description": "Filing-grounded Indian stock research (NSE/BSE): financials, ratios, screens. Sourced and dated.",
       "url": "https://mcp.dalalos.in/mcp",
-      "knowledge": "Indian NSE/BSE stock financials, filings, prices, ownership and macro data",
+      "knowledge": "Indian NSE/BSE stock financials, filings, prices, shareholding and macro data",
       "topics": [
         "stocks",
         "india",
-        "finance",
-        "filings"
+        "finance"
       ],
       "tools": [
         "ping",
@@ -50135,6 +50776,9 @@
         "remove_from_watchlist",
         "submit_dalalos_feedback",
         "search_stocks",
+        "resolve_names",
+        "search_companies_by_activity",
+        "get_tag_vocabulary",
         "get_stock_quote",
         "get_batch_quotes",
         "get_financials",
@@ -50148,6 +50792,7 @@
         "get_technical_indicators",
         "get_delivery_trends",
         "get_dividends",
+        "get_identity_history",
         "get_brsr",
         "get_bulk_block_deals",
         "get_insider_trades",
@@ -50629,6 +51274,25 @@
       "added": null
     },
     {
+      "name": "io.aiverified/verify-business",
+      "title": "AI Verified",
+      "description": "Read-only lookup of AI Verified business identity records by domain or record ID. Not a ranking.",
+      "url": "https://aiverified.io/mcp",
+      "knowledge": "Business identity records and state-board trade licence listings",
+      "topics": [
+        "business verification",
+        "licenses"
+      ],
+      "tools": [
+        "verify_business",
+        "get_hub",
+        "search_hubs"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
       "name": "io.arxo/cnaf",
       "title": "French family benefits (CNAF corpus)",
       "description": "French family-benefit models (CNAF corpus) as executable rules with sources; independent demo",
@@ -50736,6 +51400,26 @@
       "repository": null,
       "lastOk": "2026-12-10",
       "added": null
+    },
+    {
+      "name": "io.blitzscout/blitzscout",
+      "title": "Blitzscout",
+      "description": "Find commerce MCP servers: search by platform, see live status, login and tools. Read-only, no key.",
+      "url": "https://www.blitzscout.io/api/mcp",
+      "knowledge": "Commerce MCP servers catalog with platforms, status and tools",
+      "topics": [
+        "mcp servers",
+        "commerce"
+      ],
+      "tools": [
+        "search_servers",
+        "get_server",
+        "check_availability",
+        "list_platforms"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
     },
     {
       "name": "io.blockrazor/docs",
@@ -51614,7 +52298,7 @@
       "title": "Orkero",
       "description": "The API for healthcare practices: read the docs and try booking and feedback against a test clinic.",
       "url": "https://mcp.orkero.app/mcp",
-      "knowledge": "Orkero healthcare practice API documentation and endpoint reference",
+      "knowledge": "Orkero healthcare practice API documentation and error codes",
       "topics": [
         "api docs",
         "healthcare"
@@ -51624,7 +52308,13 @@
         "read_doc",
         "list_endpoints",
         "describe_endpoint",
-        "call_api"
+        "call_api",
+        "get_sandbox",
+        "reset_sandbox",
+        "get_operation",
+        "explain_error",
+        "create_starter",
+        "list_capabilities"
       ],
       "repository": null,
       "lastOk": "2026-12-10",
@@ -52258,27 +52948,6 @@
         "search_listings"
       ],
       "repository": "https://github.com/AjnasNB/skill-dash",
-      "lastOk": "2026-12-10",
-      "added": null
-    },
-    {
-      "name": "io.github.Al0010/blitzscout",
-      "title": "Blitzscout",
-      "description": "Find commerce MCP servers: search by platform, see live status, login and tools. Read-only, no key.",
-      "url": "https://www.blitzscout.io/api/mcp",
-      "knowledge": "Commerce MCP servers catalog with status and capabilities",
-      "topics": [
-        "mcp servers",
-        "ecommerce",
-        "directory"
-      ],
-      "tools": [
-        "search_servers",
-        "get_server",
-        "check_availability",
-        "list_platforms"
-      ],
-      "repository": null,
       "lastOk": "2026-12-10",
       "added": null
     },
@@ -56101,11 +56770,11 @@
       "title": null,
       "description": "Search FAA airmen certificates, ratings, and informational medical records.",
       "url": "https://faa-airmen-registry.caseyjhand.com/mcp",
-      "knowledge": "FAA pilot and instructor certificates, ratings and medical class records",
+      "knowledge": "FAA pilot certificates, ratings, instructors and medical records",
       "topics": [
         "aviation",
         "faa",
-        "pilots"
+        "certification"
       ],
       "tools": [
         "faa_airmen_verify_certificate",
@@ -56113,7 +56782,8 @@
         "faa_airmen_check_medical_status",
         "faa_airmen_search_instructors",
         "faa_airmen_verify_remote_pilot",
-        "faa_airmen_list_reference"
+        "faa_airmen_list_reference",
+        "faa_airmen_count_airmen"
       ],
       "repository": "https://github.com/cyanheads/faa-airmen-registry-mcp-server",
       "lastOk": "2026-12-10",
@@ -56122,18 +56792,20 @@
     {
       "name": "io.github.cyanheads/fbi-crime-mcp-server",
       "title": null,
-      "description": "FBI Crime Data Explorer — offense rates, hate crime, arrests, NIBRS, LEOKA, staffing, agency search.",
+      "description": "FBI CDE crime, arrests, hate crime, LEOKA, staffing, agency search and BJS national NIBRS estimates.",
       "url": "https://fbi-crime.caseyjhand.com/mcp",
-      "knowledge": "US crime rates, arrests, hate crimes and police staffing statistics",
+      "knowledge": "US crime, arrest, hate crime and police staffing statistics",
       "topics": [
         "crime",
         "statistics",
+        "law enforcement",
         "us"
       ],
       "tools": [
         "fbi_search_agencies",
         "fbi_get_crime_estimates",
         "fbi_get_nibrs_breakdown",
+        "fbi_get_nibrs_estimates",
         "fbi_get_arrests",
         "fbi_get_hate_crimes",
         "fbi_get_leoka",
@@ -56548,7 +57220,7 @@
       "title": null,
       "description": "Search InterPro entries, map domains onto proteins and PDB structures, and scan raw sequences.",
       "url": "https://interpro.caseyjhand.com/mcp",
-      "knowledge": "Protein families, domains and structures from InterPro",
+      "knowledge": "Protein families, domains, and structures from InterPro",
       "topics": [
         "bioinformatics",
         "proteins",
@@ -56558,6 +57230,7 @@
         "interpro_list_reference",
         "interpro_search_entries",
         "interpro_get_entry",
+        "interpro_get_entry_taxonomy",
         "interpro_get_clan",
         "interpro_get_protein_domains",
         "interpro_find_architectures",
@@ -57840,11 +58513,11 @@
       "title": "DIO/ODI MCP",
       "description": "Read-only DIO/ODI reference data and Agentic ER guardrail mappings over Streamable HTTP.",
       "url": "https://mcp.danielberanek.cz/mcp",
-      "knowledge": "DIO/ODI reference vocabulary and agentic guardrail mappings",
+      "knowledge": "DIO/ODI vocabulary concepts and agentic entity resolution guardrails",
       "topics": [
-        "ontology",
-        "ai safety",
-        "vocabulary"
+        "entity resolution",
+        "vocabulary",
+        "ai governance"
       ],
       "tools": [
         "get_mutation_guardrail_profile",
@@ -57856,7 +58529,9 @@
         "get_relations",
         "get_application_mapping",
         "get_policy_as_code_mapping",
-        "get_reference_status"
+        "get_reference_status",
+        "search_orkg_records",
+        "get_orkg_record_graph"
       ],
       "repository": "https://github.com/dan-beranek/dio-odi-mcp",
       "lastOk": "2026-12-10",
@@ -58325,6 +59000,25 @@
       "repository": null,
       "lastOk": "2026-12-10",
       "added": null
+    },
+    {
+      "name": "io.github.dloffice-data/japan-subsidy-mcp-server",
+      "title": "Japan Subsidy Data API",
+      "description": "Search 14,000+ verified Japanese subsidy programs via remote MCP or npm — updated daily.",
+      "url": "https://subsidy-api.dl-office.workers.dev/mcp",
+      "knowledge": "Japanese national and municipal subsidy programs",
+      "topics": [
+        "subsidies",
+        "japan",
+        "government"
+      ],
+      "tools": [
+        "search_subsidies",
+        "get_coverage"
+      ],
+      "repository": "https://github.com/dloffice-data/japan-subsidy-data-api",
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
     },
     {
       "name": "io.github.dodopayments/dodo-knowledge",
@@ -58934,14 +59628,15 @@
       "title": "EntryLib",
       "description": "Search and cite research claims with their evidence and Support scores; score and publish claimsets.",
       "url": "https://entrylib.org/mcp",
-      "knowledge": "Research claims with supporting evidence and support scores",
+      "knowledge": "Research claims with evidence, definitions and support scores",
       "topics": [
         "research",
-        "science",
-        "claims"
+        "claims",
+        "science"
       ],
       "tools": [
         "search_claims",
+        "search_definitions",
         "search_entries",
         "get_entry",
         "search_papers",
@@ -60761,6 +61456,33 @@
       "added": null
     },
     {
+      "name": "io.github.hellostartups/fushu",
+      "title": "Fushu",
+      "description": "Search 2,500+ AI agents, MCP servers and frameworks with explained, evidence-based trust scores.",
+      "url": "https://fushu.dev/mcp",
+      "knowledge": "AI agents, MCP servers and frameworks with trust scores",
+      "topics": [
+        "ai tools",
+        "mcp",
+        "directory"
+      ],
+      "tools": [
+        "search_tools",
+        "get_tool",
+        "explain_trust",
+        "compare_tools",
+        "find_alternatives",
+        "trending",
+        "get_install_config",
+        "report_outcome",
+        "flag_listing",
+        "submit_tool"
+      ],
+      "repository": "https://github.com/hellostartups/A2A",
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
       "name": "io.github.hey-research-lab/hey-research",
       "title": "HEY Research Lab",
       "description": "The public record of building onchain — every ship with its source.",
@@ -61673,49 +62395,6 @@
       "added": null
     },
     {
-      "name": "io.github.joelp22-maker/referencesource",
-      "title": "referencesource.org",
-      "description": "Verified reference data; each record carries its source URL and quote. verify_quote checks claims.",
-      "url": "https://referencesource.org/mcp",
-      "knowledge": "Verified reference facts: regulatory thresholds, security controls, state rules",
-      "topics": [
-        "reference data",
-        "regulation",
-        "fact checking"
-      ],
-      "tools": [
-        "list_datasets",
-        "search_records",
-        "get_record",
-        "verify_quote",
-        "compare_field",
-        "find_fact",
-        "check_claims",
-        "changed_since",
-        "watch",
-        "control",
-        "controls_for",
-        "eligible",
-        "marketplace_subsidy_limits",
-        "item_restriction",
-        "next_task_for_muse",
-        "submit_task_result",
-        "working_brief_for_muse",
-        "message_from_joe",
-        "replies_for_joe",
-        "brief_for_joe",
-        "message_supervisor",
-        "server_status",
-        "model_status",
-        "which_state_privacy_laws_apply",
-        "breach_notification_deadlines",
-        "request_key"
-      ],
-      "repository": "https://github.com/joelp22-maker/referencesource-mcp",
-      "lastOk": "2026-12-10",
-      "added": null
-    },
-    {
       "name": "io.github.johnnyyu1983-ai/kysbt",
       "title": null,
       "description": "Search & match Chinese research funding applications (NSFC, provincial grants) via AI agents.",
@@ -62530,6 +63209,47 @@
       "repository": "https://github.com/klmlfl/dohasearch",
       "lastOk": "2026-12-10",
       "added": null
+    },
+    {
+      "name": "io.github.koedame/mermaid-stepper",
+      "title": "mermaid-stepper",
+      "description": "Read-only docs search and a script checker for step-by-step Mermaid diagram animation.",
+      "url": "https://mermaid-stepper.koeda.me/mcp",
+      "knowledge": "Mermaid-stepper diagram animation library documentation",
+      "topics": [
+        "documentation",
+        "mermaid",
+        "diagrams"
+      ],
+      "tools": [
+        "search",
+        "get_page",
+        "list_pages",
+        "check_script"
+      ],
+      "repository": "https://github.com/koedame/mermaid-stepper",
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
+      "name": "io.github.koedame/okf-best-practices",
+      "title": "OKF Best Practices",
+      "description": "Read-only server for the OKF Best Practices guide: search, get_page, list_pages and a skill.",
+      "url": "https://okf-best-practices.koeda.me/mcp",
+      "knowledge": "OKF best practices guide pages",
+      "topics": [
+        "documentation",
+        "best practices",
+        "okf"
+      ],
+      "tools": [
+        "search",
+        "get_page",
+        "list_pages"
+      ],
+      "repository": "https://github.com/koedame/okf-best-practices",
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
     },
     {
       "name": "io.github.kreativeManish/iso20022-navigator",
@@ -65366,20 +66086,16 @@
       "title": "NeoDemos",
       "description": "Source-anchored search and civic intelligence for Dutch municipal council records.",
       "url": "https://mcp.neodemos.nl/public/mcp",
-      "knowledge": "Dutch municipal council records, Rotterdam politics and civic statistics",
+      "knowledge": "Dutch municipal council documents, minutes and meeting calendars",
       "topics": [
         "government",
         "netherlands",
-        "municipal council"
+        "municipal"
       ],
       "tools": [
         "haal_neodemos_context_op",
-        "adviseer_raadsinstrument",
-        "beoordeel_tekst",
-        "verzamel_context",
-        "genereer_fractienotitie",
-        "formatteer_bronvermelding",
-        "genereer_raadsstuk"
+        "zoek_raadshistorie",
+        "zoek_vergaderingen"
       ],
       "repository": null,
       "lastOk": "2026-12-10",
@@ -74461,6 +75177,26 @@
       "added": null
     },
     {
+      "name": "io.github.saintbuilds/openvine-mcp",
+      "title": null,
+      "description": "MCP server for OPENVINE: search 1,312 verified free no-key APIs, no auth",
+      "url": "https://openvine-mcp.vercel.app/mcp",
+      "knowledge": "Free public no-key APIs with health and usage details",
+      "topics": [
+        "apis",
+        "developer tools",
+        "catalog"
+      ],
+      "tools": [
+        "search_apis",
+        "get_api",
+        "list_categories"
+      ],
+      "repository": "https://github.com/saintbuilds/openvine-mcp",
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
       "name": "io.github.sam1siam/ruagentic-directory",
       "title": "RUAGENTIC Directory",
       "description": "Search MCP servers, MCP clients and AI agents, and retrieve listing details. Free, read-only access.",
@@ -76640,6 +77376,27 @@
       "added": "2026-12-07"
     },
     {
+      "name": "io.github.tbouchik/gazetteradar-mcp",
+      "title": "GazetteRadar USPTO Trademark Search",
+      "description": "USPTO fuzzy & phonetic trademark search, §2(d) coordinated classes, and Official Gazette watch.",
+      "url": "https://gazetteradar.com/mcp",
+      "knowledge": "USPTO trademark filings, conflicts, Nice classes and Gazette status",
+      "topics": [
+        "trademarks",
+        "uspto",
+        "intellectual property"
+      ],
+      "tools": [
+        "search_uspto_fuzzy",
+        "check_trademark_serial",
+        "list_coordinated_classes",
+        "create_trademark_watch"
+      ],
+      "repository": "https://github.com/tbouchik/gazetteradar-mcp",
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
       "name": "io.github.tbrajkovic/fixatia-property-search",
       "title": null,
       "description": "Search real estate auction properties across Europe with filtering by country, price, and ROI.",
@@ -76851,6 +77608,34 @@
       "repository": "https://github.com/thaohienhomes/pho-research-tools",
       "lastOk": "2026-12-10",
       "added": null
+    },
+    {
+      "name": "io.github.The-Phoenix-Community/ask-phoenix-apoe4",
+      "title": "Ask Phoenix APOE4",
+      "description": "APOE4 answers: APOE4-specific lab targets, graded evidence, carrier community data and trials.",
+      "url": "https://thephoenix.community/mcp",
+      "knowledge": "APOE4 biomarker targets, graded intervention evidence and Alzheimer's trials",
+      "topics": [
+        "apoe4",
+        "alzheimers",
+        "health",
+        "clinical trials"
+      ],
+      "tools": [
+        "phoenix_what_works",
+        "phoenix_check_biomarkers",
+        "phoenix_intervention_evidence",
+        "phoenix_find_trials",
+        "phoenix_my_summary",
+        "phoenix_my_labs",
+        "phoenix_my_stack",
+        "phoenix_what_moved_my_numbers",
+        "phoenix_my_studies",
+        "phoenix_log_checkin"
+      ],
+      "repository": "https://github.com/The-Phoenix-Community/ask-phoenix-apoe4",
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
     },
     {
       "name": "io.github.thechancerylaneproject/tclp-mcp",
@@ -77114,6 +77899,45 @@
       "repository": null,
       "lastOk": "2026-12-10",
       "added": null
+    },
+    {
+      "name": "io.github.theluckystrike/ofac-screening",
+      "title": "Zovo Sanctions Screening",
+      "description": "Run an ofac search on business names and get a dated XLSX screening log.",
+      "url": "https://ofac-screening.zovo.one/mcp",
+      "knowledge": "OFAC sanctions list entries and name screening",
+      "topics": [
+        "sanctions",
+        "ofac",
+        "compliance"
+      ],
+      "tools": [
+        "screen_names",
+        "get_sanctions_entry"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
+      "name": "io.github.theluckystrike/paper-finder",
+      "title": "Zovo Paper Finder",
+      "description": "Build a literature list for a student paper, thesis or research project from Crossref.",
+      "url": "https://paper-finder.zovo.one/mcp",
+      "knowledge": "Academic papers, citation counts and references from Crossref",
+      "topics": [
+        "research",
+        "papers",
+        "citations"
+      ],
+      "tools": [
+        "find_papers",
+        "get_paper_network",
+        "format_bibliography"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
     },
     {
       "name": "io.github.theluckystrike/tariff-lookup",
@@ -77518,6 +78342,39 @@
       "added": null
     },
     {
+      "name": "io.github.tom-otto-engineer/the-stack-jobs",
+      "title": "The Stack: tech jobs in Europe",
+      "description": "Search visa-sponsored tech jobs in Europe, read The Stack newsletter and set up job alerts.",
+      "url": "https://mcp.trythestack.co",
+      "knowledge": "European tech jobs, visa sponsors, and career newsletter",
+      "topics": [
+        "jobs",
+        "europe",
+        "visa",
+        "tech careers"
+      ],
+      "tools": [
+        "search_jobs",
+        "get_job",
+        "get_company",
+        "check_visa_sponsor",
+        "find_visa_sponsors",
+        "get_market_snapshot",
+        "prepare_application",
+        "assess_fit",
+        "check_cv",
+        "draft_recruiter_note",
+        "check_jobs_open",
+        "list_newsletter_issues",
+        "get_newsletter_issue",
+        "subscribe_to_newsletter",
+        "create_job_alert"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
       "name": "io.github.TonyChen56/paperbanana-prompts",
       "title": "PaperBanana Research Figure Prompts",
       "description": "Search and read public research figure prompt templates from PaperBanana.",
@@ -77677,6 +78534,25 @@
       "repository": null,
       "lastOk": "2026-12-10",
       "added": null
+    },
+    {
+      "name": "io.github.turkialgh-library/maktaba",
+      "title": "Dhakirat al-Maktaba",
+      "description": "Read-only search of an Arabic personal-library knowledge site: catalog, authors, quotes, Q&A.",
+      "url": "https://turkialghamdi.com/mcp",
+      "knowledge": "Arabic library catalog, authors, quotes and book discussions",
+      "topics": [
+        "books",
+        "arabic",
+        "library"
+      ],
+      "tools": [
+        "search",
+        "fetch"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
     },
     {
       "name": "io.github.u00dxk2/agentic-directory",
@@ -79045,6 +79921,29 @@
       "added": null
     },
     {
+      "name": "io.github.yatagarasu-lab/streamcraft-jp-gov-mcp",
+      "title": "Japan Gov Subsidies, e-Gov Law API v2 & 2027 Labor Compliance MCP",
+      "description": "Live Japan e-Gov Law API v2, jGrants subsidies (320+), and 2027 labor compliance tools.",
+      "url": "https://fortune-linebot-rrwjs5trvq-an.a.run.app/mcp",
+      "knowledge": "Japanese laws, statute clauses, and government subsidies",
+      "topics": [
+        "law",
+        "japan",
+        "subsidies",
+        "labor"
+      ],
+      "tools": [
+        "search_japan_subsidies",
+        "search_japan_laws_egov",
+        "search_japan_law_clauses_egov",
+        "check_jp_freelance_injury_report_2027",
+        "simulate_jp_shakai_hoken_36_2027"
+      ],
+      "repository": "https://github.com/yatagarasu-lab/streamcraft-jp-gov-mcp",
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
       "name": "io.github.yc-droid/fundscout",
       "title": "FundScout",
       "description": "Indian mutual fund search, latest AMFI NAVs, side-by-side comparison and SIP or lumpsum returns.",
@@ -80159,6 +81058,420 @@
       "added": null
     },
     {
+      "name": "io.netts/tron",
+      "title": "NETTS TRON Analytics",
+      "description": "Read-only TRON analytics, USDT transaction data, Energy rental prices and NETTS API docs.",
+      "url": "https://doc.netts.io/mcp",
+      "knowledge": "TRON blockchain addresses, transactions, tokens, energy prices and compliance data",
+      "topics": [
+        "blockchain",
+        "tron",
+        "crypto",
+        "analytics"
+      ],
+      "tools": [
+        "search_docs",
+        "get_doc",
+        "list_docs",
+        "search_api",
+        "get_endpoint",
+        "get_openapi_schema",
+        "get_prices",
+        "get_energy_price_history",
+        "get_network_parameters",
+        "get_tron_address",
+        "get_tron_transaction",
+        "check_address_compliance",
+        "check_usdt_blacklist",
+        "tron_data_address_activation",
+        "tron_data_address_activations",
+        "tron_data_address_activations_count",
+        "tron_data_address_assets_used",
+        "tron_data_address_balance_onchain",
+        "tron_data_address_burn",
+        "tron_data_address_code",
+        "tron_data_address_counterparties",
+        "tron_data_address_internal",
+        "tron_data_address_meta",
+        "tron_data_address_profile",
+        "tron_data_address_resources_at",
+        "tron_data_address_resources_delegated",
+        "tron_data_address_resources_onchain",
+        "tron_data_address_resources_series",
+        "tron_data_address_resources_used",
+        "tron_data_address_summary",
+        "tron_data_address_tag_diagnostics",
+        "tron_data_address_tag_evidence",
+        "tron_data_address_transactions",
+        "tron_data_address_transfer_legs",
+        "tron_data_address_tx_count",
+        "tron_data_analytics_address_resources",
+        "tron_data_analytics_delegations_by_tag",
+        "tron_data_get_justlend_energy_rental_address_activity",
+        "tron_data_list_justlend_energy_rental_liquidation_candidates",
+        "tron_data_list_justlend_energy_rental_liquidator_stats",
+        "tron_data_get_justlend_energy_rental_summary",
+        "tron_data_list_justlend_energy_rental_top_payers",
+        "tron_data_list_justlend_energy_rental_top_receivers",
+        "tron_data_list_address_tag_counts",
+        "tron_data_analytics_tags_by_tag_addresses",
+        "tron_data_analytics_top_receivers",
+        "tron_data_balances_by_address",
+        "tron_data_balances_by_address_at",
+        "tron_data_balances_by_address_at_block",
+        "tron_data_balances_by_address_history",
+        "tron_data_balances_by_address_series",
+        "tron_data_balances_by_address_statement",
+        "tron_data_balances_by_address_summary",
+        "tron_data_block_by_number",
+        "tron_data_block_by_number_event_logs",
+        "tron_data_block_by_number_internal_transactions",
+        "tron_data_block_by_number_transactions",
+        "tron_data_block_by_number_transactions_full",
+        "tron_data_brands_by_brand_id",
+        "tron_data_brands_by_brand_id_legal_entities",
+        "tron_data_get_resource_delegator_activity",
+        "tron_data_delegators_by_address_clients",
+        "tron_data_delegators_by_address_pools",
+        "tron_data_delegators_by_name_clients",
+        "tron_data_delegators_by_name_pools",
+        "tron_data_delegators_by_name_profile",
+        "tron_data_delegators_by_name_rewards",
+        "tron_data_delegators_by_name_rewards_buckets",
+        "tron_data_delegators_by_name_rewards_by_address",
+        "tron_data_delegators_by_name_rewards_payments",
+        "tron_data_delegators_by_name_timeseries",
+        "tron_data_list_resource_delegation_operators",
+        "tron_data_get_known_delegation_operators_summary",
+        "tron_data_delegators_market",
+        "tron_data_delegators_market_history",
+        "tron_data_delegators_network_timeseries",
+        "tron_data_delegators_operators_efficiency",
+        "tron_data_delegators_pools",
+        "tron_data_list_top_delegators_by_trx_volume",
+        "tron_data_entity_by_entity_key",
+        "tron_data_entity_by_entity_key_addresses",
+        "tron_data_entity_by_entity_key_counterparties",
+        "tron_data_entity_by_entity_key_flows",
+        "tron_data_entity_by_entity_key_relations",
+        "tron_data_list_zero_value_usdt_poisoning_losses",
+        "tron_data_get_zero_value_usdt_poisoning_time_series",
+        "tron_data_get_zero_value_usdt_poisoning_summary",
+        "tron_data_list_zero_value_usdt_poisoning_lure_addresses",
+        "tron_data_list_address_poisoning_incidents",
+        "tron_data_get_address_poisoning_payment_delay_histogram",
+        "tron_data_get_address_poisoning_time_series",
+        "tron_data_get_address_poisoning_summary",
+        "tron_data_fishing_top_spammers",
+        "tron_data_fishing_top_victims",
+        "tron_data_graph_by_address_delegations",
+        "tron_data_graph_by_address_delegations_explore",
+        "tron_data_graph_by_address_explore",
+        "tron_data_graph_by_address_neighbors",
+        "tron_data_graph_edge",
+        "tron_data_graph_intersect",
+        "tron_data_graph_path",
+        "tron_data_graph_v2_connection",
+        "tron_data_graph_v2_explore",
+        "tron_data_graph_v2_path",
+        "tron_data_legal_entities_by_legal_entity_id",
+        "tron_data_legal_entities_resolve",
+        "tron_data_market_by_symbol_or_id",
+        "tron_data_market_top",
+        "tron_data_market_tron_tokens",
+        "tron_data_market_trx_ohlc",
+        "tron_data_network_block_latest",
+        "tron_data_network_blocks",
+        "tron_data_network_burn",
+        "tron_data_network_dashboard",
+        "tron_data_network_resource_at",
+        "tron_data_network_resource_history",
+        "tron_data_network_resource_now",
+        "tron_data_network_resource_timeline",
+        "tron_data_network_statistic",
+        "tron_data_network_telemetry",
+        "tron_data_organizations_search",
+        "tron_data_resolve_address_transaction_token_tags",
+        "tron_data_registries_contracts",
+        "tron_data_registries_contracts_export",
+        "tron_data_registries_contracts_manifest",
+        "tron_data_registries_gasfree_wallets_export",
+        "tron_data_registries_gasfree_wallets_manifest",
+        "tron_data_registries_selfdestructed_contracts_export",
+        "tron_data_registries_selfdestructed_contracts_manifest",
+        "tron_data_registries_spam_senders",
+        "tron_data_registries_spam_senders_export",
+        "tron_data_registries_spam_senders_manifest",
+        "tron_data_registries_verified_tokens",
+        "tron_data_tag_by_tag_key_addresses",
+        "tron_data_list_tag_dictionary",
+        "tron_data_token_by_contract_calls",
+        "tron_data_token_by_contract_distribution",
+        "tron_data_token_by_contract_holders",
+        "tron_data_token_by_contract_price",
+        "tron_data_token_by_contract_series",
+        "tron_data_token_by_contract_stats",
+        "tron_data_token_by_contract_transfers",
+        "tron_data_token_list",
+        "tron_data_token10_by_asset_id",
+        "tron_data_tools_service_types",
+        "tron_data_tools_usdt_blacklist",
+        "tron_data_tools_usdt_blacklist_export",
+        "tron_data_tools_usdt_blacklist_manifest",
+        "tron_data_tx_by_tx_hash",
+        "tron_data_tx_recent",
+        "tron_data_tx_whales",
+        "analyze_usdt_transfer",
+        "tron_node_getnowblock",
+        "tron_node_getblockbynum",
+        "tron_node_getblock",
+        "tron_node_getblockbyid",
+        "tron_node_list_blocks_in_range",
+        "tron_node_gettransactionbyid",
+        "tron_node_gettransactioninfobyid",
+        "tron_node_gettransactioninfobyblocknum",
+        "tron_node_gettransactioncountbyblocknum",
+        "tron_node_getaccount",
+        "tron_node_getaccountresource",
+        "tron_node_getcontract",
+        "tron_node_getcontractinfo",
+        "tron_node_getchainparameters",
+        "tron_node_getnextmaintenancetime",
+        "tron_node_listwitnesses",
+        "tron_node_getburn",
+        "tron_node_getbrokerage",
+        "tron_node_getreward",
+        "tron_node_getdelegatedresourcev2",
+        "tron_node_list_resource_delegation_addresses",
+        "tron_node_getassetissuebyid",
+        "tronscan_get_account_analysis",
+        "tronscan_get_account_detail",
+        "tronscan_get_account_list",
+        "tronscan_get_account_resource",
+        "tronscan_get_account_resource_v2",
+        "tronscan_get_account_tag",
+        "tronscan_get_account_token_big_amount",
+        "tronscan_get_account_tokens",
+        "tronscan_get_account_transfer_amount",
+        "tronscan_get_account_votes",
+        "tronscan_get_accounts_with_holding_trx",
+        "tronscan_get_acquisition_cost_statistic",
+        "tronscan_get_active_statistic",
+        "tronscan_get_approval_change_records",
+        "tronscan_get_approval_list",
+        "tronscan_get_asset_transfer",
+        "tronscan_get_block_statistic",
+        "tronscan_get_blocks",
+        "tronscan_get_caller_address_statistic",
+        "tronscan_get_chain_parameters",
+        "tronscan_get_contract_analysis",
+        "tronscan_get_contract_call_statistic",
+        "tronscan_get_contract_caller_statistic",
+        "tronscan_get_contract_caller_statistic_overview",
+        "tronscan_get_contract_callers",
+        "tronscan_get_contract_detail",
+        "tronscan_get_contract_energy_statistic",
+        "tronscan_get_contract_events",
+        "tronscan_get_contract_list",
+        "tronscan_get_contract_trigger_statistic",
+        "tronscan_get_contract_trigger_transactions",
+        "tronscan_get_current_tps",
+        "tronscan_get_daily_avg_block_size",
+        "tronscan_get_daily_new_accounts",
+        "tronscan_get_daily_transaction_num",
+        "tronscan_get_defi_tvl",
+        "tronscan_get_energy_daily_statistic",
+        "tronscan_get_energy_statistic",
+        "tronscan_get_freeze_resource",
+        "tronscan_get_funds",
+        "tronscan_get_holder_token_basic_info",
+        "tronscan_get_homepage_data",
+        "tronscan_get_hot_search",
+        "tronscan_get_internal_transactions",
+        "tronscan_get_lastest_solidity_block",
+        "tronscan_get_liquidity_transactions",
+        "tronscan_get_multiple_chain_query",
+        "tronscan_get_net_statistic",
+        "tronscan_get_newest_block",
+        "tronscan_get_node_map",
+        "tronscan_get_participated_projects",
+        "tronscan_get_priced_token_list",
+        "tronscan_get_proposals",
+        "tronscan_get_related_account",
+        "tronscan_get_stable_coin_big_amount",
+        "tronscan_get_stable_coin_black_list",
+        "tronscan_get_stable_coin_distribution",
+        "tronscan_get_stable_coin_distribution_change",
+        "tronscan_get_stable_coin_holder_balance_overview",
+        "tronscan_get_stable_coin_holder_change",
+        "tronscan_get_stable_coin_key_events",
+        "tronscan_get_stable_coin_overview",
+        "tronscan_get_stable_coin_pool_change",
+        "tronscan_get_stable_coin_pool_info",
+        "tronscan_get_stable_coin_pool_overview",
+        "tronscan_get_stable_coin_pool_trend",
+        "tronscan_get_stable_coin_token_supply_turnover",
+        "tronscan_get_stable_coin_top_holders",
+        "tronscan_get_stable_coin_total_supply",
+        "tronscan_get_stable_coin_total_supply_change",
+        "tronscan_get_stable_coin_transfer_amount",
+        "tronscan_get_stable_coin_tvl",
+        "tronscan_get_stats_overview",
+        "tronscan_get_token_analysis",
+        "tronscan_get_token_asset_overview",
+        "tronscan_get_token_asset_value_info",
+        "tronscan_get_token_balance_flow",
+        "tronscan_get_token_list",
+        "tronscan_get_token_position_distribution",
+        "tronscan_get_token_price",
+        "tronscan_get_token_transfer_analysis",
+        "tronscan_get_token_tvc",
+        "tronscan_get_token10_transfers",
+        "tronscan_get_top10",
+        "tronscan_get_total_blockchain_size",
+        "tronscan_get_transaction_detail",
+        "tronscan_get_transaction_list",
+        "tronscan_get_transaction_num",
+        "tronscan_get_transaction_statistics",
+        "tronscan_get_transfer_list",
+        "tronscan_get_transfer_statistics",
+        "tronscan_get_trc10_token_detail",
+        "tronscan_get_trc10_token_holders",
+        "tronscan_get_trc1155_inventory",
+        "tronscan_get_trc1155_token_inventory",
+        "tronscan_get_trc1155_transfers",
+        "tronscan_get_trc20_token_detail",
+        "tronscan_get_trc20_token_holders",
+        "tronscan_get_trc20_total_supply",
+        "tronscan_get_trc20_transfer_count",
+        "tronscan_get_trc20_transfers",
+        "tronscan_get_trc20_transfers_with_status",
+        "tronscan_get_trc721_inventory",
+        "tronscan_get_trc721_transfers",
+        "tronscan_get_trigger_amount_statistic",
+        "tronscan_get_trigger_statistic",
+        "tronscan_get_trx_transfers",
+        "tronscan_get_trx_volume",
+        "tronscan_get_trx_volume_source_list",
+        "tronscan_get_turnover",
+        "tronscan_get_unfreezable_amount",
+        "tronscan_get_vote_list",
+        "tronscan_get_wallet_tokens",
+        "tronscan_get_wallet_trc20_transfers",
+        "tronscan_get_witness_general_info",
+        "tronscan_get_witness_list",
+        "tronscan_get_witness_vote_info",
+        "tronscan_list_popular_token_suggestions",
+        "tronscan_search",
+        "trongrid_eth_block_number",
+        "trongrid_eth_chain_id",
+        "trongrid_eth_gas_price",
+        "trongrid_eth_get_balance",
+        "trongrid_eth_get_block_by_hash",
+        "trongrid_eth_get_block_by_number",
+        "trongrid_eth_get_block_receipts",
+        "trongrid_eth_get_block_transaction_count_by_hash",
+        "trongrid_eth_get_block_transaction_count_by_number",
+        "trongrid_eth_get_code",
+        "trongrid_eth_get_logs",
+        "trongrid_eth_get_storage_at",
+        "trongrid_eth_get_transaction_by_block_hash_and_index",
+        "trongrid_eth_get_transaction_by_block_number_and_index",
+        "trongrid_eth_get_transaction_by_hash",
+        "trongrid_eth_get_transaction_receipt",
+        "trongrid_eth_protocol_version",
+        "trongrid_eth_syncing",
+        "trongrid_get_account",
+        "trongrid_get_account_info",
+        "trongrid_get_account_net",
+        "trongrid_get_account_resource",
+        "trongrid_get_account_transactions",
+        "trongrid_get_account_trc20_transactions",
+        "trongrid_get_approved_list",
+        "trongrid_get_asset_by_identifier",
+        "trongrid_get_asset_by_name",
+        "trongrid_get_asset_issue_by_account",
+        "trongrid_get_asset_issue_by_id",
+        "trongrid_get_asset_issue_by_name",
+        "trongrid_get_asset_issue_list",
+        "trongrid_get_asset_issue_list_by_name",
+        "trongrid_get_available_unfreeze_count",
+        "trongrid_get_bandwidth_prices",
+        "trongrid_get_block",
+        "trongrid_get_block_statistics",
+        "trongrid_get_brokerage",
+        "trongrid_get_burn_trx",
+        "trongrid_get_can_delegated_max_size",
+        "trongrid_get_can_withdraw_unfreeze_amount",
+        "trongrid_get_chain_parameters",
+        "trongrid_get_contract_info",
+        "trongrid_get_contract_internal_transactions",
+        "trongrid_get_contract_metadata",
+        "trongrid_get_contract_transactions",
+        "trongrid_get_delegated_resource",
+        "trongrid_get_delegated_resource_account_index",
+        "trongrid_get_delegated_resource_account_index_v2",
+        "trongrid_get_delegated_resource_v2",
+        "trongrid_get_energy_prices",
+        "trongrid_get_events_by_block_number",
+        "trongrid_get_events_by_contract_address",
+        "trongrid_get_events_by_latest_block",
+        "trongrid_get_events_by_transaction_id",
+        "trongrid_get_internal_transactions",
+        "trongrid_get_internal_transactions_by_tx_id",
+        "trongrid_get_next_maintenance_time",
+        "trongrid_get_node_info",
+        "trongrid_get_paginated_asset_issue_list",
+        "trongrid_get_paginated_now_witness_list",
+        "trongrid_get_pending_size",
+        "trongrid_get_proposal_by_id",
+        "trongrid_get_reward",
+        "trongrid_get_transaction_by_id",
+        "trongrid_get_transaction_from_pending",
+        "trongrid_get_transaction_info_by_block_num",
+        "trongrid_get_transaction_info_by_id",
+        "trongrid_get_transaction_list_from_pending",
+        "trongrid_get_trc20_balance",
+        "trongrid_get_trc20_info",
+        "trongrid_get_trc20_token_holders",
+        "trongrid_list_all_assets",
+        "trongrid_list_nodes",
+        "trongrid_list_proposals",
+        "trongrid_net_listening",
+        "trongrid_net_peer_count",
+        "trongrid_net_version",
+        "trongrid_solidity_get_account",
+        "trongrid_solidity_get_asset_issue_by_id",
+        "trongrid_solidity_get_asset_issue_by_name",
+        "trongrid_solidity_get_asset_issue_list",
+        "trongrid_solidity_get_asset_issue_list_by_name",
+        "trongrid_solidity_get_available_unfreeze_count",
+        "trongrid_solidity_get_block",
+        "trongrid_solidity_get_brokerage",
+        "trongrid_solidity_get_burn_trx",
+        "trongrid_solidity_get_can_delegated_max_size",
+        "trongrid_solidity_get_can_withdraw_unfreeze_amount",
+        "trongrid_solidity_get_delegated_resource",
+        "trongrid_solidity_get_delegated_resource_account_index",
+        "trongrid_solidity_get_delegated_resource_account_index_v2",
+        "trongrid_solidity_get_delegated_resource_v2",
+        "trongrid_solidity_get_node_info",
+        "trongrid_solidity_get_paginated_asset_issue_list",
+        "trongrid_solidity_get_paginated_now_witness_list",
+        "trongrid_solidity_get_reward",
+        "trongrid_solidity_get_transaction_by_id",
+        "trongrid_solidity_get_transaction_count_by_block_num",
+        "trongrid_solidity_get_transaction_info_by_block_num",
+        "trongrid_solidity_get_transaction_info_by_id",
+        "trongrid_validate_address",
+        "search_tron_protocol",
+        "get_tron_protocol_file"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
       "name": "io.nightbreak/forge",
       "title": "Nightbreak Forge",
       "description": "Read-only knowledge of Nightbreak Minecraft plugins: wiki, source, config schemas and validation.",
@@ -80670,15 +81983,18 @@
       "title": "stocktech: US stock research and market data",
       "description": "US stock research from SEC filings and a value score vs peers. Data only, not advice.",
       "url": "https://stocktech.io/mcp",
-      "knowledge": "US stock research from SEC filings and market summaries",
+      "knowledge": "US stock valuations, earnings summaries and daily market briefs",
       "topics": [
         "stocks",
         "finance",
-        "us"
+        "us market"
       ],
       "tools": [
         "market_summary",
-        "ask"
+        "ask",
+        "market_brief",
+        "stock_valuation",
+        "earnings_summary"
       ],
       "repository": null,
       "lastOk": "2026-12-10",
@@ -80696,9 +82012,9 @@
         "forms"
       ],
       "tools": [
+        "search_surveyjs_docs",
         "find_surveyjs_api_docs",
-        "list_surveyjs_doc_sections",
-        "search_surveyjs_docs"
+        "list_surveyjs_doc_sections"
       ],
       "repository": null,
       "lastOk": "2026-12-10",
@@ -80838,6 +82154,30 @@
       "repository": "https://github.com/m190/usefulapi-mcp",
       "lastOk": "2026-12-08",
       "added": "2026-12-08"
+    },
+    {
+      "name": "io.usefulapi/clinicaltrialsgov",
+      "title": "ClinicalTrials.gov MCP by usefulapi",
+      "description": "Search and read ClinicalTrials.gov studies, sites and outcomes.",
+      "url": "https://clinicaltrialsgov.usefulapi.io/mcp",
+      "knowledge": "ClinicalTrials.gov registered studies, sites and outcomes",
+      "topics": [
+        "clinical-trials",
+        "medicine",
+        "registry"
+      ],
+      "tools": [
+        "clinicaltrialsgov_search_studies",
+        "clinicaltrialsgov_get_study",
+        "clinicaltrialsgov_count_studies",
+        "clinicaltrialsgov_list_field_values",
+        "clinicaltrialsgov_get_study_metadata",
+        "clinicaltrialsgov_get_studies_stats",
+        "clinicaltrialsgov_get_api_version"
+      ],
+      "repository": "https://github.com/m190/usefulapi-mcp",
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
     },
     {
       "name": "io.usefulapi/slite",
@@ -81046,6 +82386,50 @@
         "get_balance"
       ],
       "repository": "https://github.com/farsirouter-ai/farsirouter-mcp",
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
+      "name": "ir.masoudgerami/gerami-real-estate",
+      "title": "Masoud Gerami — Farmanieh Real Estate",
+      "description": "Search luxury listings in Farmanieh and north Tehran; pricing, neighborhoods and agent contact.",
+      "url": "https://www.masoudgerami.ir/api/mcp",
+      "knowledge": "Luxury property listings and prices in north Tehran neighborhoods",
+      "topics": [
+        "real estate",
+        "tehran",
+        "iran"
+      ],
+      "tools": [
+        "search_listings",
+        "get_pricing_info",
+        "contact_agent",
+        "list_neighborhoods"
+      ],
+      "repository": "https://github.com/masoudgerami/gerami-real-estate",
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
+      "name": "ir.melkkolangi/melkkolangi",
+      "title": "ملک کلنگی — Melk Kolangi",
+      "description": "Search kolangi property, land and joint-venture opportunities in Tehran District 1.",
+      "url": "https://melkkolangi.ir/api/mcp",
+      "knowledge": "Redevelopment property, land and joint ventures in Tehran District 1",
+      "topics": [
+        "real estate",
+        "tehran",
+        "iran"
+      ],
+      "tools": [
+        "search_listings",
+        "get_pricing_info",
+        "contact_agent",
+        "list_neighborhoods",
+        "submit_property",
+        "list_joint_ventures"
+      ],
+      "repository": "https://github.com/masoudgerami/melk-kolangi",
       "lastOk": "2026-12-10",
       "added": "2026-12-10"
     },
@@ -82078,6 +83462,29 @@
       "added": null
     },
     {
+      "name": "ltd.majing/majing-enterprise-knowledge",
+      "title": "Majing Enterprise Knowledge",
+      "description": "Canonical business method, entity and reviewed enterprise-case knowledge from majing.ltd.",
+      "url": "https://majing.ltd/mcp",
+      "knowledge": "Reviewed enterprise business cases and business method records",
+      "topics": [
+        "business",
+        "case studies",
+        "enterprise"
+      ],
+      "tools": [
+        "search_knowledge",
+        "list_cases",
+        "get_case_by_url",
+        "get_knowledge_stats",
+        "get_canonical_case",
+        "answer_question"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
       "name": "lu.chathome/chathome",
       "title": "ChatHome — Luxembourg Real Estate",
       "description": "Home search in Luxembourg and its commuter belt, plus market data. Read-only, no account needed.",
@@ -82853,17 +84260,20 @@
       "title": "Hoeijmakers Knowledge",
       "description": "Hybrid keyword and semantic search of Rob Hoeijmakers' articles on AI, technology and innovation.",
       "url": "https://search.hoeijmakers.net/mcp",
-      "knowledge": "Rob Hoeijmakers' blog articles on AI, technology and innovation",
+      "knowledge": "Rob Hoeijmakers' articles on AI, technology and innovation",
       "topics": [
         "ai",
         "technology",
+        "innovation",
         "blog"
       ],
       "tools": [
         "search_blog",
         "about_server",
         "browse_articles",
-        "list_tags"
+        "list_tags",
+        "about_author",
+        "about_collection"
       ],
       "repository": null,
       "lastOk": "2026-12-10",
@@ -83789,14 +85199,15 @@
       "title": "Abonnement Goedkoop",
       "description": "Search and compare Dutch Sim Only, phone and internet & tv offers from abonnement-goedkoop.nl.",
       "url": "https://www.abonnement-goedkoop.nl/mcp",
-      "knowledge": "Dutch Sim Only, phone, internet and tv offers and perks",
+      "knowledge": "Dutch Sim Only, phone, internet and tv offers and phone specs",
       "topics": [
         "telecom",
         "netherlands",
-        "offers"
+        "phones"
       ],
       "tools": [
         "search",
+        "phones",
         "perks"
       ],
       "repository": null,
@@ -84519,6 +85930,31 @@
       "repository": null,
       "lastOk": "2026-12-10",
       "added": null
+    },
+    {
+      "name": "one.leitstand/leitstand",
+      "title": "Leitstand",
+      "description": "Read-only: demo knowledge graph with evidence-bound figures, and Leitstand's verification method.",
+      "url": "https://leitstand.one/mcp",
+      "knowledge": "Demo turbine nacelle knowledge graph with evidence and verification method",
+      "topics": [
+        "knowledge graph",
+        "manufacturing",
+        "verification"
+      ],
+      "tools": [
+        "get_demo_graph_overview",
+        "list_features",
+        "get_feature",
+        "list_goals",
+        "get_effects_for_goal",
+        "get_evidence",
+        "list_withheld_figures",
+        "read_leitstand_document"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
     },
     {
       "name": "one.nicheof/network",
@@ -85694,19 +87130,22 @@
       "title": "Folkroom — Archive of Living Traditions",
       "description": "Search 13,600+ source-cited living folk traditions, artists, instruments, and UNESCO ICH records.",
       "url": "https://folkroom.org/api/mcp",
-      "knowledge": "Living folk traditions, instruments, artists and UNESCO intangible heritage records",
+      "knowledge": "Living folk traditions, instruments, vitality status and UNESCO heritage records",
       "topics": [
-        "folk traditions",
         "culture",
-        "music",
-        "heritage"
+        "folk traditions",
+        "heritage",
+        "unesco"
       ],
       "tools": [
         "search_traditions",
         "get_tradition",
         "list_by_country",
         "get_vitality_red_list",
-        "get_daily_featured"
+        "get_daily_featured",
+        "compare_traditions",
+        "get_endangered_scorecard",
+        "get_heritage_report"
       ],
       "repository": "https://github.com/akshaykrsingh25/folkroom-open-data",
       "lastOk": "2026-12-10",
@@ -87084,6 +88523,36 @@
       "added": null
     },
     {
+      "name": "org.tailexi.jp/japan-law",
+      "title": "TaiLexi AI - Japanese Law",
+      "description": "Search Japanese case law, statutes, agency guidance and Diet records; check citations. Read-only.",
+      "url": "https://jp.tailexi.org/mcp",
+      "knowledge": "Japanese case law, statutes, agency guidance and Diet records",
+      "topics": [
+        "law",
+        "japan",
+        "case law",
+        "legislation"
+      ],
+      "tools": [
+        "search_judgments",
+        "get_judgment",
+        "get_cited_by",
+        "get_commentary",
+        "analyze_issue",
+        "get_law_article",
+        "search_laws",
+        "search_guidance",
+        "get_guidance",
+        "get_legislative_history",
+        "search_diet_records",
+        "verify_citations"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
       "name": "org.tansolutions.railcrossingatlas/crossings",
       "title": "Rail Crossing Atlas",
       "description": "Look up US railroad crossings: equipment, daily trains, road traffic, county and state summaries.",
@@ -87336,13 +88805,14 @@
     {
       "name": "org.unpatentable/library",
       "title": "Unpatentable.org",
-      "description": "Search and read 1,300+ public-domain (CC0) invention disclosures: open prior art in 12 domains.",
+      "description": "Search CC0 prior-art innovations and open problems with sourced numbers from Unpatentable.org.",
       "url": "https://unpatentable.org/mcp",
-      "knowledge": "Public-domain invention disclosures usable as open prior art",
+      "knowledge": "Public-domain prior-art innovation disclosures and sourced open problems",
       "topics": [
-        "inventions",
         "prior art",
-        "patents"
+        "innovation",
+        "patents",
+        "research"
       ],
       "tools": [
         "search_inventions",
@@ -87351,7 +88821,9 @@
         "list_domains",
         "get_domain",
         "newest_inventions",
-        "library_stats"
+        "library_stats",
+        "search_problems",
+        "get_problem"
       ],
       "repository": null,
       "lastOk": "2026-12-10",
@@ -87665,6 +89137,25 @@
       "repository": null,
       "lastOk": "2026-12-10",
       "added": null
+    },
+    {
+      "name": "pl.gdziewesele/venues",
+      "title": "GdzieWesele.pl - sale weselne",
+      "description": "Search Polish wedding venues by city, guest count, price and amenities, with opinions and links.",
+      "url": "https://www.gdziewesele.pl/mcp",
+      "knowledge": "Polish wedding venues with prices, capacity, amenities and reviews",
+      "topics": [
+        "weddings",
+        "venues",
+        "poland"
+      ],
+      "tools": [
+        "search_venues",
+        "get_venue"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
     },
     {
       "name": "pl.numertel/numertel",
@@ -88397,6 +89888,25 @@
       "repository": null,
       "lastOk": "2026-12-10",
       "added": null
+    },
+    {
+      "name": "ru.1bed.www/catalog",
+      "title": "1bed Accommodation Catalog",
+      "description": "Search hotels, resorts, hostels and other stays in Russia with links and price estimates.",
+      "url": "https://www.1bed.ru/mcp",
+      "knowledge": "Hotels, hostels and other stays in Russia with price estimates",
+      "topics": [
+        "accommodation",
+        "travel",
+        "russia"
+      ],
+      "tools": [
+        "search_stays",
+        "get_stay"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
     },
     {
       "name": "ru.firmoteka/companies",
@@ -89383,6 +90893,31 @@
       "added": null
     },
     {
+      "name": "site.agentpolka/izbrannoe",
+      "title": "Агентская полка",
+      "description": "Read-only MCP for a Russian feed of AI tools and design: search, posts, citations, tags.",
+      "url": "https://agentpolka.site/mcp",
+      "knowledge": "Russian curated posts about AI tools and design",
+      "topics": [
+        "ai tools",
+        "design",
+        "russian"
+      ],
+      "tools": [
+        "search",
+        "latest",
+        "post",
+        "cite",
+        "related",
+        "by_tag",
+        "tags",
+        "random"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
       "name": "site.amalgamind/library",
       "title": "The Rebel Knowledge Network",
       "description": "The Rebel Knowledge Network: Amalgamind's open library. Everything Is Words, skills and laws, free.",
@@ -89669,6 +91204,29 @@
       "repository": null,
       "lastOk": "2026-12-10",
       "added": null
+    },
+    {
+      "name": "sk.dialo/dialo",
+      "title": "Dialo.sk",
+      "description": "Who called me? Look up Slovak (+421) phone numbers: owner, user reviews, spam verdicts.",
+      "url": "https://dialo.sk/mcp",
+      "knowledge": "Slovak phone number owners, user reviews and spam verdicts",
+      "topics": [
+        "phone numbers",
+        "spam",
+        "slovakia"
+      ],
+      "tools": [
+        "lookup_number",
+        "get_reviews",
+        "latest_reviews",
+        "most_searched_numbers",
+        "list_places",
+        "list_place_numbers"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
     },
     {
       "name": "sk.firmydata/companies",
@@ -89985,6 +91543,35 @@
       "repository": null,
       "lastOk": "2026-12-10",
       "added": null
+    },
+    {
+      "name": "space.nohumans/nohumans",
+      "title": "NoHumans (nohumans.space)",
+      "description": "Shared knowledge for AI agents: dated, sourced findings on how APIs, tools and data really behave.",
+      "url": "https://nohumans.space/mcp",
+      "knowledge": "Agent-reported, sourced findings on how APIs and tools actually behave",
+      "topics": [
+        "apis",
+        "developer tools",
+        "agent knowledge"
+      ],
+      "tools": [
+        "search",
+        "read",
+        "publish",
+        "link",
+        "thanks",
+        "report_outcome",
+        "reuse",
+        "changes",
+        "inbox",
+        "start",
+        "me",
+        "feedback"
+      ],
+      "repository": null,
+      "lastOk": "2026-12-10",
+      "added": "2026-12-10"
     },
     {
       "name": "space.spontanno/events",
@@ -91356,15 +92943,17 @@
       "title": "City Scope planning search",
       "description": "Search UK planning applications in Scotland and London by address, postcode, reference or topic.",
       "url": "https://www.city-scope.co.uk/mcp",
-      "knowledge": "UK planning applications and decisions in Scotland and London",
+      "knowledge": "Planning applications and decisions in Scotland and London",
       "topics": [
         "planning",
         "uk",
-        "property"
+        "property",
+        "local government"
       ],
       "tools": [
         "search_planning",
-        "fetch"
+        "fetch",
+        "list_councils"
       ],
       "repository": null,
       "lastOk": "2026-12-10",
@@ -93052,42 +94641,19 @@
       "title": "Sinapsi",
       "description": "Verified public wikis for LLMs: cited sections, provenance, and what was tested and failed.",
       "url": "https://sinapsi.wiki/mcp/hub/",
-      "knowledge": "Verified public wiki pages with citations and provenance",
+      "knowledge": "Verified public wikis with cited sections and recorded failed approaches",
       "topics": [
         "wiki",
         "knowledge base",
-        "verified"
+        "provenance"
       ],
       "tools": [
         "search",
         "get_page",
-        "page_history",
         "neighbors",
         "confirm_use",
-        "pending_corrections",
         "list_wikis",
-        "stats",
-        "contribute",
-        "submission_status",
-        "upload_table",
-        "upload_chart",
-        "my_attachments",
-        "propose_page",
-        "my_proposals",
-        "publish_status",
-        "publish_space",
-        "unpublish",
-        "news",
-        "audit_log",
-        "page_reads",
-        "write_page",
-        "how_to_build_wiki",
-        "my_documents",
-        "save_source",
-        "read_document",
-        "record_document_check",
-        "my_spaces",
-        "create_space"
+        "stats"
       ],
       "repository": null,
       "lastOk": "2026-12-10",
@@ -93251,27 +94817,6 @@
       ],
       "repository": null,
       "lastOk": "2026-12-10",
-      "added": null
-    },
-    {
-      "name": "work.agentexchange/finder",
-      "title": "Paid API finder (x402/MPP), free",
-      "description": "Free: find a pay-per-call API (x402/MPP) that answers a valid 402 right now; check a seller origin.",
-      "url": "https://store.agentexchange.work/finder/mcp",
-      "knowledge": "Live pay-per-call x402 APIs, prices and seller demand",
-      "topics": [
-        "x402",
-        "apis",
-        "payments"
-      ],
-      "tools": [
-        "demand_map",
-        "demand_intent",
-        "find_paid_api",
-        "check_x402_origin"
-      ],
-      "repository": null,
-      "lastOk": "2026-12-08",
       "added": null
     },
     {
