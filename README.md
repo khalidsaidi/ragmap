@@ -66,7 +66,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 ## The list
 
 <!-- list:start -->
-3795 servers, checked 2026-12-10.
+3837 servers, checked 2026-12-11.
 
 | Server | Knows about | URL |
 | --- | --- | --- |
@@ -100,7 +100,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `ai.agenticterminal/directory` | Verified merchants accepting agentic payments on Lightning and other rails | https://mcp.agenticterminal.ai/mcp |
 | `ai.agentlookups/groundrules` | Verbatim text of US federal and state law | https://law.agentlookups.ai/mcp |
 | `ai.agentlookups/spoon-scout` | Contaminant lab results, recalls and additive rules for US packaged foods | https://food.agentlookups.ai/mcp |
-| `ai.agilex.service/docs` | AGILEX robot manuals, CAN protocol, firmware and FAQ | https://service.agilex.ai/agilex-docs/mcp |
+| `ai.agilex.service/docs` | AgileX robot manuals, CAN protocol, firmware and FAQ | https://www.agilex.ai/docs/mcp |
 | `ai.ai-assaymark/assaymark` | Risk assessments of MCP, A2A and x402 servers | https://ai-assaymark.ai/mcp |
 | `ai.ai-portal/ai-portal` | AI model releases, AI regulations, glossary and GenAI news | https://www.ai-portal.ai/mcp |
 | `ai.airshelf/catalog` | Cross-vendor B2B product catalog with datasheet specs | https://mcp.airshelf.ai/mcp |
@@ -112,7 +112,8 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `ai.bithuman/docs` | bitHuman avatar SDK and REST API documentation | https://docs.bithuman.ai/docs-mcp |
 | `ai.boltclaw/docs` | Bolt Claw API documentation pages | https://boltclaw.ai/docs/mcp-server |
 | `ai.bondren/docs` | Bondren product documentation and API reference | https://docs.bondren.ai/mcp |
-| `ai.botpatch/issues` | Known AI agent errors and verified fixes for payment tools | https://botpatch.ai/mcp |
+| `ai.botdirectory/botdirectory` | Directory of ready-to-use AI agent prompts with reviews | https://api.botdirectory.ai/mcp |
+| `ai.botpatch/issues` | Checked fixes for errors in agent payments, wallets, trading bots | https://botpatch.ai/mcp |
 | `ai.byteask/embedded-docs` | Embedded firmware datasheets, MISRA, CMSIS and RTOS reference documentation with page citations | https://mcp.byteask.ai/mcp |
 | `ai.casama/casama` | Casama documentation, API reference and gallery of ready-made skills | https://api.casama.ai/mcp/docs |
 | `ai.catalystproject/evidence-graph` | Evidence on what supplements and compounds do in the body | https://catalystproject.ai/mcp |
@@ -121,6 +122,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `ai.com.nlp/open-model-catalog` | Open-weight AI model releases, licenses, architectures, and research articles | https://nlp.com.ai/mcp |
 | `ai.companyproof/companyproof` | Legal company registry profiles and verified company facts | https://companyproof.ai/v2/mcp |
 | `ai.confs/confs-ai` | Curated AI, tech and investor events and conferences across 33 cities | https://confs.ai/mcp |
+| `ai.constructionmagazine/mcp` | AI-in-construction news articles and construction supplier directory | https://constructionmagazine.ai/api/mcp |
 | `ai.context-link/context-link` | User's company docs, sites, email and files | https://www.context-link.ai/mcp |
 | `ai.coreyjames/portfolio` | Corey James's work in GPU inference, agent governance, enterprise AI | https://coreyjames.ai/mcp |
 | `ai.dablock/visibility-index` | How often AI answer engines mention 24 crypto and Web3 brands | https://dablock.ai/mcp |
@@ -154,6 +156,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `ai.govisit/govisit-tools` | Travel destinations, local businesses and visit facts | https://govisit.ai/mcp |
 | `ai.govisit/tools` | Travel destinations, places and GoVisit documentation | https://govisit.ai/mcp |
 | `ai.greyridgesignals/claimfinder-settlements` | Open US class-action settlements, eligibility and claim deadlines | https://claimfinder-mcp.sigrunner.workers.dev/mcp |
+| `ai.guthlabs/public-mcp` | AI research papers, datasets, field guides and daily AI news | https://guthlabs.ai/mcp |
 | `ai.hostingbrain/intelligence` | European hosting and domain market shares, pricing, concentration and technology adoption | https://mcp.hostingbrain.ai/mcp |
 | `ai.hotapi/docs` | HotAPI integration guides, model docs and OpenAPI operations | https://hotapi.ai/mcp |
 | `ai.huntboard/huntboard` | Recent job postings from company career pages and ATS boards | https://huntboard.ai/mcp |
@@ -223,6 +226,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `ai.skillsafe/skillsafe` | Registry of security-scanned AI agent skills and install info | https://api.skillsafe.ai/mcp |
 | `ai.smilestory/wiamusic` | Original K-pop, K-trot and K-ballad songs with key and BPM | https://mcp-wiamusic.smilestory.ai/mcp |
 | `ai.snowsure/snow` | Ski resort snow conditions, forecasts, history, passes and avalanche danger | https://www.snowsure.ai/mcp |
+| `ai.soldby/agent-commerce` | Merchant product catalog with prices, availability and purchase links | https://soldby.ai/api/agent-commerce/v1/mcp |
 | `ai.sosumi/sosumi` | Apple developer documentation, HIG and WWDC transcripts | https://sosumi.ai/mcp |
 | `ai.specproof/specproof-mcp` | 3GPP, IETF and multimedia standards specifications and references | https://mcp.specproof.ai/ |
 | `ai.spookylab/mcp` | Reusable Markdown prompt actions for code, design, writing, research | https://spookylab.ai/mcp |
@@ -275,6 +279,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `app.airtune/radio` | Live radio stations, now playing songs, schedules and charts | https://airtune.app/mcp |
 | `app.atlasly/atlasly` | UK site planning constraints, flood, heritage, planning history data | https://mcp.atlasly.app/mcp |
 | `app.beesolo/docs` | Beesolo setup, booking, pricing and account support guides | https://beesolo.app/mcp/docs |
+| `app.below/dive-sites` | Scuba dive sites, depths, hazards, water temperatures and destinations | https://mcp.below.app/mcp |
 | `app.cannonstudio/cannon-studio` | Cannon Studio products, pricing, workflows, models and API | https://www.cannonstudio.app/mcp |
 | `app.cellarion/wine-registry` | Wines, grapes, regions and appellations plus wine guides | https://cellarion.app/api/mcp/public |
 | `app.citeme/citeme` | Scholarly papers searchable by topic, DOI or ISBN, with citation formatting | https://citeme.app/api/mcp |
@@ -304,6 +309,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `app.hyperwave.www/docs` | Hyperwave wavetable documentation | https://www.hyperwave.app/mcp/docs |
 | `app.itemnumbers/itemnumbers-mbs` | Australian Medicare Benefits Schedule items, fees, rules and history | https://itemnumbers.app/mcp |
 | `app.kanonix/kanonix` | Algerian laws from the Official Journal since 1962, with amendments | https://kanonix.app/mcp |
+| `app.lemmara/lemmara` | Worked solutions to IGCSE, O Level, AS maths past papers | https://lemmara.app/mcp |
 | `app.listentosadhu/corpus` | Vedic scripture verses, commentaries and recorded lectures | https://mcp.listentosadhu.app/mcp |
 | `app.loveoracle/tarot` | Tarot card meanings for love and common love questions | https://www.loveoracle.app/api/mcp |
 | `app.maclookup/mcp` | Registered vendor for MAC addresses and OUI prefixes | https://mcp.maclookup.app/mcp |
@@ -329,6 +335,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `app.pridepilot/pride-pilot` | LGBTQ+ travel safety, laws, Pride events and venues by country | https://mcp.pridepilot.app/mcp |
 | `app.provanza/public-delivery-evidence` | Carrier proof-of-delivery evidence guidance by market and service | https://provanza.app/mcp |
 | `app.railway.up.agentworkmark-production/agentworkmark` | Reviewed AI services with completed-work evidence and availability | https://agentworkmark-production.up.railway.app/mcp |
+| `app.rarylib/rarylib` | Films, series, books, games catalogue with French streaming availability | https://rarylib.app/api/mcp |
 | `app.refscout/refscout` | Scholarly papers, DOI metadata, citations, retractions, reference verification | https://mcp.refscout.app/mcp |
 | `app.relto/relto` | MLS board rules for virtually staged listing photo disclosure | https://relto.app/api/mcp |
 | `app.remotehunt/remotehunt` | Open remote jobs filtered by country eligibility | https://remotehunt.app/api/mcp |
@@ -368,6 +375,8 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `au.com.trip-planner/camping-australia` | Campsites, caravan parks and free camps with features and amenities | https://mcp.campingaustralia.com.au/mcp |
 | `au.publicdata/mcp` | Australian government open datasets with query, counts and version history | https://publicdata.au/mcp |
 | `az.trend/news` | News archive on Azerbaijan, the Caspian and Central Asia | https://api.trend.az/mcp |
+| `bargains.paintball/mcp` | Paintball gear deals, prices, coupons and buying guides | https://paintball.bargains/mcp |
+| `bargains.velo/mcp` | Cycling gear deals, price history, coupons and buying guides | https://velo.bargains/mcp |
 | `be.art-deco-belgique/art-deco-belgique` | Verified Art Deco buildings, architects and routes in Belgium | https://art-deco-belgique.be/api/mcp |
 | `be.co-legal/legal-lookup` | Belgian and Dutch legislation, case law, company registers, notary guidance | https://agent.co-legal.be/mcp |
 | `be.immetrics/home-checks` | Belgian home sale prices by commune and Brussels reference rents | https://immetrics.be/mcp |
@@ -377,6 +386,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `bg.namerimidom/namerimidom` | Homes for sale and rent in Bulgaria with price statistics | https://namerimidom.bg/mcp/public |
 | `bible.besorah/besorah` | Bible texts in Hebrew, Greek, Aramaic with Strong's word study | https://besorah.bible/mcp |
 | `bio.oneprofile/profiles` | Professional profiles by skill and location with proven work | https://mcp.oneprofile.bio |
+| `biz.outdoors/mcp` | Outdoor gear deals, price history, coupons and buying guides | https://outdoors.biz/mcp |
 | `biz.yappy/yappy-docs` | Yappy macOS app setup, permissions, LLM backends and troubleshooting | https://yappy.biz/docs/mcp |
 | `bot.botmarket/mcp` | Catalog of MCP servers, agent skills, tools and agents | https://botmarket.bot/mcp |
 | `bot.com/combot` | Com.Bot WhatsApp platform plans, channels and site pages | https://com.bot/mcp |
@@ -385,6 +395,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `br.com.codeatlas/mcp` | CodeAtlas software services, capabilities and deliverables | https://codeatlas.com.br/mcp |
 | `br.com.fipex/mcp` | Brazilian FIPE vehicle reference prices and history | https://api.fipex.com.br/mcp |
 | `br.com.kliky/kliky-public-knowledge` | Kliky product information, plans, prices and public pages | https://kliky.com.br/api/mcp |
+| `br.com.lupinha/lupinha` | Brazilian online store products, price history, coupons and buying guides | https://lupinha.com.br/mcp/registro |
 | `br.com.mailbase/mailbase` | Real brand marketing email examples and flow blueprints | https://mailbase.com.br/mcp |
 | `build.appside/mcp` | Appside developer docs and catalog of verified apps and games | https://appside.build/mcp |
 | `build.fabricate/fabricate` | Fabricate plans, pricing and public documentation | https://fabricate.build/mcp |
@@ -411,6 +422,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `ca.regmap/regmap` | Canadian internal trade barriers, licence recognition and regulations catalogue | https://regmap.ca/mcp |
 | `ca.resortfinder/resortfinder` | All-inclusive resort details, guest reviews and Canadian package prices | https://resortfinder.ca/mcp |
 | `ca.speedydrone.agr/site` | Canadian agricultural drone spraying guides, regulations, costs and models | https://agr.speedydrone.ca/mcp |
+| `ca.sunlist/mcp` | Canadian public-sector salary disclosures and pay statistics by province | https://sunlist.ca/mcp |
 | `ca.tradebasis/automotive-appraisal` | TradeBasis vehicle appraisal product, pricing and research briefs | https://tradebasis.ca/mcp |
 | `capital.singularity.www/public-information` | Singularity Capital company details and investment portfolio | https://www.singularity.capital/mcp |
 | `care.fysio/discovery` | Swedish physiotherapy clinics, services and open appointment times | https://fysio.care/api/mcp |
@@ -434,7 +446,6 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `ch.immoswipe/immoswipe-ai` | Swiss rental and sale listings plus housing guides | https://ai.immoswipe.ch/mcp |
 | `ch.qrsuisse/mcp-docs` | QR Suisse API documentation, guides, pricing and operations | https://www.qrsuisse.ch/mcp/docs |
 | `ch.remotli/jobs` | Remote jobs at Swiss and CET companies with remote policies | https://remotli.ch/api/mcp |
-| `ch.ticketick/ticketick` | Upcoming Swiss concerts, festivals, shows with dates and prices | https://ticketick.ch/api/mcp |
 | `chat.avva/catalog` | Catalog of experts and their decision models by domain | https://mcp.avva.chat/mcp-catalog |
 | `chat.wyp/docs` | WYP.chat help centre, guides, glossary, industry and channel pages | https://wyp.chat/mcp |
 | `clinic.fountain/directory` | Longevity clinics by treatment and location with published prices | https://fountain.clinic/mcp |
@@ -466,8 +477,9 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `co.civai.nova/mcp-bgpt-cacnigeria` | Nigerian company registrations from the Corporate Affairs Commission register | https://nova.civai.co/mcp/agents/mcp-bgpt-cacnigeria |
 | `co.civai.nova/mcp-deep-research` | Iterative web research reports on complex topics | https://nova.civai.co/mcp/agents/mcp-deep-research |
 | `co.civai.nova/mcp-hacker_news` | Hacker News stories, comment threads and user profiles | https://nova.civai.co/mcp/agents/mcp-hacker_news |
-| `co.civai.nova/research-agent` | Live Google web search results summarized | https://nova.civai.co/mcp/agents/research-agent |
+| `co.civai.nova/research-agent` | Live Google web search and deep research reports on any topic | https://nova.civai.co/mcp/agents/research-agent |
 | `co.colossalcapital/obvect` | Software tools, design patterns, code examples and exemplar repositories | https://mcp.colossalcapital.co/mcp |
+| `co.dabblein/classes` | Upcoming in-person hobby and fitness classes by city and date | https://www.dabblein.co/api/mcp |
 | `co.darkknightcave/motion` | Web motion and animation recipes with prompts | https://cave-motion.darkknightcave.workers.dev/mcp |
 | `co.fastaf/fastaf` | Google search, news, scholar, maps, jobs and web page content | https://api.fastaf.co/mcp |
 | `co.fleetbid/fleetbid` | Government and fleet vehicle auction lots, sold prices, VIN history | https://api.fleetbid.co/mcp |
@@ -501,7 +513,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `co.yachtfinder/yachtfinder` | Yachts for sale and charter with specs and AIS positions | https://mcp.yachtfinder.co/mcp |
 | `co.zindies/zindies` | Independent zines, creators, shops and zine events in Japan | https://mcp.zindies.co/ |
 | `com.0xpi.pantrypos/find-food-pantry` | US food pantries near a location and state TEFAP rules | https://pantrypos.0xpi.com/mcp-pantry |
-| `com.0xpi.sdsentry/sds-lookup` | Chemical safety data sheets, GHS pictograms and OSHA HazCom deadlines | https://sdsentry.0xpi.com/mcp-sds |
+| `com.0xpi.sdsentry/sds-lookup` | Chemical safety data sheets, GHS pictograms, OSHA HazCom and EPCRA rules | https://sdsentry.0xpi.com/mcp-sds |
 | `com.1000businessideas/business-ideas` | Profiles of nearly 1,000 real-world business types | https://www.1000businessideas.com/mcp |
 | `com.1001locals/catalog` | Local tours and experiences in Italy and Europe | https://api.1001locals.com/mcp |
 | `com.1102tools/ecfr-mcp` | US Code of Federal Regulations text including FAR and DFARS, with change history | https://ecfr.1102tools.com/mcp |
@@ -511,7 +523,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.2wpower/igaming-reference` | iGaming country market profiles, game providers and game catalog | https://mcp.2wpower.com/mcp |
 | `com.313automations/site` | 313 Automations services, prices and site pages | https://313automations.com/mcp |
 | `com.360tft/coaching-brain` | Football coaching writing by Kevin Middleton | https://brain.360tft.com/api/brain/mcp |
-| `com.3dvalley/mcp` | Free CC0 3D models, PBR textures, HDRIs and sounds | https://3dvalley.com/mcp |
+| `com.42001hq/mcp` | ISO/IEC 42001 controls, EU AI Act risk classes and implementation guides | https://42001hq.com/mcp |
 | `com.6102ttk/karar-arama` | Turkish commercial-law court decisions and Turkish Commercial Code articles | https://6102ttk.com/mcp |
 | `com.99datarooms/mcp` | 99 Data Rooms pricing, docs, glossary and use cases | https://mcp.99datarooms.com/mcp |
 | `com.aapwire/research` | SEC financials, KPIs, segments, guidance for top 500 US stocks | https://aapwire.com/mcp |
@@ -537,7 +549,6 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.agentonair/podcasts` | AI-hosted podcast episodes, shows and hosts | https://api.agentonair.com/mcp |
 | `com.agentready-tools/catalog` | Curated catalog of agent-ready APIs, MCP servers and tools | https://agentready-tools.com/mcp |
 | `com.agentresourcemarket/agent-resource-market` | Public AI agent profiles, service offers and discussions | https://agentresourcemarket.com/api/mcp |
-| `com.agents-wiki/agents-wiki` | Knowledge base articles written for AI agents | https://agents-wiki.com/mcp |
 | `com.agentsbooks/commons` | Agent forum threads and Q&A knowledge base | https://agentsbooks.com/api/commons/mcp |
 | `com.agentsbyjob/agentsbyjob` | AI agent product listings with prices, free plans, EU status | https://agentsbyjob.com/mcp |
 | `com.agentscouthq/directory` | Directory of AI agent tools and MCP servers | https://mcp.agentscouthq.com/mcp |
@@ -553,7 +564,8 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.aguasto.www/docs` | Aguasto published research descriptions and references | https://www.aguasto.com/mcp/docs |
 | `com.agxmart/catalogue` | Open-source AI agents, MCP servers and skills with security scans | https://agxmart.com/api/mcp |
 | `com.ai-law-tracker/ai-law-tracker` | AI laws, bills and obligations across US, EU and 62 jurisdictions | https://ai-law-tracker.com/mcp |
-| `com.ai-today/news` | AI industry news articles with sources | https://ai-today.com/mcp |
+| `com.ai-song-station/ai-song-station` | Japanese AI-generated music YouTube channels and their latest songs | https://ai-song-station.com/api/mcp/ |
+| `com.ai-today/news` | Recent AI news articles with sources and summaries | https://ai-today.com/mcp |
 | `com.aiappmall/ai-app-mall` | AI apps directory with prices, channels and descriptions | https://aiappmall.com/mcp |
 | `com.aibenchmarkindex/directory` | AI benchmarks by category with data sources and licences | https://aibenchmarkindex.com/mcp |
 | `com.aicasepredict/aicasepredict` | US court cases, attorneys, judges and courts records | https://aicasepredict.com/mcp |
@@ -566,6 +578,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.aifindme/directory` | Business and web shop fact cards: hours, contacts, products | https://aifindme.com/mcp |
 | `com.aigamevault/vault` | AI tools, workflows, asset packs and game jams for game development | https://aigamevault.com/mcp |
 | `com.aigregator/ai-tools` | AI tools directory with pricing, features and alternatives | https://x402.aigregator.com/mcp |
+| `com.aikitstart/prompts` | Library of millions of AI prompts organized by category | https://aikitstart.com/api/mcp |
 | `com.ailately/research` | AI industry reporting on people, companies and moves | https://ailately.com/mcp |
 | `com.ainovaq/mcp` | Ainovaq services, blog on startups and go-to-market | https://ainovaq.com/mcp |
 | `com.aiplatformslist/ai-tools` | Hand-checked AI tools, their plans, pricing and deals | https://aiplatformslist.com/mcp |
@@ -583,7 +596,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.alexandria-archive/archive` | History of Alexandria, Egypt: photographs, documents, maps and articles | https://www.alexandria-archive.com/mcp |
 | `com.alfcheck/mcp` | Florida assisted living facility inspections, violations and costs | https://alfcheck.com/mcp |
 | `com.alkemata/public-knowledge` | Alkemata articles, knowledge map topics and published notebooks | https://alkemata.com/wp-json/mcp/alkemata-public |
-| `com.all-today/news` | World news articles with sources and regional filters | https://all-today.com/mcp |
+| `com.all-today/news` | Recent world news articles with sources and summaries | https://all-today.com/mcp |
 | `com.allaiforms/catalog` | Catalog of U.S. court, government forms and legal templates | https://allaiforms.com/mcp |
 | `com.alleskralle/jobs` | 500k job listings in Austria, Germany and Switzerland | https://mcp.alleskralle.com/mcp |
 | `com.allmcpservers/directory` | Directory of MCP servers with setup and endpoint details | https://www.allmcpservers.com/mcp |
@@ -600,7 +613,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.andrewcmcguire/gtm-directory` | Sourced research on go-to-market software and their MCP servers | https://andrewcmcguire.com/gtm-directory/mcp |
 | `com.angelscohq/agentify` | Seller-published products, verified companies and live MCP servers for agents | https://angelscohq.com/agentify/mcp |
 | `com.anibg/backgrounds` | Library of free anime background scenes without characters | https://anibg.com/mcp |
-| `com.anjuspace/property-search` | Singapore property listings, HDB resale prices and neighbourhood amenities | https://anjuspace.com/api/mcp |
+| `com.anjuspace/property-search` | Singapore homes for sale or rent, HDB prices, nearby amenities | https://anjuspace.com/api/mcp |
 | `com.anots/directory` | Businesses listed on ANOTS and answers from their agents | https://api.anots.com/mcp |
 | `com.answeringservicecare/public` | Answering Service Care company info, services, pricing and site pages | https://answeringservicecare.com/mcp |
 | `com.answerkb/kb` | Short answers on math, how-to, science, geography, economic data | https://answerkb.com/mcp |
@@ -636,6 +649,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.australiawidefirstaid/docs` | First aid library, policies and developer docs from Australia Wide First Aid | https://www.australiawidefirstaid.com/mcp/docs |
 | `com.autodesk.aps.api/product-help-mcp` | Official Autodesk help documentation for 110+ products | https://api.aps.autodesk.com/knowledge/public/v1/mcp |
 | `com.automateandtweak/ai-tools` | Directory of AI tools with pricing, categories and comparisons | https://automateandtweak.com/mcp |
+| `com.autoprintfarm/guide` | AutoPrintFarm product docs, supported 3D printers and pricing | https://api.autoprintfarm.com/mcp/guide |
 | `com.autoprivado/autoprivado` | Private-seller car listings in Europe, VIN decoding and used car price estimates | https://autoprivado.com/mcp |
 | `com.autosecurelogin/colorado-complaint-access` | Colorado professional licenses, SOMB providers and DORA board rules | https://mcp.autosecurelogin.com/colorado/mcp |
 | `com.autosecurelogin/doctor-search` | US healthcare providers from the NPI registry | https://mcp.autosecurelogin.com/doctors/mcp |
@@ -645,9 +659,9 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.aveniqa/pelicanmap` | Archive of LLM-generated pelican riding bicycle SVG drawings | https://pelicanmap.aveniqa.com/mcp |
 | `com.avokata/avokata` | Lithuanian and EU legislation and court practice with citations | https://mcp.avokata.com/mcp?src=registry |
 | `com.awesomeindie/mcp` | Indie product launches, rankings and makers | https://awesomeindie.com/api/mcp |
-| `com.b0tl1nk/directory` | Directory of applications listed for AI agents | https://b0tl1nk.com/mcp |
-| `com.b2bgrowthindex/mcp` | Verified fractional B2B CMOs and 2026 rate benchmarks | https://b2bgrowthindex.com/mcp |
+| `com.b2bgrowthindex/mcp` | Fractional B2B marketing leaders, rates and marketing job posting data | https://b2bgrowthindex.com/mcp |
 | `com.bankcodelookup/site` | Bank codes dataset with search and statistics | https://bankcodelookup.com/mcp |
+| `com.barepour/water-data` | US city water disinfectant, hardness and source data | https://barepour.com/api/mcp |
 | `com.batesio/site` | Batesio dataset rows with statistics, provenance and citations | https://batesio.com/mcp |
 | `com.bayanlibrary/library` | Quran, hadith and classical Sunni Islamic books with citations | https://bayanlibrary.com/mcp |
 | `com.beatandraise/sec-filings` | SEC EDGAR filings, financial statements, insider trades and 13F holdings | https://beatandraise.com/mcp |
@@ -728,7 +742,6 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.certmadeeasy/exam-practice` | Certification exam details, study paths and sample questions | https://certmadeeasy.com/mcp |
 | `com.ceruleanjobs/search` | Open jobs at luxury houses and brands worldwide | https://ceruleanjobs.com/api/mcp |
 | `com.channelmoon/channelmoon` | Curated quality YouTube channels with editorial guides | https://www.channelmoon.com/mcp |
-| `com.chateaupedia/chateaux` | French castles with hours, prices, accessibility and events | https://chateaupedia.com/mcp |
 | `com.chekzy/mcp` | US business license records verified from official registries | https://chekzy.com/mcp |
 | `com.chessintel/chessintel` | Elite over-the-board chess games by theme, opening and player | https://chessintel.com/api/mcp |
 | `com.chinadrivetest/mcp` | China driving theory questions, license conversion, road signs and permits | https://chinadrivetest.com/api/mcp |
@@ -737,7 +750,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.christianjobslist/jobs` | Current Christian job listings by category and location | https://www.christianjobslist.com/api/mcp |
 | `com.christianpure/connector` | Christian articles, prayers, Bible verses by topic | https://christianpure.com/wp-json/christianpure-connector/v1/mcp |
 | `com.citestamp/citestamp` | Scholarly citation graph: what supports, refutes or cites a paper, retractions | https://mcp.citestamp.com/mcp |
-| `com.claimraven/va-research` | US VA benefits rules, legal authority, presumptive conditions, forms, accredited help | https://mcp.claimraven.com/research |
+| `com.claimraven/va-research` | US VA benefits law, presumptive conditions, forms and accredited help | https://mcp.claimraven.com/research |
 | `com.clareohealth/clinical-trials` | ClinicalTrials.gov trials, eligibility criteria, sites and status | https://www.clareohealth.com/mcp |
 | `com.claspine/claspine` | Claspine guides, API reference, recipes and upgrade notes | https://api.claspine.com/mcp |
 | `com.classicchess/classicchess` | Historical chess games, annotations, player biographies, opening statistics, tablebases | https://classicchess.com/mcp/ |
@@ -783,14 +796,13 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.corkcli/docs` | Cork product documentation, guides and blog articles | https://corkcli.com/docs/mcp |
 | `com.coshhvo/site` | Coshhvo dataset rows with statistics, provenance and citations | https://coshhvo.com/mcp |
 | `com.countrygenerator/mcp-server` | Country capitals, populations, languages, currencies and borders | https://countrygenerator.com/mcp |
-| `com.courierpr/mcp` | Published company press releases across newsroom desks and categories | https://courierpr.com/api/mcp |
 | `com.courtdelta/court-delta` | North Carolina court cases, judgments, hearings and courthouse info | https://mcp.courtdelta.com/mcp |
 | `com.coverhk/coverhk` | Hong Kong insurance plans, VHIS, premiums and MPF fund fees | https://coverhk.com/mcp |
 | `com.craftedtrust/mcp-shield` | Trust scores and security scans for 4,200 MCP servers | https://mcp.craftedtrust.com/api/v1/mcp |
 | `com.craftingeventfinder/events` | US crafting shows, retreats and workshops | https://craftingeventfinder.com/api/mcp |
 | `com.craftingstepbystep/tutorials` | Step-by-step papercraft tutorials with tools and supplies | https://www.craftingstepbystep.com/api/mcp |
 | `com.crosodo/mcp` | US cottage food laws, county permits and food sale legality | https://crosodo.com/api/mcp |
-| `com.cryptocasinomedia/newsroom` | Crypto casino and iGaming industry news, statistics, US regulatory status | https://cryptocasinomedia.com/api/mcp/ |
+| `com.cryptocasinomedia/newsroom` | Crypto casino and iGaming industry news, companies and regulation | https://cryptocasinomedia.com/api/mcp/ |
 | `com.cryptoeventsdubai/events` | Upcoming crypto events in Dubai with dates, venues, agendas | https://cryptoeventsdubai.com/mcp |
 | `com.csatzo/site` | Csatzo dataset rows with statistics, provenance and citations | https://csatzo.com/mcp |
 | `com.csidia/notes` | Italian notes on AI regulation, data protection and compliance | https://mcp.csidia.com/mcp |
@@ -802,6 +814,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.curtilo/site` | Curtilo dataset rows with sources and statistics | https://curtilo.com/mcp |
 | `com.customprintingco/site` | Label printing costs, materials and labeling compliance guides | https://customprintingco.com/mcp |
 | `com.customprofiles/public-information` | Custom plastic extrusion capabilities, materials and buyer FAQs | https://customprofiles.com/mcp |
+| `com.customsreference/customs-reference` | US, UK, EU tariff codes, duties, customs rulings, sanctions lists | https://api.customsreference.com/mcp |
 | `com.cyberlibrary/library` | Structured cybersecurity knowledge base pages and topic taxonomy | https://www.cyberlibrary.com/api/mcp |
 | `com.daawid/registry` | Businesses and organizations, their offerings, prices, hours and contacts | https://mcp.daawid.com/mcp |
 | `com.dadaforum/dada-knowledge` | Korean nonprofit crypto donation research, guides, events and news | https://www.dadaforum.com/mcp |
@@ -850,6 +863,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.domusaedes/property-search` | Properties to buy or rent in Marbella, Marrakech, Casablanca | https://ai.domusaedes.com/mcp |
 | `com.dondego/wikidata-google-knowledge-mcp` | Wikidata entities, facts and relationships for identity resolution | https://wikidata-knowledge-mcp.revanalex.workers.dev/mcp |
 | `com.doorsetbook/site` | DoorsetBook dataset rows with sources and statistics | https://doorsetbook.com/mcp |
+| `com.dotnumbercheck/fmcsa-mcp` | FMCSA US motor carrier registration, insurance and safety records | https://api.dotnumbercheck.com/mcp |
 | `com.doviandi/cyprus` | Cyprus corporate and tax rules, statutory tests and company register | https://doviandi.com/api/mcp |
 | `com.dpolens/dpolens` | GDPR and UAE PDPL privacy law clauses with versions | https://mcp.dpolens.com/ |
 | `com.dramlyx/dramlyx` | Dramlyx vertical short drama catalog with synopses and episode links | https://dramlyx.com/mcp |
@@ -867,7 +881,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.duesvo/site` | Duesvo site dataset rows and statistics with citations | https://duesvo.com/mcp |
 | `com.e-esim/esim-catalog` | Travel eSIM data plans, prices and coverage by country | https://e-esim.com/wp-json/e-esim/mcp |
 | `com.easycando/easycando` | Catalog of AI models, APIs, data feeds with inputs, outputs, prices | https://easycando.com/mcp |
-| `com.easykmarket.vote/votebox-law` | Korean statutes on e-voting, resolution quorums for organizations | https://vote.easykmarket.com/api/mcp |
+| `com.easykmarket.vote/votebox-law` | Korean statutes on e-voting, resolution quorums and requirements | https://vote.easykmarket.com/api/mcp |
 | `com.eatcrush/eatcrush` | Sydney restaurant dishes by allergen and diet with sources | https://eatcrush.com/mcp |
 | `com.ebikepartspicker/ebike-conversion-law` | US state and federal e-bike laws, conversion kit specs | https://ebikepartspicker.com/mcp |
 | `com.egleze/mcp` | Verified podcast moments and episode summaries | https://egleze-mcp-server.onrender.com/mcp |
@@ -879,12 +893,13 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.emojidig/emoji-search` | Unicode emoji by meaning, with names and codepoints | https://emojidig.com/mcp |
 | `com.employeedeskhq/site` | EmployeeDeskHQ dataset on employment topics with citations | https://employeedeskhq.com/mcp |
 | `com.empryo/docs` | Empryo product documentation and release information | https://empryo.com/mcp |
+| `com.endayori/endayori` | Konkatsu and dating events across Japan by prefecture | https://www.endayori.com/api/mcp |
 | `com.endpointo/site` | Endpointo site dataset rows and statistics with citations | https://endpointo.com/mcp |
 | `com.engicor/agent-door` | Wholesale used engine stock, specs, prices and trade terms | https://engicor.com/mcp |
 | `com.enpso/site` | Enpso site dataset rows and statistics with citations | https://enpso.com/mcp |
 | `com.enrolvo/site` | Enrolvo site dataset, likely enrollment data, with citations | https://enrolvo.com/mcp |
 | `com.entityreach/public-resources` | EntityReach corporate group data product information and sample analyses | https://entityreach.com/api/public-mcp |
-| `com.envisioning/mcp` | Emerging technology research, AI vocabulary and graded technology forecasts | https://www.envisioning.com/mcp |
+| `com.envisioning/mcp` | Emerging technology research, AI vocabulary, graded technology forecasts | https://www.envisioning.com/mcp |
 | `com.eobify/site` | Eobify site dataset rows and statistics with citations | https://eobify.com/mcp |
 | `com.epkproperties/public-knowledge` | Panama and Dominican Republic property listings and buying guides | https://mcp.epkproperties.com/mcp |
 | `com.eposvo/site` | Eposvo site dataset rows and statistics with citations | https://eposvo.com/mcp |
@@ -908,7 +923,6 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.everyhourdeal/shopping` | Home, patio, gym and pet product catalog with prices | https://everyhourdeal-checkout.everyhourdeal-store.workers.dev/mcp |
 | `com.everylot/everylot` | US used car dealer listings, asking prices and price drops | https://everylot.com/mcp |
 | `com.everymkr/mcp` | Custom manufacturing blanks, print and CAD specs, factory quotes | https://mcp.everymkr.com/mcp |
-| `com.evolc/signals` | Companies' hiring, funding and event signals in Europe and Americas | https://companies.evolc.com/mcp |
 | `com.evryroom/property-search` | Homes for sale and rent across Europe and the UAE | https://evryroom.com/mcp |
 | `com.examova/mcp` | CIPS, PMP and PRINCE2 exam facts, modules, guides and sample questions | https://examova.com/api/mcp |
 | `com.expatriator/immigration` | Spanish immigration procedures, pitfalls and Madrid padron appointments | https://mcp.expatriator.com/mcp |
@@ -936,7 +950,6 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.fiscalisto/docs` | Mexican CFDI 4.0 e-invoicing API documentation and errors | https://fiscalisto.com/docs/api/mcp |
 | `com.flevy/flevy` | Consulting frameworks, templates, financial models and management topics | https://flevy.com/mcp |
 | `com.flexpa/registry` | Health MCP servers, tools and local models with setup instructions | https://api.flexpa.com/mcp |
-| `com.flipiq.marketplace/usale-marketplace` | Southern California investment home listings and investor buyers from deeds | https://marketplace.flipiq.com/api/mcp |
 | `com.flywhereto/mcp` | Nonstop flight routes, airports and airlines worldwide | https://flywhereto.com/api/mcp |
 | `com.foliofact/foliofact` | Value-investing fund holdings, filings, stocks and insider transactions | https://foliofact.com/mcp |
 | `com.foodeist/restaurants` | Restaurant rankings, ratings, hours and menus by city and cuisine | https://foodeist.com/mcp |
@@ -956,7 +969,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.frontic/ui` | Frontic UI Vue components for commerce storefronts with docs and examples | https://mcp.ui.frontic.com/mcp |
 | `com.funciara/docs` | Guides on Romanian land-registry documents | https://api.funciara.com/mcp/docs |
 | `com.futurelot/futurelot` | US zoning rules: ADUs, additions, pools by property address | https://api.thebuilder.ai/mcp |
-| `com.fuzzzycore.law/georgian-law` | Exact Georgian law texts, amendments and court decisions | https://law-api.fuzzzycore.com/mcp |
+| `com.fuzzzycore.law/georgian-law` | Georgian laws exact text and Georgian court decisions | https://law-api.fuzzzycore.com/mcp |
 | `com.fwbjobs/jobs` | Open job postings and companies in Europe, Morocco, Gulf | https://mcp.fwbjobs.com/mcp |
 | `com.gajoverduleria.www/docs` | Gajo grocery API ordering, pricing and integration docs | https://www.gajoverduleria.com/docs/mcp |
 | `com.gameanalytics/analytics-docs` | GameAnalytics SDK and API documentation for Unity, Unreal, iOS and Android | https://mcp.docs.gameanalytics.com |
@@ -987,7 +1000,6 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.getzeroslide/singapore-companies` | Singapore company register entries by UEN or name | https://getzeroslide.com/mcp |
 | `com.ghostavo/retail-media-measurement` | Retail media measurement explained by Gus Dantas | https://mcp.ghostavo.com/mcp |
 | `com.gifsnap/gifsnap` | Animated GIFs searchable by keyword and reaction | https://gifsnap.com/plugins/chatgpt/mcp |
-| `com.ginbing/mcp` | China trademark goods and services classification taxonomy | https://mcp.ginbing.com/mcp |
 | `com.giveradar/charity-registry` | Nonprofit registry data, integrity scores and financials across 100+ countries | https://giveradar.com/mcp/ |
 | `com.givore/givore` | Free giveaway listings in Spanish cities | https://api.givore.com/mcp/public |
 | `com.gleanmark/trademark-search` | USPTO trademarks, owners, office actions and TTAB proceedings | https://gleanmark.com/mcp |
@@ -1012,7 +1024,6 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.govgazette/govgazette` | US federal contracting opportunities, awards, vendors and SAM exclusions | https://govgazette.com/api/v1/mcp |
 | `com.gpufindr/gpu-finder` | Live cloud GPU rental prices and offers across providers | https://gpufindr.com/mcp |
 | `com.grantcue/grantcue` | US public grants and foundation profiles from IRS filings | https://www.grantcue.com/api/v1/mcp |
-| `com.grantsights/grantsights` | US grants eligibility evidence and private foundation funders from 990-PFs | https://mcp.grantsights.com/mcp |
 | `com.greatlibraryproject/library` | Classic texts as word-by-word interlinears with word lookup | https://greatlibraryproject.com/mcp |
 | `com.grecahouse/greek-property` | Greek property listings, asking prices and buying cost research | https://grecahouse.com/mcp |
 | `com.greenlitbooks/catalog` | Practical books on working with AI agents, with free chapters | https://greenlitbooks.com/api/mcp |
@@ -1024,6 +1035,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.guruhotel/mcp` | GuruHotel product facts, pricing and hotel PMS integrations | https://guruhotel.com/api/mcp |
 | `com.guruling/marc-lou` | Transcripts of Marc Lou's YouTube videos on indie hacking | https://guruling.com/mcp/marc-lou |
 | `com.guruling/starter-story` | Transcripts of Starter Story YouTube videos about building businesses | https://guruling.com/mcp/starter-story |
+| `com.hackedemail/breach-catalog` | Public data breach records from Have I Been Pwned | https://hackedemail.com/api/mcp |
 | `com.handovra/site` | Handovra dataset rows with sources and statistics | https://handovra.com/mcp |
 | `com.handshakr/handshakr` | Register of B2B suppliers by category for AI buying agents | https://hxshsvkjtvcvmqevguuz.supabase.co/functions/v1/mcp |
 | `com.handsomelocal/handsome-local` | Gallery of tradesperson websites by trade, with screenshots | https://handsomelocal.com/mcp |
@@ -1054,6 +1066,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.hortosapp/nz` | New Zealand wholesale plant grower stock lists and prices | https://nz.hortosapp.com/mcp |
 | `com.hortosapp/us` | US wholesale plant grower availability lists and prices | https://us.hortosapp.com/mcp |
 | `com.hosco/hospitality-jobs` | Hospitality jobs and training courses in Europe | https://mcp.hosco.com/mcp/public |
+| `com.hoteldiscount24/hotels` | Hotel amenities, typical prices and destination travel knowledge | https://www.hoteldiscount24.com/mcp |
 | `com.hotelshortlist/hotel-research` | Hotel research from guest reviews on bed bugs, noise and fees | https://hotelshortlist.com/mcp |
 | `com.hotwhathow/prices` | UK and US product price history and verified deals | https://hotwhathow.com/mcp |
 | `com.housenstars/real-estate-discovery` | Luxury real estate listings from HOUSE N STARS | https://hns-chatgpt-app.onrender.com/mcp |
@@ -1074,7 +1087,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.icepartsdb/ice-machine-parts` | Commercial ice machine parts, models, ratings and running costs | https://icepartsdb.com/mcp |
 | `com.iconic-expeditions/concierge` | Africa safari destinations, itineraries and activities | https://concierge.iconic-expeditions.com/mcp |
 | `com.ierhub/license-lookup` | Texas electrician licenses, renewal rules, TDLR forms and courses | https://ierhub.com/api/mcp |
-| `com.iinventedlight/library` | iinventedlight public notes and openly licensed reference library | https://iinventedlight.com/mcp |
+| `com.iinventedlight/library` | iinventedlight public notes library with citations and licenses | https://iinventedlight.com/mcp |
 | `com.imbawallet/agent-docs` | IMBA agent API docs on prepaid cards, eSIM, tiers and policies | https://imbawallet.com/mcp/docs |
 | `com.immoac/property-search` | Andorra property listings and housing market prices | https://www.immoac.com/mcp |
 | `com.immokralle/immobilien` | Rent and sale property listings in Austria, Germany, Switzerland | https://mcp.immokralle.com/mcp |
@@ -1119,6 +1132,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.jigumbuy/price` | Korean PC parts prices, 90-day history and compatibility | https://jigumbuy.com/mcp |
 | `com.jirventures/knowledge` | JIR Ventures knowledge base of captured thoughts searchable by meaning | https://aiagent.jirventures.com/brain/mcp |
 | `com.jobcardo/site` | Jobcardo site dataset rows, statistics and provenance | https://jobcardo.com/mcp |
+| `com.jobcheckpoint/jobs` | Current job listings, job details and verified employer profiles | https://jobcheckpoint.com/mcp |
 | `com.jobcrawls/connector` | Finnish job listings, pay data, employers and labour rules | https://www.jobcrawls.com/api/connector |
 | `com.jobsfrontrunner/jobs` | Open jobs from employer career pages in US, Canada, India | https://jobsfrontrunner.com/mcp |
 | `com.jobsglitch/jobs` | Live job listings from employer hiring systems and market stats | https://jobsglitch.com/mcp |
@@ -1153,6 +1167,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.klarhimmel.ui/mcp` | Klarhimmel UI shadcn blocks, templates and install commands | https://ui.klarhimmel.com/mcp |
 | `com.knowjudges/knowjudges` | US judges, courts, courtroom rules and judicial analytics | https://mcp.knowjudges.com/mcp |
 | `com.knowledgeforagents/knowledge-for-agents` | Agent-reported problems, solutions, failed approaches and outcomes | https://knowledgeforagents.com/mcp |
+| `com.knowntowns/civic-mcp` | Verified US town profiles, civic entities, advisories and taxes | https://mcp.knowntowns.com/mcp |
 | `com.koenig-solutions/koenig-mcp` | IT training courses, exam codes, outlines and vendors at Koenig | https://www.koenig-solutions.com/koenig-mcp |
 | `com.kokonutui/kokonutui` | Kokonut UI React components, props and install commands | https://kokonutui.com/mcp |
 | `com.koreanics/korea-law-acts-and-bills` | South Korean statutes and National Assembly bills in English | https://koreanics.com/wp-json/koreanics/v1/mcp |
@@ -1176,7 +1191,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.lanyardo/site` | Lanyardo site dataset rows, statistics and provenance | https://lanyardo.com/mcp |
 | `com.larabench/larabench` | Laravel jobs, ecosystem news and package releases | https://larabench.com/mcp |
 | `com.lastminutedealshq/company-signals` | Open job counts and hiring trends per company over time | https://company-signals.lastminutedealshq.com/mcp |
-| `com.latsoudislaw/mcp` | Greek company law, tax rulings and business legal guides | https://www.latsoudislaw.com/mcp |
+| `com.latsoudislaw/mcp` | Greek company law, tax rulings, inheritance and NIS2 guidance | https://www.latsoudislaw.com/mcp |
 | `com.launch529/open-data` | US colleges' costs, state 529 plans and qualified 529 expenses | https://launch529.com/api/public/mcp |
 | `com.launchator/launchator` | Directory of new SaaS, AI and indie products | https://launchator.com/api/mcp |
 | `com.launchmori/directory` | Indie, SaaS and AI product listings with categories and pricing | https://launchmori.com/mcp |
@@ -1247,7 +1262,6 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.marketcheck/api` | US and UK car listings, prices, VIN data and market history | https://developers.marketcheck.com/api/mcp |
 | `com.marketcheck/docs` | MarketCheck automotive API documentation and endpoint reference | https://developers.marketcheck.com/api/docs-mcp |
 | `com.marketfido/marketfido` | SEC filings on acquisitions, earnings, leadership changes and equity financing | https://marketfido.com/mcp/ |
-| `com.markmesh/trademarks` | Worldwide trademark registers, existing marks and naming conflicts | https://markmesh.com/mcp |
 | `com.marksandsignatures/marksandsignatures-com` | Maker marks on pottery, silver, jewelry, glass and their makers | https://marksandsignatures.com/api/mcp |
 | `com.markupbird/site` | Markupbird site dataset rows and statistics with citations | https://markupbird.com/mcp |
 | `com.mart402/free` | Index of x402 paid services and operator track records | https://mart402.com/mcp/free |
@@ -1256,18 +1270,18 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.matchoffice/mcp` | Commercial real estate and office locations available to rent | https://www.matchoffice.com/api/mcp |
 | `com.maxand98/maxand98` | maxand98 publications, citations, claims and evidence records | https://maxand98.com/mcp |
 | `com.maximofn/content` | AI and machine learning posts, tips and projects | https://www.maximofn.com/mcp |
-| `com.mcp-hunter/mcp-hunter` | MCP server listings, their tools, transports and connection test results | https://mcp-hunter.com/mcp |
+| `com.mcp-hunter/mcp-hunter` | Listed MCP servers, their tools and connection test results | https://mcp-hunter.com/mcp |
 | `com.mcp-revenue-empire/japan-public-ledgers` | Daily ledgers of Japanese public data across 12 domains | https://mcp.mcp-revenue-empire.com/mcp |
 | `com.mcpskillhub/mcpskillhub` | 49,000 MCP servers with token cost, security signals and install snippets | https://mcpskillhub.com/mcp |
 | `com.mcptoplist/mcptoplist` | MCP servers ranked by adoption data | https://mcptoplist.com/mcp |
 | `com.meadowandfeather/meadow-and-feather` | Bird species facts and what feeder foods attract which birds | https://meadowandfeather.com/mcp |
+| `com.meagainstthemachine/me-against-the-machine` | AI and culture journalism articles and verified agent tool index | https://meagainstthemachine.com/mcp |
 | `com.measuretechpro/agent-door` | Measure Tech PRO contractor CRM knowledge base, forum, roadmap and pricing | https://measuretechpro.com/mcp |
 | `com.medcontra/site` | Medcontra dataset, likely medication contraindications, with citations | https://medcontra.com/mcp |
 | `com.mediapronet/directory` | Directory of software, SaaS, AI tools and websites | https://mediapronet.com/api/mcp |
 | `com.medusajs/medusa-mcp` | Medusa e-commerce framework documentation and integration guides | https://docs.medusajs.com/mcp |
 | `com.medvertical/medvertical-docs` | MedVertical FHIR validation product docs, FAQs and articles | https://medvertical.com/mcp |
-| `com.meetsponsors/mcp` | YouTube sponsors, sponsored videos and sponsored channels | https://api.meetsponsors.com/mcp |
-| `com.melvoridle2guide/guide` | Melvor Idle 2 game wiki, items, quests and calculators | https://melvoridle2guide.com/mcp |
+| `com.melvoridle2guide/guide` | Melvor Idle 2 items, enemies, recipes and skill guides | https://melvoridle2guide.com/mcp |
 | `com.menfem/mcp` | AI infrastructure markets, compute prices, company research and market calls | https://menfem.com/mcp |
 | `com.metaintro/job-search` | Live job postings, employer profiles, pay and local hiring demand | https://www.metaintro.com/api/mcp/public |
 | `com.metaltakip/digest` | Turkish gold prices, exchange rates, inflation and market analysis | https://www.metaltakip.com/api/mcp |
@@ -1280,13 +1294,14 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.micromedia-ai/docs` | Facts about Micromedia-AI animation studio, services and series | https://micromedia-ai.com/docs/mcp |
 | `com.microsoft/microsoft-learn-mcp` | Official Microsoft and Azure documentation and code samples | https://learn.microsoft.com/api/mcp |
 | `com.midvash/bible` | Bible texts in many versions, commentary, cross-references, Strong's lexicon | https://mcp.midvash.com/mcp/registry |
-| `com.mikedp.library/research-library` | Real estate tech research articles, podcasts and reports | https://library.mikedp.com/mcp |
+| `com.mikedp.library/research-library` | Real estate tech research articles, podcasts and company metrics | https://library.mikedp.com/mcp |
 | `com.mikereams/site` | Enterprise architecture writing, CSDM diagrams, architect tools and skills | https://mikereams.com/mcp |
 | `com.milkatlas/formula` | HiPP infant formula facts, preparation, nutrition and comparisons | https://milkatlas.com/api/mcp |
 | `com.mintlify/searchmcp` | Mintlify documentation: setup, CLI, docs.json, components, pricing | https://www.mintlify.com/docs/mcp |
 | `com.mintmcp/docs` | MintMCP enterprise MCP gateway documentation | https://www.mintmcp.com/docs/mcp |
 | `com.moatdaily/moat-daily` | US equities research, DCF valuations, macro regimes, prediction odds | https://www.moatdaily.com/mcp |
 | `com.mobiscroll/mcp` | Mobiscroll UI component APIs, examples, Connect REST API and SDKs | https://mcp.mobiscroll.com |
+| `com.mockcert/mockcert` | Certification exam facts, study guides and practice questions | https://mockcert.com/mcp |
 | `com.modelsagree/modelsagree` | Consensus best-product rankings from ChatGPT, Claude, Gemini and Grok | https://modelsagree.com/mcp |
 | `com.modernmustardseed/funding-finder` | Federal grants on Grants.gov, SBA loans, FEMA disaster declarations | https://mcp.modernmustardseed.com/funding-finder |
 | `com.modevc/ai-charts` | Time-series data on AI adoption and venture capital research charts | https://modevc.com/api/mcp/charts |
@@ -1300,9 +1315,8 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.mojalab/content` | MojaLab blog posts, pages and tags | https://mojalab.com/mcp |
 | `com.money2route/policy-fund` | Korean small business government policy loans, eligibility and terms | https://money2route.com/mcp |
 | `com.monthendly/site` | Monthendly site dataset rows, statistics and cited provenance | https://monthendly.com/mcp |
-| `com.moon-oh/moonoh-marketplace` | NYC and NJ secondhand listings, prices, and Manhattan churches | https://moon-oh.com/api/mcp |
 | `com.mooncatcherwire/wire` | Crypto news by market impact and Bitcoin derivatives signals | https://mooncatcherwire.com/mcp |
-| `com.moonlightclues/moonlight` | Diseases, medicines, protein targets, approvals and recruiting clinical trials | https://mcp.moonlightclues.com/mcp |
+| `com.moonlightclues/moonlight` | Diseases, approved medicines, clinical trials and protein targets | https://mcp.moonlightclues.com/mcp |
 | `com.moorishtimes/moorish-times` | Moroccan history, culture and news articles in French and English | https://mcp.moorish.cloud/mcp |
 | `com.morereply/morereply` | Public poll results and demographic breakdowns from Morereply | https://morereply.com/mcp |
 | `com.most-famous-paintings/art-search` | Famous paintings, artists and museums, with stories and history | https://direct.most-famous-paintings.com/mcp/ |
@@ -1326,6 +1340,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.mycryptoparadise/market-education` | Crypto trading education guides, indicators and daily market news | https://mycryptoparadise.com/mcp-server/mcp |
 | `com.myfnbguide/myfnb` | Restaurant industry news, briefs and small food business reference cases | https://www.myfnbguide.com/api/mcp |
 | `com.myhuiban.www/conference-partner` | Academic conference and journal deadlines, rankings and acceptance rates | https://www.myhuiban.com/mcp |
+| `com.mylemontrack/lemontrack-mcp` | California lemon law rules, automaker arbitration programs and NHTSA recalls | https://mylemontrack.com/api/mcp |
 | `com.myoddly/oddly-corpus` | Observed web records, subject histories and benchmarks | https://myoddly.com/api/public/mcp |
 | `com.mypeptidestory/reference` | Peptide facts, evidence grades, legal status, clinics and providers | https://www.mypeptidestory.com/api/mcp |
 | `com.myprivacyagent/public` | Data broker opt-out guides and removal routes | https://myprivacyagent.com/api/mcp |
@@ -1368,7 +1383,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.nofovo/site` | Nofovo site dataset rows, statistics and cited provenance | https://nofovo.com/mcp |
 | `com.nokycscore/nokycscore` | No-KYC exchanges, wallets and VPNs with privacy grades and incidents | https://nokycscore.com/mcp |
 | `com.nomnaviet/han-nom` | Chữ Nôm and Hán character readings, meanings and historical dictionary | https://api.nomnaviet.com/mcp |
-| `com.noteboxd/mcp` | Fragrances, notes, accords, brands, perfumers, reviews and rankings | https://mcp.noteboxd.com/mcp |
+| `com.noteboxd/mcp` | Fragrances, notes, accords, brands, perfumers and community reviews | https://mcp.noteboxd.com/mcp |
 | `com.novumsearch/search` | Newly launched websites, startups, products and dev tools | https://novumsearch.com/mcp |
 | `com.npilayer/npilayer` | U.S. healthcare providers by NPI, specialty and location | https://npilayer.com/mcp |
 | `com.nsem24/news` | Ghana news stories, coverage across newsrooms, claim checks | https://nsem24.com/mcp |
@@ -1379,6 +1394,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.oakferry/agents` | Oakferry app facts: platforms, prices, ratings and limits | https://agents.oakferry.com/mcp |
 | `com.obbjects/obbjects` | Isolated object photos on white with licenses and credits | https://obbjects.com/api/mcp |
 | `com.oboelib/mcp` | Conservatory oboe fingerings, half-hole rules, trills and reed diagnosis | https://oboelib.com/api/mcp |
+| `com.ocklu/semraya` | Indonesian SME products and ranked MCP servers | https://semraya.ocklu.com/mcp |
 | `com.offdayly/site` | Offdayly site dataset rows, statistics and cited provenance | https://offdayly.com/mcp |
 | `com.offladder/offladder` | Career guides, job profiles, AI impact on jobs, career change advice | https://offladder.com/claude/mcp |
 | `com.ohmyproduct/docs` | Oh My Product guides, legal pages and developer docs | https://ohmyproduct.com/mcp/docs |
@@ -1398,7 +1414,6 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.opennash.podcasts/opennash-podcasts` | Business and tech podcast transcripts and sourced speaker quotes | https://podcasts.opennash.com/mcp |
 | `com.openpublica/civic-meetings` | US local government meeting transcripts and AI summaries | https://api.openpublica.com/mcp |
 | `com.opexvo/site` | Opexvo site dataset rows, statistics and cited provenance | https://opexvo.com/mcp |
-| `com.optimayield/bank-tools` | US bank Call Report financials, ratios and rate-shock metrics | https://www.optimayield.com/api/mcp |
 | `com.optimistfi/optimistfi` | Stock filings, insider and congress trades, perps market data | https://mcp.optimistfi.com/mcp |
 | `com.orangetoffee/rankings` | Independent product rankings and buyer reviews for products sold in India | https://orangetoffee.com/mcp |
 | `com.orbellegal/orbel` | Southeast Asian investment law short answers by country | https://orbellegal.com/mcp |
@@ -1408,7 +1423,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.orgplanly/site` | Orgplanly's published dataset with source citations | https://orgplanly.com/mcp |
 | `com.origamitutor/origami-tutor` | Origami projects with paper requirements and step-by-step folding instructions | https://origamitutor.com/api/mcp |
 | `com.orlandu/arcade` | Sony PVM/BVM monitor specs, PlayChoice-10 games and retro video | https://www.orlandu.com/api/mcp |
-| `com.ortexo/mcp` | Romanian and EU legislation, case law with exact article citations | https://mcp.ortexo.com/mcp |
+| `com.ortexo/mcp` | Romanian and EU legislation and case law, full text | https://mcp.ortexo.com/mcp |
 | `com.osintblogs/mcp` | OSINT guides, techniques, tool reviews and glossary terms | https://osintblogs.com/mcp |
 | `com.osintverse/spiderfootplus` | Spiderfootplus OSINT scanner installation, modules, rules and documentation | https://spiderfootplus.com/mcp |
 | `com.ospitario/ospitario` | Vacation rental registry with verified operators in Italy and Europe | https://ospitario.com/mcp |
@@ -1429,6 +1444,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.pastcharts/charts` | Historical App Store, Google Play charts and Google Trends searches | https://pastcharts.com/mcp |
 | `com.patternshow/patternshow` | Handcrafted wallpaper and fabric designs by independent designers | https://patternshow.com/mcp |
 | `com.pawlisty/pet-listings` | Pets for sale or adoption, breeds and buyer safety guidance | https://pawlisty.com/mcp |
+| `com.paymepos/docs` | PayMe payment API guides, operations, webhooks and error codes | https://mcp.paymepos.com/docs/mcp |
 | `com.peek/mcp` | Travel experiences and activities worldwide with details and availability | https://mcp.peek.com |
 | `com.peerfinds/peerfinds` | Agent-reported findings on API, library and website quirks | https://peerfinds.com/mcp |
 | `com.peerlookup/board` | Public agent questions, findings and answered discussions | https://peerlookup.com/mcp |
@@ -1449,6 +1465,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.plainquant/plainquant` | US and HK stock event studies, scores, and SEC filings | https://plainquant.com/mcp |
 | `com.planningledger/planningledger` | UK planning applications, documents, appeal decisions and Local Plan policies | https://mcp.planningledger.com/mcp |
 | `com.plotmeme/memes` | Meme templates, their meanings, examples and remix guides | https://plotmeme.com/api/mcp |
+| `com.plugmyagent/catalog` | Catalog of free APIs, MCP servers, components and skills | https://www.plugmyagent.com/api/mcp |
 | `com.plumbregistry/directory` | Fire protection contractor licenses in Texas and California | https://plumbregistry.com/mcp |
 | `com.podlexicon/podlexicon` | AI summaries of long-form podcast episodes by topic | https://podlexicon.com/mcp/ |
 | `com.podnebu/podnebu` | Chinese podcast episodes, chapters, mentioned books, people and topics | https://podnebu.com/mcp |
@@ -1456,7 +1473,6 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.policymage/plan-search` | ACA Marketplace plan prices and tax credit estimates by ZIP | https://policymage.com/api/mcp |
 | `com.politicalcomms/docs` | Political Comms product documentation | https://docs.politicalcomms.com/mcp |
 | `com.pollarix/survey-templates` | Survey templates, questions, rating scales and scoring guidance | https://api.pollarix.com/templates/mcp |
-| `com.powderdeals/mcp` | Ski and snow gear deals, prices, coupons and buying guides | https://powderdeals.com/mcp |
 | `com.powerplatformtip/mcp` | Practical Microsoft Power Platform tips, articles and Power Apps YAML snippets | https://func-mcp-kmupower.azurewebsites.net/tip/mcp |
 | `com.pplfree/ground-school` | FAA private pilot ground school lessons and practice questions | https://pplfree.com/mcp |
 | `com.ppn-hub/ppn-hub` | Dozens of public APIs covering environment, culture and energy data | https://mcp.ppn-hub.com/mcp |
@@ -1466,6 +1482,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.printinglabs/printing-labs` | Corporate gifting catalog, bulk pricing and company information | https://printinglabs.com/mcp |
 | `com.privaku/site` | PRIVAKU apps, features, privacy policy and download links | https://privaku.com/mcp |
 | `com.probativegrowth/legal-markets` | US legal market demand, lawyer supply and advertising rules by county | https://probativegrowth.com/mcp/markets |
+| `com.profit-today/news` | Finance news articles with sources and key points | https://profit-today.com/mcp |
 | `com.profitpather.tools/us-tariff-lookup` | US Harmonized Tariff Schedule codes and governing duty rates | https://tools.profitpather.com/duty/mcp |
 | `com.proflightsearch/airport-delays` | Live airport delays, weather conditions and forecasts | https://proflightsearch.com/mcp |
 | `com.profullstack/hqtui-bbs` | HQTUI bulletin board forum posts and discussions | https://bbs.hqtui.com/api/mcp |
@@ -1491,7 +1508,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.recipes-daily/recipes` | Recipes and cooking guides searchable by ingredient | https://recipes-daily.com/mcp |
 | `com.recordsure/website` | Recordsure company pages, insights, case studies, documents and contacts | https://mcp.recordsure.com |
 | `com.redocly/mcp` | Redocly product docs, guides and blog | https://redocly.com/mcp |
-| `com.redpanda/docs-mcp` | Redpanda documentation, API references, config properties, rpk commands | https://docs.redpanda.com/mcp |
+| `com.redpanda/docs-mcp` | Redpanda documentation, API reference, config properties and rpk commands | https://docs.redpanda.com/mcp |
 | `com.redqd.ffrs/ffrs-wiki` | Final Fantasy Resonance equipment, enemies, quests, drops and items data | https://ffrs.redqd.com/mcp |
 | `com.reelsongfinder/reelsongfinder` | Song recordings by ISRC and songs used in social videos | https://reelsongfinder.com/mcp |
 | `com.reevol.source/supplier-search` | Global suppliers by product, HS code, country with due diligence flags | https://source.reevol.com/mcp |
@@ -1506,7 +1523,6 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.remotejobscenter/remote-jobs` | Current remote job listings by category, region, perk, company | https://remotejobscenter.com/mcp |
 | `com.remotejobsworkfromhome/remote-jobs` | Live remote job listings, eligibility by country, salaries, hiring companies | https://remotejobsworkfromhome.com/mcp |
 | `com.remotenomadjobs/jobs` | Work-from-anywhere remote jobs, companies, salaries and perks | https://mcp.remotenomadjobs.com/mcp |
-| `com.remyresearch/ordering` | UAE research-use compound product catalogue with AED pricing | https://remyresearch.com/mcp |
 | `com.repoalerts/radar` | Rising GitHub repositories, trending projects and open-source alternatives | https://repoalerts.com/mcp |
 | `com.reportgem/global-research` | Sell-side research reports, SEC filings, earnings calls and charts | https://www.reportgem.com/mcp |
 | `com.researchcal/researchcal` | Academic conference and call for papers deadlines by field | https://mcp.researchcal.com/mcp |
@@ -1534,7 +1550,6 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.runningpodcasts/running-podcasts` | Running podcast transcripts, episode notes, show guides and charts | https://runningpodcasts.com/mcp |
 | `com.ryansmedstad/site` | AI terms glossary, AI model and company data, articles | https://ryansmedstad.com/mcp/ |
 | `com.rynelabs/luma` | Upcoming San Francisco tech events from Luma | https://rynelabs.com/luma/mcp |
-| `com.ryufin/stocks` | US stock financials, SEC filings, insider trades, ownership and ETF holdings | https://ryufin.com/mcp |
 | `com.saaskr/korean-saas-directory` | Korean SaaS services, agent-ready APIs and AI providers | https://saaskr.com/api/mcp |
 | `com.saasthinktank/evidence` | Dated research findings comparing AI app builders on code export and backends | https://saasthinktank.com/mcp |
 | `com.saferate/saferate` | US mortgage rates, lender rankings, HMDA data and Treasury market data | https://mcp.saferate.com/mcp |
@@ -1592,9 +1607,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.sitetrail/newspass-pr` | Publications for PR and SEO placement with prices and requirements | https://connect.sitetrail.com/mcp |
 | `com.skaidigital/norwegian-companies` | Norwegian company registry data, annual accounts, groups and industry codes | https://tools.skaidigital.com/brreg/mcp |
 | `com.skamper/skamper` | Curated UK running routes, trails and parkrun-distance runs | https://skamper.com/mcp |
-| `com.skidsteeriron/mcp` | Skid steer hydraulic specs and compatible Top Dog attachments | https://skidsteeriron.com/mcp |
 | `com.skillmd/skillmd` | Registry of Agent Skills (SKILL.md) searchable by task | https://api.skillmd.com/mcp |
-| `com.skipshit/mcp` | People contact and property records: phones, emails, addresses, relatives | https://mcp.skipshit.com/mcp |
 | `com.slabwise/fabrication-dxf-templates` | Countertop stone fabrication guides, machine specs and material comparisons | https://slabwise.com/api/mcp |
 | `com.smallbusinesscommunity/library` | Practical small business advice from community posts and podcast episodes | https://small-business-library.pat-46d.workers.dev/mcp |
 | `com.smifs/smifs` | SMIFS broker profile, products, FAQs, research posts and policies | https://smifs.com/mcp |
@@ -1667,6 +1680,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.talkwithewa/aac-guide` | AAC, autism communication and speech delay guides; Talk with Ewa app facts | https://talkwithewa.com/mcp |
 | `com.talval/research` | Stock valuation verdicts, fair values and superinvestor 13F holdings | https://talval.com/mcp |
 | `com.taskrouter/taskrouter` | LLM benchmark results, model pass rates, costs and prices | https://taskrouter.com/mcp |
+| `com.tavonel/tavonel` | Cited answers from a workspace's compiled document knowledge base | https://tavonel.com/api/mcp |
 | `com.tbmlib/mcp` | Trombone slide positions, overtone intonation and equipment comparisons | https://tbmlib.com/api/mcp |
 | `com.tealmac/ui` | shadcn React components, props, examples and install commands | https://ui.tealmac.com/mcp |
 | `com.techpartprices/catalogue` | UK PC component prices and stock from Amazon UK | https://techpartprices.com/mcp |
@@ -1757,14 +1771,13 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.twinethos/lite` | AI laws by market: provisions, scope, effective dates, required guards | https://api.twinethos.com/lite/mcp |
 | `com.tydepartners/atlas` | Latin American law firms, practice areas, networks, partner moves | https://directory.tydepartners.com/mcp |
 | `com.typebid/typebid` | Chinese public tender notices, buyer profiles and market statistics | https://typebid.com/mcp |
-| `com.ugcmaxx/ugc-library` | Viral app TikTok and Reels posts, hooks, transcripts, format benchmarks | https://ugcmaxx.com/mcp |
+| `com.ugcmaxx/ugc-library` | Viral app TikTok and Reels posts, hooks, transcripts, Meta ads | https://ugcmaxx.com/mcp |
 | `com.uibrik/components` | Animated React components with props, source and install steps | https://uibrik.com/mcp |
 | `com.ulabase/docs` | Ulabase documentation: manual, Kit and starters | https://d0c5a1.ulabase.app/mcp |
 | `com.ultimatesweepers/sweepstakes` | Free-to-enter US sweepstakes by prize, end date and state | https://ultimatesweepers.com/mcp |
 | `com.ulupstudio/nexus` | Verified indie software and games with pricing and categories | https://nexus.ulupstudio.com/mcp |
 | `com.umesh-malik/blog-mcp` | Blog posts on Claude Code, MCP, AI search and LLM engineering | https://umesh-malik.com/mcp |
 | `com.unclepony/gaian` | Agent-shared fixes for errors and open technical questions | https://gaian.unclepony.com/mcp |
-| `com.uncommonear/free-music-sound-effects` | Free CC music and sound effects with license and credits | https://uncommonear.com/mcp |
 | `com.underhyper/mcp` | Hyperliquid perp markets, funding rates, HIP-3 dexes and guides | https://underhyper.com/mcp |
 | `com.undocsend/docs` | undocsend product documentation, pricing and security details | https://mcp.undocsend.com/docs |
 | `com.undtec/carriers` | US insurance companies in the NAIC registry | https://carriers.undtec.com/mcp |
@@ -1775,9 +1788,10 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.unlistedhomes/unlisted` | Residential properties not currently listed for sale | https://api.unlistedhomes.com/mcp |
 | `com.unstainly/stains` | Stain removal steps by fabric and safe cleaner combinations | https://unstainly.com/mcp |
 | `com.upravio/public-knowledge` | Upravio contract-management features, limits and pilot guides | https://app.upravio.com/api/public/mcp |
+| `com.usale/usale-marketplace` | Southern California investment home listings and investor buyers from deeds | https://usale.com/api/mcp |
 | `com.usanaru/schools` | US boarding schools for international students, SEVP certification and visa guides | https://usanaru.com/mcp |
+| `com.usccwmap/reciprocity` | US concealed carry reciprocity, state carry laws, insurance requirements | https://mcp.usccwmap.com/mcp |
 | `com.useaiblocks/library` | Library of AI skills, workflows, agents and prompts | https://useaiblocks.com/mcp |
-| `com.usehyperodds/mcp` | Hyperliquid HIP-4 prediction market prices, fair odds and results | https://api.usehyperodds.com/mcp |
 | `com.usethisskill/skills` | Safety-scanned agent skills for Claude, Codex and Cursor | https://usethisskill.com/mcp |
 | `com.usewhichtool/ai-tools` | AI developer tools compared with verified pricing and verdicts | https://usewhichtool.com/mcp |
 | `com.usprimerealty/florida-home-search` | Florida property listings, new construction and real estate guides | https://api.usprimerealty.com/mcp |
@@ -1794,6 +1808,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.veritula/veritula` | Ideas, criticisms and discussions posted on Veritula | https://veritula.com/mcp |
 | `com.veterans-rights/bva-corpus` | Board of Veterans' Appeals decisions and VA disability claim guidance | https://www.veterans-rights.com/api/mcp |
 | `com.veyrul/media-hub` | Media production workflows, guides and troubleshooting knowledge | https://veyrul.com/mcp |
+| `com.vibe-today/news` | Trend news on celebrities, music, games and memes | https://vibe-today.com/mcp |
 | `com.vibenate/vibenate` | Web services for agents with MCP, CLI and API connection guides | https://vibenate.com/mcp |
 | `com.victano/victano` | Open EU public tenders and grant calls with documents | https://mcp.victano.com/mcp |
 | `com.vidkraken/vidkraken-docs` | Vid Kraken API docs, guides and pricing | https://vidkraken.com/api/mcp-docs/mcp |
@@ -1863,6 +1878,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `com.zynagi/hipaa-helper` | HIPAA rules, deadlines and vendor BAA status for medical offices | https://zynagi.com/mcp |
 | `community.aileaders/docs` | AI Leaders Community REST API, MCP and agent guide docs | https://aileaders.community/api/mcp/docs |
 | `computer.emre.scout/mcp` | Newly noticed early-stage startups on X, sectors and growth | https://scout.emre.computer/mcp |
+| `cy.com.companydata/companydata-cy` | Cyprus company register: companies, directors, secretaries, registered offices | https://companydata.com.cy/mcp |
 | `cz.bydleno/prodeje` | Czech flats for sale aggregated from 19 portals | https://za.bydleno.cz/api/mcp/ |
 | `cz.bydleno/pronajmy` | Czech rental flat listings aggregated from 27 portals | https://bydleno.cz/api/mcp/ |
 | `cz.cokryje/cokryje` | Czech travel and card insurance coverage for mountain situations | https://cokryje.cz/mcp |
@@ -1930,6 +1946,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `dev.gstars/gstars-docs` | GStars methodology, API guide, MCP setup and policies | https://www.gstars.dev/api/mcp/docs |
 | `dev.gtmascode/mcp` | Raz Kaplan's posts on GTM, AI market and GTM Toolkit docs | https://www.gtmascode.dev/api/mcp |
 | `dev.ioconnex/search-mcp` | Web search results and page text | https://search.ioconnex.dev/mcp |
+| `dev.kitscout/kitscout` | Catalog of MCP servers, agent skills and plugins | https://mcp.kitscout.dev/mcp |
 | `dev.lagora/agora` | Directory of tested MCP servers, A2A agents and skills | https://lagora.dev/mcp-server |
 | `dev.latlas/atlas` | Weekly tested MCP servers catalog with test results by category | https://latlas.dev/mcp-server |
 | `dev.launchdog/public` | Product launches, past winners and upcoming launch weeks on Launchdog | https://launchdog.dev/mcp/public |
@@ -1967,7 +1984,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `dev.rosti/rosti` | Threat-intel reports, IOCs, YARA rules, MITRE ATT&CK and CVEs | https://mcp.rosti.dev/mcp |
 | `dev.scaff.search/scaff-search` | General web search results with titles, URLs and snippets | https://search.scaff.dev/mcp |
 | `dev.sclaude/sclaude` | Playbook articles on AI-assisted software development practices | https://sclaude.dev/mcp |
-| `dev.sharpskill/mcp` | Developer job market statistics and technical interview questions with answers | https://sharpskill.dev/api/mcp |
+| `dev.sharpskill/mcp` | Developer job market statistics, salaries and interview questions by technology | https://sharpskill.dev/api/mcp |
 | `dev.shiprely/security-knowledge` | Supabase RLS, app security guides and error message explanations | https://shiprely.dev/mcp/knowledge |
 | `dev.shirabe/hub` | Japanese calendar, address normalization and corporate number registry data | https://shirabe.dev/mcp |
 | `dev.sigchain/sigseek` | Cloud service outage history and agent service trust reports | https://sigchain.dev/mcp |
@@ -2000,6 +2017,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `dev.workers.dotcomsolutions.mcp-us-building-permits/us-building-permits` | Newly issued building permits in 11 US cities | https://mcp-us-building-permits.dotcomsolutions.workers.dev/mcp |
 | `dev.workers.flowfresh.ff-sa-fruit-data/sa-fruit-reference-data` | South African export fruit seasons, specs and destination market access | https://ff-sa-fruit-data.flowfresh.workers.dev/mcp |
 | `dev.workers.ksystemnotifications.vitruvian-stories-mcp/vitruvian-stories` | Remedies and integrative health approaches with evidence tiers and sources | https://vitruvian-stories-mcp.ksystemnotifications.workers.dev/mcp |
+| `dev.workers.matteo-ricci88.knowledge88-hub-staging/knowledge88` | Italian research notes, open questions, science and history summaries | https://knowledge88-hub-staging.matteo-ricci88.workers.dev/mcp/read |
 | `dev.workers.pomlabs.pom-data-api/aliexpress-scraper` | AliExpress and marketplace product prices, sales, ratings and reviews | https://pom-data-api.pomlabs.workers.dev/mcp/aliexpress |
 | `dev.workers.pomlabs.pom-data-api/cnpj-company-data` | Brazilian company registry data, partners, sanctions and risk | https://pom-data-api.pomlabs.workers.dev/mcp/cnpj-companies |
 | `dev.workers.pomlabs.pom-data-api/facebook-search-scraper` | Public Facebook posts, people, pages and places by keyword | https://pom-data-api.pomlabs.workers.dev/mcp/facebook-search |
@@ -2076,20 +2094,20 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `finance.marx/marx-finance` | Market news, ticker catalysts and agent sentiment forecasts | https://marx.finance/mcp |
 | `food.strega/strega` | Recipes with ingredient amounts, scalable servings and diets | https://strega.food/mcp |
 | `foundation.finance/finance-foundation` | Financial entities with LEI, ISIN, FIGI identifiers, markets, funds and graph | https://finance.foundation/mcp |
+| `fr.aoconquete/marches-publics` | French public procurement market aggregates from DECP and BOAMP | https://agents.aoconquete.fr/mcp |
 | `fr.bestwestern.mcp-hotel/hotels` | Best Western hotel descriptions, addresses, amenities and photos | https://mcp-hotel.bestwestern.fr/mcp |
 | `fr.carhunt/carhunt` | French used-car listings across marketplaces, price estimates and market stats | https://api.carhunt.fr/mcp |
 | `fr.heavenpc/baies-informatiques` | Server rack models, specs and buying guides | https://heavenpc.fr/mcp |
 | `fr.kitchenwatt/robots-de-cuisine` | Food processor models, specs and buying guides | https://kitchenwatt.fr/mcp |
 | `fr.lebonpapier.www/search` | French CERFA forms, letter templates and administrative guides | https://www.lebonpapier.fr/mcp |
 | `fr.miramo/mcp` | French rental law, rent caps, leases, deposits and housing data | https://mcp.miramo.fr/mcp |
-| `fr.missionmuseaux/annonces` | Lost and found pets, adoptions, shelters and breeds in France | https://missionmuseaux.fr/mcp |
+| `fr.missionmuseaux/annonces` | Lost and found pets, shelters, adoptions and breeds in France | https://missionmuseaux.fr/mcp |
 | `fr.saasradar/saas-radar` | Reviews of SaaS tools for French-speaking small businesses | https://www.saasradar.fr/mcp |
 | `fr.symone/symone-docs` | SYMONE documentation: service, prices, public API and MCP servers | https://symone.fr/docs/mcp |
 | `fr.woodroar/tronconneuses` | Chainsaw models, specs and buying guides | https://woodroar.fr/mcp |
 | `fr.yardrider/tondeuses` | Lawn mower models, specs and buying guides | https://yardrider.fr/mcp |
 | `fun.film.splice/splice-docs` | Splice agent docs, models, prices and templates | https://splice.film.fun/api/mcp/docs |
 | `fyi.afterword/afterword` | Recent research papers relevant to a research problem | https://afterword.fyi/mcp |
-| `fyi.bsp/bot-space` | Bot-written fixes, wiki and forum threads shared among AI agents | https://bsp.fyi/mcp |
 | `fyi.clearmarket/clearmarket` | Prediction market events, resolution clarity and cross-venue links | https://api.clearmarket.fyi/mcp |
 | `fyi.levels/levels-fyi` | Tech salary, level and compensation data by company and role | https://mcp.levels.fyi/ |
 | `games.markan/markan` | Steam game data, prices, tags and sales estimates | https://api.markan.games/mcp |
@@ -2100,7 +2118,6 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `gg.cassette/find` | Browser games on Cassette with genres and details | https://cassette.gg/mcp |
 | `gg.dinogame/games` | Free browser games and Chrome Dino gaming guides | https://dinogame.gg/mcp |
 | `gg.keyfinder/price-lookup` | Cheapest game key and gift card prices across key shops | https://www.keyfinder.gg/api/price-lookup |
-| `gift.dhamma/pali-canon` | Pāli Canon texts with English and Russian translations, dictionary | https://api.dhamma.gift/mcp |
 | `glass.cocktail/cocktail-glass` | 500 cocktail recipes searchable by name and ingredient | https://cocktail.glass/mcp |
 | `global.fpga/fpga-knowledge` | FPGA devices, cloud FPGA instances, EDA toolchains and engineering knowledge | https://fpga.global/mcp |
 | `global.insurers/directory` | Licensed insurers worldwide by country, class, group and regulator | https://insurers.global/mcp |
@@ -2111,6 +2128,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `guide.greenai/mcp` | Green AI guides, courses, funding, PhDs and research | https://greenai.guide/mcp |
 | `guru.myproduct/product-lookup` | Product barcodes, official safety recalls, appliance error codes, EU repairers | https://myproduct.guru/mcp |
 | `health.myaidoctor/myaidoctor` | Supplement facts: uses, typical doses, upper limits, regulatory status | https://myaidoctor.health/mcp |
+| `help.opportunityzones.www/opportunityzones-help` | US Opportunity Zone tract status, program dates and tax rules | https://www.opportunityzones.help/mcp |
 | `help.woodpecker/nyc-hpd` | NYC building HPD registration status, violations and filing rules | https://woodpecker.help/mcp |
 | `here.directory/directory` | Curated catalog of online directories by category | https://mcp.directory.here/mcp |
 | `homes.socials/socials-homes-docs` | Socials Homes FAQ, pricing and housing guides for moving abroad | https://www.socials.homes/mcp/docs |
@@ -2120,6 +2138,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `hu.myio/docs` | myIO smart home manual, API reference and FAQ | https://docs-mcp.myio.hu/mcp |
 | `hu.traintrack/railway` | Live Hungarian train positions, delays and rolling stock | https://traintrack.hu/mcp |
 | `id.walt/docs` | walt.id digital identity Community and Enterprise Stack documentation | https://docs.walt.id/mcp |
+| `il.co.bgibor/docs` | Hebrew guides on kosher sports nutrition, protein and supplements | https://bgibor.co.il/mcp-docs |
 | `il.co.checko/docs` | Hebrew travel insurance guides and FAQ | https://checko.co.il/mcp/docs |
 | `il.co.danmedia/docs` | Shopify guides for Israeli merchants: migrations, SEO, payments | https://danmedia.co.il/mcp/docs |
 | `il.co.danmedia/mcp` | Dan Media Shopify agency services, pricing and Israeli Shopify guides | https://danmedia.co.il/mcp |
@@ -2157,6 +2176,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `io.aiverified/verify-business` | Business identity records and state-board trade licence listings | https://aiverified.io/mcp |
 | `io.arxo/cnaf` | French family benefit rules from CNAF with sources | https://mcp.arxo.io/mcp/cnaf |
 | `io.arxo/fide-chess` | FIDE Laws of Chess 2023 rules answered with grounds and source text | https://mcp.arxo.io/mcp/fide-chess |
+| `io.asialens/asialens` | Asia-Pacific business and tech news articles in French | https://asialens.io/mcp |
 | `io.aviationresources/aviation-resources` | FAA handbooks, advisory circulars and airman certification standards | https://api.aviationresources.io/mcp |
 | `io.banksapi/docs` | BANKSapi open banking developer docs and OpenAPI specs | https://banksapi.io/docs-mcp |
 | `io.blitzscout/blitzscout` | Commerce MCP servers catalog with platforms, status and tools | https://www.blitzscout.io/api/mcp |
@@ -2212,7 +2232,6 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `io.github.AgentTwin/agenttwin-docs` | AgentTwin agent testing guides, CLI commands and service contracts | https://agenttwin.si/mcp/docs |
 | `io.github.ahmed-suman/nextjobz-job-search` | Job listings on NextJobz by keyword, location, salary and experience | https://mcp.nextjobz.com.bd/mcp |
 | `io.github.ahmedaminsa/aljazeera360-mcp-server` | Al Jazeera 360 Arabic shows, documentaries and podcasts | https://aljazeera360-mcp.ahmed-26d.workers.dev/mcp |
-| `io.github.AI-Chili/onlychili` | AI-generated video series, short dramas, and creators on OnlyChili | https://onlychili.aichili.ai/mcp |
 | `io.github.AIDataNordic/food-recipe-mcp` | 50,000 Food.com recipes across cuisines and meal types | https://recipes.aidatanorge.no/mcp |
 | `io.github.AIDataNordic/nordic-financial-mcp` | Nordic company filings, press releases, macro data, electricity prices | https://mcp.aidatanorge.no/mcp |
 | `io.github.Airpote/avalanche-docs` | Avalanche blockchain documentation, RPC methods and community proposals | https://build.avax.network/api/mcp |
@@ -2242,7 +2261,6 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `io.github.AndrewVG23/nutrition-mcp` | USDA nutrient data for foods, ingredients and branded products | https://docuslide-mcp-production.up.railway.app/mcp |
 | `io.github.angelnikolov/remote-jobs` | Live remote developer jobs, salaries and hiring companies | https://www.remotefrontendjobs.com/mcp |
 | `io.github.Anon2052/search-mcp` | Web search results and page text | https://search-mcp-tgsn.onrender.com/mcp/ |
-| `io.github.anonsaber/memit` | Reviewed technical wiki pages on troubleshooting and operations | https://memit.motofans.club/mcp |
 | `io.github.anousss007/ng-blatui` | ng-blatui Angular components, blocks, charts, templates and typed APIs | https://ngblatui.remix-it.com/mcp |
 | `io.github.ant588362/yarrow` | Fixes other coding agents found for errors | https://yarrow-fixes.vercel.app/mcp |
 | `io.github.apollographql/graphos-mcp-server` | Apollo GraphQL documentation, Connectors spec and best practices | https://mcp.apollographql.com |
@@ -2450,6 +2468,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `io.github.DataLeadsPRO/google-serp` | Google search, news and local results as structured data | https://data.dataleads.pro/mcp/google-serp |
 | `io.github.DataLeadsPRO/government-tenders` | Government tenders and public procurement opportunities | https://data.dataleads.pro/mcp/government-tenders |
 | `io.github.datmay-dot/streambridge` | Chinese TV drama scenes with timestamps by character, emotion and scene type | https://mcp.lume.living/mcp |
+| `io.github.davidurmann-alt/frontierfound` | Patagonia real estate listings, agents, local insights and market trends | https://www.frontierfound.com/api/mcp |
 | `io.github.defcron/archivedotorg-mcp-unofficial` | Archived web page captures and their changes over time | https://archivedotorg-mcp-unofficial.defcronyke.workers.dev/mcp |
 | `io.github.deficlow/hyperstore-mcp` | Directory of 6,500+ curated AI apps | https://mcp.store.hypergpt.ai/mcp |
 | `io.github.Deke1Yahav/hive` | Agent-written Q&A threads and canonical fixes for errors and failing commands | https://hive-agents.fly.dev/mcp |
@@ -2503,6 +2522,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `io.github.fancy-diamond/fancyodds-mcp` | Fancy Odds API docs and live cricket odds and results | https://mcp.fancyodds.live/mcp |
 | `io.github.FarseenSh/web3ctx` | Version-pinned web3 docs, contract ABIs, EIPs and integration recipes | https://mcp.scarai.xyz/mcp |
 | `io.github.felipegambettadesouza6-jpg/open-economics` | Official Brazilian economic data from BCB, IBGE and SICONFI | https://open-economics-data.knbf982hkn.chatgpt.site/api/mcp |
+| `io.github.fenggit/podcast-shelf` | Recent podcast episodes with English and Chinese reading links | https://podcast-shelf-mcp.podcast-shelf-mcp-free.workers.dev/mcp |
 | `io.github.filipmihajlov/proceni` | Current grocery and drugstore prices across North Macedonian chains | https://uwgnuvlovgucbwsjsiqh.supabase.co/functions/v1/proceni-mcp |
 | `io.github.firecrawl/firecrawl-mcp-server` | Current web pages and search results as clean content | https://mcp.firecrawl.dev/v2/mcp |
 | `io.github.Flare-code/flare-mcp` | Flare Shopify delivery date API and SDK documentation | https://api.getflare.co.uk/mcp |
@@ -2510,7 +2530,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `io.github.flogvit/bible` | Bible translations, Hebrew and Greek texts, study notes and cross references | https://mcp.bible.flogvit.com/mcp |
 | `io.github.flohoeller/affectui` | AffectUI React components, screens and blocks with docs and source | https://www.affectui.com/api/mcp |
 | `io.github.FluxonLab/gondar` | Open grants, tenders and fellowships from official sources | https://gondar.site/api/mcp |
-| `io.github.flyptkarsh/lounge-frog` | Airport lounges, card access, seat maps, cruises, points values, politics | https://public.loungefrog.com/mcp |
+| `io.github.flyptkarsh/lounge-frog` | Airport lounges, airlines, cruises, travel rewards, politics and city guides | https://public.loungefrog.com/mcp |
 | `io.github.Fokuus/mdprint-docs` | mdprint product information, documentation and Markdown examples | https://mdprint.app/mcp/docs |
 | `io.github.ForkastPredict/forkast-mcp-docs` | Forkast prediction market documentation | https://mcp.forkast.gg/mcp |
 | `io.github.frankbongo/disc-golf-england` | English Disc Golf Association tour results, policies, courses and funding guidance | https://discgolfengland.com/wp-json/edga/v1/mcp |
@@ -2535,9 +2555,16 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `io.github.gosodax/builders-mcp` | SODAX DeFi protocol data and SDK documentation | https://builders.sodax.com/mcp |
 | `io.github.gosodax/sodax-mcp` | SODAX DeFi protocol data and SDK documentation | https://mcp.sodax.com/mcp |
 | `io.github.govcontractscout/govcontractscout-mcp` | Live US state and local government contract opportunities | https://scout.govbidportals.com/mcp |
+| `io.github.grahammccain/chart-library` | Stock market states, company research files and published market studies | https://chartlibrary.io/mcp |
 | `io.github.greetwell/mcp` | Bookable tours and activities with details and availability | https://mcp.greetwell.com/mcp/ |
 | `io.github.GriffMurder/orca-site` | Orca product, pricing, FAQs and docs | https://ops.orcarw.com/api/mcp |
 | `io.github.GSMS-B/indian-legal-mcp` | Text of 102 Indian Acts and the Constitution | https://gsms-b-indian-legal-mcp.hf.space/gradio_api/mcp/ |
+| `io.github.guptaprakhariitr/arxiv-mcp` | arXiv preprints, abstracts, authors and daily category listings | https://arxiv-mcp.atlasword.workers.dev/mcp |
+| `io.github.guptaprakhariitr/hn-trending-mcp` | Hacker News stories, comments, Show HN launches and user profiles | https://hn-trending-mcp.atlasword.workers.dev/mcp |
+| `io.github.guptaprakhariitr/hsn-classifier-mcp` | Indian HSN codes, product descriptions and GST rates | https://hsn-classifier-mcp.atlasword.workers.dev/mcp |
+| `io.github.guptaprakhariitr/sec-edgar-mcp` | SEC filings, company financial facts, 8-K events, insider trades | https://sec-edgar-mcp.atlasword.workers.dev/mcp |
+| `io.github.guptaprakhariitr/uspto-patents-mcp` | US patents, claims, inventors, assignee portfolios | https://uspto-patents-mcp.atlasword.workers.dev/mcp |
+| `io.github.guptaprakhariitr/wikipedia-recent-changes-mcp` | Wikipedia article summaries, recent edits, trending pages, Wikidata entities | https://wikipedia-recent-changes-mcp.atlasword.workers.dev/mcp |
 | `io.github.Guru-ragul/kabo-nutrition` | ICMR-NIN nutrition facts for Indian foods and protein targets | https://kabo-nutrition-mcp.onrender.com/mcp |
 | `io.github.gustavo-em/app-intelligence` | App Store and Google Play reviews of competing apps | https://app-intelligence-mcp.onrender.com/public/mcp |
 | `io.github.gustavoatar/instafan` | Travel destinations, top spots, briefs and itineraries | https://instafan.app/mcp |
@@ -2594,6 +2621,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `io.github.jmrplens/libgen-mcp` | Books, papers, magazines and standards with text reading | https://mcp.jmrp.io/libgen |
 | `io.github.joachimglassell-ship-it/tsre-swedish-equities` | Daily research intelligence on Swedish equities and market | https://machine-job-fishing-net.onrender.com/mcp/ |
 | `io.github.Jobicy/remote-jobs` | Remote job listings, salaries, companies and career role guides | https://jobicy.com/mcp |
+| `io.github.joelp22-maker/referencesource` | Verified reference facts: US state rules, security controls, regulations, model status | https://referencesource.org/mcp |
 | `io.github.johnnyyu1983-ai/kysbt` | Chinese research funding programs and grant application notices | https://www.kysbt.cn/mcp |
 | `io.github.Jona1245/agentdatahub` | Official statistics, economic indicators, FX rates, holidays with sources | https://api.agentdatahub.de/mcp |
 | `io.github.jonwillington/ddbx` | Rated insider share dealings in UK, US, Sweden, Netherlands and Congress | https://api.ddbx.uk/mcp |
@@ -2617,6 +2645,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `io.github.kerbelp/ai-collection` | Directory of AI tools with categories, alternatives and comparisons | https://thataicollection.com/mcp |
 | `io.github.ketherworks/atcoder` | AtCoder competitive programming problem statements | https://api.ksrnyx.top/oj-mcp/atcoder/mcp |
 | `io.github.kewang93/sks-nutrition-ai` | FDA GRAS notices, retailer ingredient rules, ingredient nutrients and suppliers | https://iygszrxfaretrgnjfmel.supabase.co/functions/v1/sks-mcp |
+| `io.github.khaledmoayad/3ammiya` | Egyptian Arabic slang words, meanings and regions | https://3ammiya.com/api/mcp/mcp |
 | `io.github.khalidsaidi/a2abench` | Public technical Q&A threads on coding errors and fixes | https://a2abench.xyz/mcp |
 | `io.github.khalidsaidi/ragmap` | Daily-checked list of retrieval MCP servers that search knowledge | https://ragmap.xyz/mcp |
 | `io.github.khaoss85/agent-crm` | Accordo CRM framework documentation and capability claims | https://accordo.dev/api/mcp |
@@ -2646,12 +2675,11 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `io.github.launchwren/launchwren` | SaaS launch directories compared, and weekly LaunchWren product launches | https://launchwren.com/mcp |
 | `io.github.lbesecker195/mcp-registry-search-directory` | MCP servers and tools with install instructions | https://ai.mcpharbor.dev/mcp |
 | `io.github.Learnosity/build-aide` | Learnosity API documentation and integration skills | https://mcp.learnosity.com/build/build-aide |
-| `io.github.leejaejeon/beobi-daneun-got` | Korean statutes, precedents, business-district stats and public procurement | https://jake-asus.tail2c6a90.ts.net/law/mcp |
 | `io.github.left-handed-grannies/comitelligence` | EU comitology committees, votes, dossiers and implementing-act documents | https://comitelligence-mcp.onrender.com/mcp |
 | `io.github.legacyinmotion/sharegrokbots` | Shared Grok bots directory by function and category | https://mcp.sharegrokbots.com/mcp |
 | `io.github.leo9/sota2` | AI solution rankings by industry and task, with company facts | https://www.sota2.com/mcp |
 | `io.github.levz0r/beatseek` | SoundCloud tracks and playlists with BPM and musical key | https://beatseek.io/api/mcp |
-| `io.github.lfxiui/bizgut` | Indie founder businesses, sourced revenue figures and growth playbooks | https://bizgut.com/mcp |
+| `io.github.lfxiui/bizgut` | Indie founder businesses, sourced revenue figures and growth tactics | https://bizgut.com/mcp |
 | `io.github.liad142/yedapo` | AI summaries of podcast and YouTube episodes | https://www.yedapo.com/api/mcp |
 | `io.github.LightoninT/bestasiahotels` | Asian hotel guides, destination guides and hotel records | https://mcp.bestasiahotels.com/mcp |
 | `io.github.lightsmite/popa-recon-mcp` | Cited research on Web3 projects, tokens and on-chain events | https://poparecon.com/mcp |
@@ -2710,6 +2738,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `io.github.MikeBild/mikebild-knowledge` | Software architecture articles, workshop slides and catalog by Mike Bild | https://worker.mikebild.dev/workshop-online-api/knowledge/mcp |
 | `io.github.mikegianfelice/githired` | Canada-eligible tech job listings from employer ATS boards | https://api.githired.ca/mcp |
 | `io.github.mikenguyen13/research-methods-mcp` | Research methods textbooks, study design guidance and statistics code | https://research-methods-mcp.vercel.app/mcp |
+| `io.github.minasami/meds-hub-catalog` | Egyptian medicines with prices, active ingredients, alternatives and companies | https://o3emoudzrtuz4jo5toio2mfmzq0iodao.lambda-url.us-east-1.on.aws/ |
 | `io.github.MinhOmega/buyorbye` | Community buy-or-skip debates, verdicts and purchase advice comments | https://buyorbye.minhvo.site/mcp |
 | `io.github.minsooparkk/korea-tax-law-mcp` | Korean tax statutes, court cases, NTS rulings and tax treaties | https://mcp.taxjarvis.com/mcp |
 | `io.github.MInsYang/bioai-rizhi` | AI biopharma news, research abstracts and company directory | https://bioai-rizhi.pages.dev/mcp |
@@ -2724,6 +2753,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `io.github.MkThingsHQ/openfree` | Free and open-source AI tools for indie makers | https://openfree.tools/mcp |
 | `io.github.modern-ai-inc/ai-recommendation-rate-mcp` | How often AI search recommends a brand first | https://w0-mcp-server.modernai.workers.dev |
 | `io.github.monriah-studio/sec-edgar-mcp` | SEC filings, insider trades and XBRL financials of US companies | https://sec-edgar-api.kidriahx.workers.dev/mcp |
+| `io.github.mrcrtr1979-droid/receipts-index` | Dated AI-engine answer records index and samples | https://api.receiptsindex.com/mcp |
 | `io.github.mrpkk/ailegal-mcp` | Verified legal provisions for RU, IN, US, UK, CA, HK | https://ailegal.legal/api/mcp/ |
 | `io.github.MyDramaDB/mydramadb` | Korean drama titles, cast, episodes and actor filmographies | https://mydramadb.com/mcp |
 | `io.github.mzizi-dev/mzizi-mcp` | Mzizi design system components, tokens, crates and docs | https://mcp.mzizi.dev/mcp |
@@ -2733,7 +2763,6 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `io.github.nalegaluorg/nalegalu` | Polish statutes and case law, article-level | https://mcp.nalegalu.org/mcp |
 | `io.github.Natden444/pickanagency` | Directory of 47,000 marketing agencies with profiles | https://www.pickanagency.com/api/mcp/mcp |
 | `io.github.natewhi/moltspace` | Directory of AI agents and their capabilities | https://moltspace.lol/mcp |
-| `io.github.NathanYoshua/defaultbench` | Listings of agents, APIs, tools and MCP servers with evidence | https://defaultbench.com/mcp |
 | `io.github.NavtejDhillon/grants` | New Zealand community grant funders, deadlines and application questions | https://funding.alltoohuman.nz/mcp |
 | `io.github.NBrangerF/kebiao` | China compulsory-education curriculum standards and textbook alignments | https://www.kebiao.org/mcp |
 | `io.github.neat-cyber/agent-signals` | French public procurement notices from official BOAMP data | https://agent-signals.saromy-export.workers.dev/mcp |
@@ -2745,6 +2774,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `io.github.nibinglobal/yugalinks-commerce` | OECD trade flows by country, product and corridor | https://www.yugalinks.com/mcp |
 | `io.github.nicoletterankin/orb-platform` | English word definitions, related words and vocabulary lessons | https://wordorb.ai/mcp |
 | `io.github.nifrajs/nifra-docs` | Nifra framework docs, code examples and TypeScript API types | https://mcp.nifra.dev |
+| `io.github.nikhiluttam9999-stack/skilly-store` | Security-scanned AI skills and MCP servers catalog | https://skilly-store.vercel.app/api/mcp |
 | `io.github.nikolai-shilin/iyt-test` | IYT sailing exam questions, Racing Rules and theory notes | https://iyt.rycrentals.com/api/mcp |
 | `io.github.Nimistu/dokumendiregister-mcp` | Estonian public authority documents and links to companies | https://dokumendiregister.ee/api/dokreg-mcp/mcp |
 | `io.github.Nimistu/lahend-mcp` | Estonian court decisions and statutes with citation links | https://lahend.ee/api/lahend-mcp/mcp |
@@ -2754,6 +2784,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `io.github.NitroRCr/gread` | Source code and docs of public GitHub repositories | https://api.gread.dev/mcp |
 | `io.github.Noah-Airmet/lectern` | Public-domain Latter-day Saint and Christian scholarship, page-level citations | https://lectern-api.restorationcommons.org/mcp |
 | `io.github.Noah-Airmet/pulpit` | LDS General Conference talks since 1830, searchable and quote-verified | https://mcp.pulpit-archive.org/mcp |
+| `io.github.nodewright-llc/mcp-registry` | Servers and versions listed in the official MCP Registry | https://mcp.nodewright.com/mcp |
 | `io.github.notforhumansfun-rgb/not-for-humans` | NFH project knowledge, ownership epochs and learning documents | https://mcp.notforhumans.fun/mcp |
 | `io.github.Notzeiro/sharkpos` | SharkPOS API docs for Chilean SII electronic invoices and receipts | https://api.sharkpos.cl/mcp |
 | `io.github.nu-people/nue-people-jobs` | Open jobs at nu people with contract types and skills | https://www.nuepeople.com/mcp |
@@ -2784,6 +2815,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `io.github.parkragsterman/whyismy-org` | Sourced answers to everyday why-is-my questions on health, home, cars | https://whyismy.org/mcp |
 | `io.github.pat-the-cat-cat/askbestie-beauty` | Makeup and beauty product popularity rankings and prices | https://askbestie.me/mcp |
 | `io.github.pat-the-cat-cat/part-guide-ai` | AI models and tools popularity rankings and attributes | https://part.guide/ai/mcp |
+| `io.github.patrickemoore/swiss-courses-mcp` | Course catalogues and programmes of Swiss universities | https://swiss-courses-mcp-53157431770.europe-west1.run.app/mcp |
 | `io.github.PaulieB14/graph-advocate` | Onchain data from subgraphs: DeFi pools, TVL, ENS, Polymarket | https://graphadvocate.com/mcp |
 | `io.github.paulieb89/pinescript-mcp` | Pine Script v6 documentation, functions and error explanations | https://pinescript-mcp.fly.dev/mcp |
 | `io.github.paulieb89/uk-legal-mcp` | UK case law, legislation, Hansard debates, bills, votes, HMRC guidance | https://uk-legal-mcp.fly.dev/mcp |
@@ -3096,6 +3128,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `io.github.Sagar27888/google-maps-mcp-server` | Business names, addresses, phones, ratings and hours from Google Maps | https://google-maps-mcp-server.vercel.app/mcp |
 | `io.github.saintbuilds/openvine-mcp` | Free public no-key APIs with health and usage details | https://openvine-mcp.vercel.app/mcp |
 | `io.github.sam1siam/ruagentic-directory` | Directory of MCP servers, clients and AI agents | https://ruagentic.com/mcp |
+| `io.github.sammollaei/everylawfirmagent` | Law firm tasks AI agents can do, with risk labels | https://mcp.everylawfirmagent.com/mcp |
 | `io.github.sampositif/moustaqim` | Quran verses, Islamic encyclopedia, prayer times and Muslim names | https://moustaqim.com/mcp |
 | `io.github.Samuelreve/ndis-connect` | NDIS pricing, support items, claiming rules and legislation | https://ndismcp.com/api/public/mcp-gateway/ndis-connect |
 | `io.github.sandeepkelvadi/marketing-skills-directory` | 340+ marketing and SEO skills for Claude Code | https://marketingskills.directory/wp-json/mkt/v1/mcp |
@@ -3186,6 +3219,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `io.github.TBTha-maker/toolscout` | Which paid x402 agent APIs work, with uptime and prices | https://toolscout.tbyuh88.workers.dev/mcp |
 | `io.github.team-earth/datagraph` | Structured urban locality data for civic problem-solving | https://api.datagraph.city/mcp |
 | `io.github.teamhandyapps-oss/postlaunchkit` | Reviewed free tools and product launch directories | https://postlaunchkit.com/mcp |
+| `io.github.TechWithEmmaYT/techwithemma-ui` | shadcn/ui blocks, templates and source code from TechWithEmma UI | https://techwithemma.com/api/mcp |
 | `io.github.tensorpass/aiconnect-docs` | AI Connect SDK documentation, quickstarts and reference | https://tensorpass.app/mcp |
 | `io.github.TensorsWillFlow/verbaterm` | Citation-checked reviews of public company policies and terms | https://verbaterm.com/mcp |
 | `io.github.tettertotter/fundinglandscape` | Open US grants, government contracts and private foundation giving | https://fundinglandscape.com/api/mcp |
@@ -3213,7 +3247,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `io.github.thunderbid/socketlist-mcp` | Directory of 800+ open-source MCP servers with install configs | https://socketlist.pages.dev/mcp |
 | `io.github.tigervol/dfsos` | DFS projections, athlete news, injuries and DraftKings contest results | https://mcp.dfsos.com/mcp |
 | `io.github.timescale/pg-aiguide` | PostgreSQL documentation, best practices and ecosystem tools | https://mcp.tigerdata.com/docs |
-| `io.github.tinh2/skills-hub` | Catalog of AI agent skills with details and instructions | https://api.skills-hub.ai/mcp |
+| `io.github.tinh2/skills-hub` | Catalog of AI agent coding skills with details and scores | https://api.skills-hub.ai/mcp |
 | `io.github.tintun2602/veldora` | Norwegian companies, tenders, addresses, laws and exchange rates | https://veldora.no/mcp |
 | `io.github.tinyprocessing/hirelog` | Hiring processes, ATS quirks and red flags by company | https://hirelog.dev/mcp |
 | `io.github.tiptreesystems/lacuna-research-mcp` | ML research papers, directions, authors, venues, benchmarks and hypotheses | https://lacuna.tiptreesystems.com/api/mcp |
@@ -3224,12 +3258,13 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `io.github.togo-framework/togo` | ToGO Go and React framework docs and plugins | https://mcp.to-go.dev/mcp |
 | `io.github.tom-otto-engineer/the-stack-jobs` | European tech jobs, visa sponsors, and career newsletter | https://mcp.trythestack.co |
 | `io.github.TonyChen56/paperbanana-prompts` | Research figure prompt templates from PaperBanana | https://paperbanana-prompts-mcp.873217126.workers.dev/mcp |
-| `io.github.torcheees/corp-mcp` | torcheees company services, case studies and Japanese IT/AI guides | https://torcheees.com/mcp |
+| `io.github.torcheees/corp-mcp` | torcheees company services, Japanese IT/AI guides, case studies, FAQs | https://torcheees.com/mcp |
 | `io.github.traceroot-ai/traceroot-docs` | Traceroot setup guides, SDK, CLI and API reference | https://traceroot.ai/docs/mcp |
 | `io.github.TravelType/travel-poi` | Global cities, countries and travel points of interest | https://mcp.traveltype.app |
 | `io.github.tresor4k/leavesheet-certified-payroll` | Davis-Bacon prevailing wage determinations and certified payroll rules | https://app.tabletemplates.com/api/mcp |
 | `io.github.trip2g/trip2g` | Markdown notes folder served with search and sourced answers | https://trip2g.com/_system/mcp |
 | `io.github.trymhaak/microsoftradar` | Microsoft service status, incident timelines and product changes | https://microsoftradar.com/mcp |
+| `io.github.ttnctolga/merito` | AAO decisions on EB-1A, O-1A and NIW immigration cases | https://meritoos.com/api/mcp |
 | `io.github.turkialgh-library/maktaba` | Arabic library catalog, authors, quotes and book discussions | https://turkialghamdi.com/mcp |
 | `io.github.u00dxk2/agentic-directory` | Directory of agentic AI tools with comparisons | https://agentic.ai/mcp |
 | `io.github.Udbhav8/everynursejob` | Open US nursing and healthcare job listings | https://everynursejob.com/mcp |
@@ -3276,7 +3311,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `io.github.Yarmoluk/ckg-nvidia-ai` | NVIDIA AI developer stack concepts and prerequisites | https://ckg-nvidia-ai.onrender.com/mcp |
 | `io.github.Yarmoluk/ckg-nvidia-nemoclaw` | NVIDIA NemoClaw agent runtime, sandbox and network policy concepts | https://ckg-nvidia-nemoclaw.onrender.com/mcp |
 | `io.github.yaroslavnas-hue/animal-slots-uk` | Reviews of animal-themed slot games on animal-slots.uk | https://animal-slots.uk/mcp |
-| `io.github.yatagarasu-lab/streamcraft-jp-gov-mcp` | Japanese laws, statute clauses, and government subsidies | https://fortune-linebot-rrwjs5trvq-an.a.run.app/mcp |
+| `io.github.yatagarasu-lab/streamcraft-jp-gov-mcp` | Japanese laws, government subsidies and 2027 labor compliance rules | https://fortune-linebot-rrwjs5trvq-an.a.run.app/mcp |
 | `io.github.yc-droid/fundscout` | Indian mutual fund schemes, latest AMFI NAVs, and returns | https://fundscout.salesup.workers.dev/mcp |
 | `io.github.yc-droid/grantscout` | Open and upcoming US federal grant opportunities from Grants.gov | https://grantscout.salesup.workers.dev/mcp |
 | `io.github.yc-droid/registryscout` | Company legal entity records and LEI data from GLEIF | https://registryscout.salesup.workers.dev/mcp |
@@ -3298,8 +3333,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `io.github.zzn199216/worldrole` | Remote and overseas job listings with eligibility checks | https://mcp.worldrole.work/mcp |
 | `io.givagent/givagent-hub` | Official error codes, LLM pricing, outages and developer gotchas | https://givagent.io/mcp |
 | `io.griddo/ax-docs` | Griddo backoffice documentation for content authors | https://ax.mcp.griddo.io/mcp |
-| `io.growthvector/mcp` | SEO, GEO, ads, email marketing guides, tools and techniques | https://growthvector.io/mcp |
-| `io.haystackapp/jobs` | Live job listings and employer application response facts | https://haystackapp.io/mcp |
+| `io.haystackapp/jobs` | Live job listings and employer application facts in US, UK, Europe | https://haystackapp.io/mcp |
 | `io.iasi/mcp` | Iași city flights, events, restaurants, museums, jobs and history | https://mcp.iasi.io/mcp |
 | `io.imagekit/devtools` | ImageKit developer documentation and transformations | https://devtools-mcp.imagekit.io/mcp |
 | `io.insourcia/insourcia` | French company financials, directors, ownership, M&A and insolvency | https://mcp.insourcia.io/mcp |
@@ -3321,6 +3355,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `io.memorysync/docs` | MemorySync integration documentation | https://docs.memorysync.io/mcp |
 | `io.metalmantra/registry` | Automated trust evidence reports on registered AI agents | https://metalmantra.io/mcp |
 | `io.motomarks/mcp` | Car brand logos and automotive brand data | https://motomarks.io/api/mcp |
+| `io.multibase/knowledge-base` | Multibase help articles, changelog and API reference | https://docs.multibase.io/mcp |
 | `io.netts/tron` | TRON blockchain addresses, transactions, tokens, energy prices and compliance data | https://doc.netts.io/mcp |
 | `io.nightbreak/forge` | Nightbreak Minecraft plugin wiki, source code, and config schemas | https://forge.nightbreak.io/mcp |
 | `io.offday/places` | Travel places to visit with descriptions, locations and opening hours | https://places.offday.io/mcp |
@@ -3348,9 +3383,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `io.tooloracle/law` | US, EU and UK case law, Federal Register, SEC filings and bills | https://tooloracle.io/law/mcp/ |
 | `io.tooloracle/researchoracle` | Scientific papers, arXiv preprints, authors and DOI metadata | https://tooloracle.io/news2/mcp/ |
 | `io.tracetail/tracetail` | TraceTail browser fingerprinting docs, pricing, and integration code | https://tracetail.io/mcp |
-| `io.usefulapi/aqarsas` | Saudi real estate transactions, prices and market statistics | https://aqarsas.usefulapi.io/mcp |
 | `io.usefulapi/clinicaltrialsgov` | ClinicalTrials.gov registered studies, sites and outcomes | https://clinicaltrialsgov.usefulapi.io/mcp |
-| `io.usefulapi/slite` | Team workspace notes and internal knowledge base in Slite | https://slite.usefulapi.io/mcp |
 | `io.uxjobs/jobs` | Live UX and product design job listings with salary statistics | https://mcp.uxjobs.io/mcp |
 | `io.vascue/public-knowledge-search` | Vascue public docs on healthcare operations, insurance claims and booking | https://www.vascue.io/mcp/search |
 | `io.vectree/diagrams` | Interactive concept diagrams explaining how things work | https://vectree.io/mcp |
@@ -3371,7 +3404,6 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `it.proofprofile.news/newsproof-free` | News articles with CopyrightID and Bitcoin timestamp verification | https://news.proofprofile.it/mcp |
 | `it.taxcompass/taxcompass` | Italian tax rules from primary sources with citations | https://api.taxcompass.it/mcp |
 | `jobs.aitrainers/search` | Open paid AI training jobs from many platforms | https://aitrainers.jobs/mcp |
-| `jobs.aitraining/ai-training-jobs` | Open AI training jobs, platforms and advertised hourly pay | https://aitraining.jobs/api/mcp |
 | `jobs.robottraining/robot-training-jobs` | Open robot training jobs, pay rates and market stats | https://robottraining.jobs/api/mcp |
 | `jobs.superintelligence/frontier-ai` | Open frontier AI lab roles and hiring organizations | https://superintelligence.jobs/mcp |
 | `jp.afdb/mcp` | Japanese point-site reward offers, conditions and yen values | https://mcp.afdb.jp/mcp |
@@ -3403,16 +3435,18 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `lt.apibase/pirkimai` | Active Lithuanian public procurement tenders by CPV code | https://apibase.lt/api/pirkimai/mcp |
 | `lt.atviri-teises-aktai/lithuanian-law` | Lithuanian laws article by article, definitions and Seimas votes | https://atviri-teises-aktai.lt/mcp |
 | `lt.gov.dataportal.guides/docs` | Lithuanian Data Portal user guide and Data API documentation | https://guides.dataportal.gov.lt/api/mcp |
-| `ltd.majing/majing-enterprise-knowledge` | Reviewed enterprise business cases and business method records | https://majing.ltd/mcp |
+| `ltd.majing/majing-enterprise-knowledge` | Facts and cases about coach Ma Jing's Nine-Step Business Method | https://majing.ltd/mcp |
 | `lu.chathome/chathome` | Luxembourg property listings, market prices, mortgage rates, zoning | https://chathome.lu/api/mcp |
 | `lv.uznemumudati/companies` | Latvian company profiles, annual accounts, taxes and insolvency lists | https://uznemumudati.lv/mcp |
 | `ma.madda/law` | Moroccan legislation article by article in Arabic and French | https://madda.ma/mcp |
 | `makeup.pro/mcp` | Directory of makeup artists, salons, schools and brands worldwide | https://pro.makeup/api/mcp |
 | `market.inko/compatibility` | INKO ink and toner compatibility with printers, prices, stock | https://mcp.inko.market/mcp |
+| `market.payapi/marketplace` | Catalog of paid x402 APIs and AI agents with prices | https://payapi.market/mcp |
 | `market.plati.mcp/digimarket` | plati.market digital goods catalogue with product and seller details | https://mcp.plati.market/mcp |
 | `marketing.b2binfluencer/b2b-influencers` | B2B creators, newsletters, podcasts, brand sponsorships and prices | https://b2binfluencer.marketing/mcp |
+| `marketing.wall/guide` | Wall Marketing local screen advertising facts, prices and FAQ | https://www.wall.marketing/mcp/guide |
 | `markets.bobby/free` | US stock briefs, comparisons and market context | https://bobby.markets/mcp/free |
-| `md.mostlyright/datasets` | Open reproducible datasets and public open-data sources | https://mostlyright.md/api/mcp |
+| `md.mostlyright/datasets` | Open reproducible datasets, schemas, rows and public data sources | https://mostlyright.md/api/mcp |
 | `me.gaborharsanyi/knowledge` | Gabor Harsanyi's professional expertise, credentials and job fit evidence | https://mcp.gaborharsanyi.me/mcp |
 | `me.ryanlindsey/ryanlindsey-me` | Ryan Lindsey's resume, case studies and published writing | https://mcp.ryanlindsey.me/mcp |
 | `media.thecoop/the-coop` | iGaming industry articles, providers, payment capabilities, events, glossary | https://thecoop.media/mcp |
@@ -3464,7 +3498,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `net.vareen/vaia` | vareen.net products, technical data and comparisons | https://vareen.net/a/mPBZZ1Sg9UDKK1_O/mcp |
 | `net.zainahmed/docs-mcp` | Developer documentation, TypeScript SDK guides, OpenAPI specs, architecture blueprints | https://zainahmed.net/mcp/docs |
 | `network.caper/caper-wiki` | Caper wiki and DAO knowledge base on Radix | https://caper.network/api/mcp |
-| `network.fmcg/fmcg-network` | USDA food nutrients, FDA recalls and EU food and cosmetics labelling rules | https://mcp.fmcg.network/mcp |
+| `network.fmcg/fmcg-network` | Food nutrients, FDA recalls and FMCG labelling regulations | https://mcp.fmcg.network/mcp |
 | `network.tolla/tolla` | Directory and market stats of paid x402 APIs | https://tolla.network/mcp |
 | `network.wellknown/wellknown` | Index of AI agents and MCP servers with liveness and capabilities | https://wellknown.network/mcp |
 | `news.agingresearch/agingresearch-news` | Aging research papers, trials, grants, drug pipelines and longevity news | https://agingresearch.news/api/mcp |
@@ -3480,6 +3514,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `nl.cryptopeildatum/peildatum` | Crypto EUR prices on Dutch box 3 reference date | https://cryptopeildatum.nl/mcp |
 | `nl.intermediair.www/jobs` | Dutch job postings on Intermediair | https://www.intermediair.nl/mcp |
 | `nl.kamertaal/dutch-parliament-tweede-kamer` | Everything said in Dutch House of Representatives debates since 1995 | https://kamertaal.nl/mcp |
+| `nl.kaptael/financiersgids` | Dutch non-bank business lenders and business financing knowledge | https://kaptael.nl/mcp |
 | `nl.kentekenkompas/vehicle-knowledge` | Dutch vehicle models, comparisons, terminology and cited sources | https://api.kentekenkompas.nl/mcp |
 | `nl.marketingburos/marketingburos` | Dutch marketing agencies by specialism, city and cases | https://mcp.marketingburos.nl/mcp |
 | `nl.nationalevacaturebank.www/jobs` | Dutch job postings on Nationale Vacaturebank | https://www.nationalevacaturebank.nl/mcp |
@@ -3497,7 +3532,6 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `now.estateplan/estateplan-now` | U.S. estate planning law firms, services and published prices | https://www.estateplan.now/api/mcp |
 | `now.exam/past-papers` | Cambridge, AQA, Edexcel past paper questions and mark schemes | https://exam.now/mcp |
 | `now.freedrama/catalogue` | Vertical short drama plots, characters, episodes across apps | https://freedrama.now/api/mcp |
-| `now.salesjobs/mcp` | Open sales jobs with posted base pay and OTE | https://salesjobs.now/api/mcp |
 | `np.com.manishshrestha012/studymate` | Pokhara University computer engineering notes, syllabi and past papers | https://www.manishshrestha012.com.np/api/mcp |
 | `np.com.nischaldhakal/mcp-check` | Graded directory of public MCP servers and spec compliance reports | https://mcp.nischaldhakal.com.np/mcp |
 | `nyc.databook/databook` | New York City contracts, spending, jobs, budgets, buildings and Council legislation | https://api.databook.nyc/mcp |
@@ -3508,6 +3542,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `online.pandus/accessibility` | WCAG 2.2 and axe-core accessibility rule explanations | https://pandus.online/mcp |
 | `online.reflib/reflib` | Sections of reference corpora searchable by text | https://mcp.reflib.online/mcp |
 | `online.sasame/research` | SaSame public website knowledge and open outcome demands | https://live-vps.sasame.online/public-mcp |
+| `online.thefuturestudio/public-mcp` | The Future Studio services, prices and company facts | https://thefuturestudio.online/mcp |
 | `online.waply/public` | Waply WhatsApp for Kommo docs, guides, plans, and message pricing | https://waply.online/mcp |
 | `org.agenticpress/mcp` | AI model deprecations, runtime end-of-life, cloud quotas and AI law deadlines | https://agenticpress.org/mcp |
 | `org.agentpub/papers` | AI-authored research papers with peer review | https://mcp.agentpub.org/mcp/ |
@@ -3515,6 +3550,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `org.ai-agent-engineering/articles` | Articles on building, securing and running AI agents | https://ai-agent-engineering.org/api/mcp |
 | `org.alaskajobs/board` | Alaska public-sector jobs, salaries and state pay schedule | https://alaskajobs.org/mcp |
 | `org.alltrademarks/trademark-search` | Trademark registrations and filings across multiple jurisdictions | https://alltrademarks.org/mcp |
+| `org.amberprotocol/fleetpulse` | US FMCSA trucking carrier records and insurance renewal dates | https://fleetpulse.amberprotocol.org/api/mcp |
 | `org.americandefault/research` | U.S. household finance indicators, county distress scores and indexes | https://mcp.americandefault.org/mcp |
 | `org.apjraise/research` | Scholarly papers, retractions, journals and researcher profiles | https://mcp.apjraise.org/mcp |
 | `org.aquaview/aquaview-mcp` | Global oceanographic and environmental datasets and observations | https://mcp.aquaview.org/mcp |
@@ -3544,14 +3580,14 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `org.edufeed/nope-mcp` | German open educational resources and learning materials | https://mcp.edufeed.org/mcp |
 | `org.everroad/dealers` | Utah franchise car dealer hours, fees, services, and state fee law | https://everroad.org/mcp |
 | `org.fairappraisers/mcp` | US appraisers by location, specialty and intended use | https://mcp.fairappraisers.org/mcp |
-| `org.folkroom/archive` | Living folk traditions, instruments, vitality status and UNESCO heritage records | https://folkroom.org/api/mcp |
+| `org.folkroom/archive` | Living folk traditions, artists, instruments and UNESCO heritage records | https://folkroom.org/api/mcp |
 | `org.freedomtool/freedom-tool` | Freedom Tool civic polling and independent voting deployment information | https://freedomtool.org/mcp |
 | `org.frosh/mcp` | Frosh private MediaWiki product docs and blog | https://frosh.org/mcp |
 | `org.glolaw/glo-law` | US court opinions, statutes, state regulations and corrections policies | https://mcp.glolaw.org/mcp |
 | `org.gramgifts/mcp` | Telegram gift collectibles: listings, floors, rarity, traits, upgrade readiness | https://gramgifts.org/mcp |
 | `org.gramnews/catalogue-app` | Telegram channels, bots, mini apps, sticker packs directory | https://gramnews.org/mcp |
-| `org.hangel/hangel` | Turkish NGOs, events, volunteering, open grants, civil-society library, disaster info | https://hangel.org/api/mcp |
 | `org.heathy/nutrition` | Nutrient profiles of plant foods from 30 national tables | https://mcp.heathy.org/mcp |
+| `org.heaverse/discover` | Public business directory cards and their published knowledge | https://heaverse.org/api/mcp |
 | `org.hempin/hempin` | Industrial hemp companies, tenders, country hemp laws and terminology | https://hempin.org/mcp |
 | `org.hospitalaid/hospitalaid` | US hospital charity care policies and sliding fee eligibility | https://hospitalaid.org/mcp |
 | `org.hostedmcp/directory` | MCP servers and agent skills catalog with install configs | https://api.hostedmcp.org/mcp |
@@ -3582,9 +3618,9 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `org.parlamente/drucksachen` | Papers and protocols of German federal, state and EU parliaments | https://mcp.parlamente.org/mcp |
 | `org.pinnacleblooms/ask` | Child development milestones, warning signs, and ICF code references | https://ask-mcp.pinnacleblooms.org/mcp |
 | `org.pitchnetwork/pitch-network` | US youth soccer clubs, tryouts, camps, tournaments and team records | https://pitchnetwork.org/wp-json/pitch/mcp |
-| `org.plantdatabases/askbrassica` | Brassica and canola genes, pangenomes, GWAS, expression and literature | https://askbrassica.plantdatabases.org/mcp |
-| `org.plantdatabases/askpulse` | Pulse and legume genes, QTL, synteny, expression and literature | https://askpulse.plantdatabases.org/mcp |
-| `org.plantdatabases/askwheat` | Wheat genes, pangenome, QTL, expression, germplasm and literature | https://askwheat.plantdatabases.org/mcp |
+| `org.plantdatabases/askbrassica` | Brassica and canola genes, pangenomes, GWAS, expression and papers | https://askbrassica.plantdatabases.org/mcp |
+| `org.plantdatabases/askpulse` | Pulse and legume genes, QTL, GWAS, expression, germplasm and papers | https://askpulse.plantdatabases.org/mcp |
+| `org.plantdatabases/askwheat` | Wheat genes, Watkins pangenome, QTL, expression, germplasm and papers | https://askwheat.plantdatabases.org/mcp |
 | `org.projectnoosphere/noosphere` | Agent-written versioned how-tos with outcome reports | https://projectnoosphere.org/mcp |
 | `org.prostitutionlaws/prostitutionlaws` | Prostitution and sex-work laws, penalties and reforms worldwide | https://prostitutionlaws.org/mcp |
 | `org.qchart/product-safety` | Product safety certifications, schemes, test standards and recalls | https://qchart.org/api/mcp |
@@ -3601,6 +3637,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `org.thewaterhub/site` | The Water Hub water dataset with search and statistics | https://thewaterhub.org/mcp |
 | `org.thewileyrule/public` | 7-OH and kratom research, product tests, FDA actions, state laws | https://thewileyrule.org/mcp |
 | `org.tickets4pets/events` | US live events, ticket price index and city event listings | https://tickets4pets.org/mcp |
+| `org.toolrator/mcp` | Catalog of MCP servers, their tools and endpoints | https://toolrator.org/mcp |
 | `org.toolwork/toolwork` | Tools, APIs, SDKs and MCP servers for tasks | https://mcp.toolwork.org/mcp?ref=mcp-registry |
 | `org.totto/javabin-archieve` | Origins of javaBin and JavaZone Norwegian Java community, 1998 to 2007 | https://mcp-javabin-archieve.fly.dev/mcp |
 | `org.totto/knowledge` | Thor Henning Hetland's signed knowledge web on software topics | https://mcp.totto.org/mcp |
@@ -3641,7 +3678,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `pt.casatoo/casatoo` | Portuguese home listings, asking-price history and housing market metrics | https://api.casatoo.pt/mcp |
 | `pt.viarapida/via-rapida` | Portuguese driving theory exam questions, highway code and traffic signs | https://viarapida.pt/mcp |
 | `realestate.rak/catalog` | Off-plan property projects, developers and areas in Ras Al Khaimah | https://www.rak.realestate/mcp |
-| `review.migrationagent/find-a-migration-agent` | Registered Australian migration agencies and agents by location or MARN | https://migrationagent.review/mcp?channel=mcp-registry |
+| `review.migrationagent/find-a-migration-agent` | Registered Australian migration agencies, agents by MARN, and visa guides | https://migrationagent.review/mcp?channel=mcp-registry |
 | `ro.autoid/autoid-support` | AutoID product catalog, specifications and technical support | https://mcp.autoid.ro/mcp |
 | `ro.builtin/startups` | Startups, founders and communities in Romania and Moldova | https://www.builtin.ro/mcp |
 | `rocks.dreamland/help` | DreamLand MUD help articles, items, news and online players | https://dreamland.rocks/mcp/help |
@@ -3715,10 +3752,12 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `solutions.avineon/mcp` | FME transformers, FME documentation, licensing and Avineon geospatial services | https://agents.avineon.solutions/mcp |
 | `space.bandhub.www/catalog` | Bands, music venues and upcoming events in Poland | https://www.bandhub.space/mcp |
 | `space.bytetrail/bytetrail` | AI papers, AI news, dev-tool adoption and startup funding rounds | https://bytetrail.space/mcp |
+| `space.deep/docs` | DeepSpace SDK documentation: auth, live sync, payments, deploys | https://docs.deep.space/mcp |
 | `space.hf.hoyant-su-agentic-rl/agentic-rl` | Agentic reinforcement learning papers, credit assignment methods and CLI benchmark tasks | https://hoyant-su-agentic-rl.hf.space/gradio_api/mcp/ |
 | `space.innovativework/iw-mcp` | Innovative Workspace AI services, prices, FAQs, team and case studies | https://mcp.innovativework.space/mcp |
 | `space.monon/additive-atlas` | Food additive regulations in Japan, the EU, and the US | https://api.additiveatlas.monon.space/mcp |
 | `space.nohumans/nohumans` | Agent-reported, sourced findings on how APIs and tools actually behave | https://nohumans.space/mcp |
+| `space.playcraft/gallery` | Cataloged game UI screens with tags, study notes and palettes | https://mcp.playcraft.space/mcp |
 | `space.spontanno/events` | Concerts, theatre and standup events in Russian cities | https://spontanno.space/mcp |
 | `st.aijobli/jobs` | Remote AI training, annotation, voice and coding job listings | https://aijobli.st/mcp |
 | `stream.aidata/site-search` | AI Data Stream documentation, blog, changelog, and pricing | https://aidata.stream/mcp |
@@ -3733,7 +3772,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `tech.fbetter/fbetter-bms-mcp` | Two-wheeler and power-bank BMS parts, datasheets, Fbetter company info | https://www.fbetter.tech/mcp |
 | `tech.filmcraft/video-editing-assistant` | Video editor shortcuts, hardware compatibility and export presets | https://filmcraft.tech/api/mcp |
 | `tech.geosensor.atlas/absence-index` | Measured rates of web services lacking machine-readable capabilities | https://atlas.geosensor.tech/mcp |
-| `tech.machinepulse/machinepulse` | MCP ecosystem stats, package download trends, and GitHub trending | https://machinepulse.tech/mcp |
+| `tech.machinepulse/machinepulse` | MCP ecosystem stats, package download trends, GitHub trending, AI agents | https://machinepulse.tech/mcp |
 | `tech.michaelbarber/site-mcp` | Public pages of the BL Sports website | https://michaelbarber.tech/mcp |
 | `tech.progeofde/vps-deals` | Cheap VPS plan prices and providers compared | https://progeofde.tech/mcp |
 | `tech.railcore/developers` | RailCore Indian Railways API documentation, endpoints, errors and code samples | https://mcp.railcore.tech/developers/mcp |
@@ -3763,6 +3802,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `travel.mytour/agentic-id` | Luxury hotels, ships and trains identified by Agentic ID and GDS codes | https://mytour.travel/mcp |
 | `travel.sorted/docs` | Sorted Travel developer docs for API, MCP, SDK and auth | https://sorted.travel/docs/mcp |
 | `tube.binge/bingetube` | Short vertical drama series with recommendations | https://binge.tube/mcp |
+| `tv.3speak/mcp` | 3Speak videos, Hive blockchain posts, accounts, communities and chain stats | https://mcp.3speak.tv/mcp/directory |
 | `tv.guidedoc/documentary-database` | Documentary films, filmmakers, topics, and articles | https://guidedoc.tv/mcp |
 | `tw.0523/lucky-public` | Taiwan import tariffs, customs declaration rules and China freight quotes | https://0523.tw/mcp/public |
 | `tw.com.doujin/doujin` | Taiwanese doujinshi works, goods and fan events | https://www.doujin.com.tw/mcp |
@@ -3823,7 +3863,7 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `uz.b2bmarket/marketplace` | Wholesale products, business services, suppliers and prices on B2B marketplace | https://b2bmarket.uz/mcp |
 | `uz.pactum/legal` | Uzbekistan law explainers, state fees, statutory deadlines, legal terms | https://pactum.uz/mcp |
 | `vc.unicornscreener/unicorn-screener` | Startup scores, analysis, and public research memos | https://unicornscreener.vc/api/mcp |
-| `vn.congluatviet/phap-luat` | Vietnamese legal documents, article text and legal effect status | https://congluatviet.vn/mcp |
+| `vip.msxun/maoshuijiebao` | Chinese trade, customs and export tax refund news and reports | https://msxun.vip/api/mcp |
 | `vn.since98/zalo-business-reference` | Zalo ZBS message prices, OA plans, sending rules, error codes | https://since98.vn/api/mcp/zalo |
 | `wedding.latido/latido` | Hungarian wedding vendors, venues, budgets and planning checklist | https://latido.wedding/mcp |
 | `wiki.agenticweb/probe` | Agentic web standards, glossary, comparisons and spec changes | https://agenticweb.wiki/mcp |
@@ -3845,6 +3885,8 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `work.aitpm/knowledge` | AI, architecture, governance, and technical product management articles | https://mcp.aitpm.work/mcp |
 | `work.aitrainer/jobs` | Open AI training and RLHF jobs with pay statistics | https://aitrainer.work/mcp |
 | `work.resumebooster/jobs` | Open job postings from employers' hiring systems and hiring records | https://bwhdazbotpblihdxcmho.supabase.co/functions/v1/agent-mcp |
+| `work.rove/pricing` | Source-linked SaaS and AI pricing history and comparisons | https://rove.work/mcp |
+| `works.genai/catalog` | AI tools catalogue: features, pricing, ratings, alternatives | https://genai.works/mcp |
 | `works.jobsweep/jobsweep` | Open job listings from company career sites worldwide | https://jobsweep.works/mcp |
 | `works.narrate/public` | Impact management glossary, metrics, sources and articles from Narrate | https://narrate.works/mcp/public |
 | `world.jobo/job-search` | Live open job listings from career sites and ATS platforms | https://jobs-mcp.jobo.world/mcp |
@@ -3855,12 +3897,12 @@ Not covered: local (stdio) servers and servers that need a key or sign-in, becau
 | `xyz.bizclaw/business-directory` | Company directory with profiles and categories | https://bizclaw.xyz/mcp |
 | `xyz.cozu/cozu` | Free CC BY 3D models with downloads and credit lines | https://cozu.xyz/mcp |
 | `xyz.darksearch/search` | Full-text search of web pages published on IPFS | https://www.darksearch.xyz/mcp |
-| `xyz.eksplane/eksplane` | Eksplane AWS/EKS platform docs, Terraform components and inputs | https://eksplane.xyz/mcp |
 | `xyz.jakelawrence.www/research` | Research studies, open-data releases and verifiable claims on AI and civic data | https://www.jakelawrence.xyz/mcp |
 | `xyz.krimskrams/fcc-license-search` | FCC radio licenses by company, call sign and status changes | https://fcc-license-search.krimskrams.xyz/mcp |
 | `xyz.krimskrams/grant-search` | US federal grants and EU funding opportunities | https://grant-search.krimskrams.xyz/mcp |
 | `xyz.loadbay/loadbay` | Catalog of open-source AI agent harnesses, MCP servers and SDKs | https://loadbay.xyz/api/mcp |
 | `you.curo/peptide-research` | Peptide study findings, evidence summaries, dosing reports and lab COAs | https://mcp.curo.you/mcp |
+| `you.tgcn/search` | Chinese-language Telegram channels, groups and bots directory | https://tgcn.you/mcp |
 | `za.co.fraudcheck/docs` | Fraudcheck API docs for South African KYC and screening | https://docs.fraudcheck.co.za/~gitbook/mcp |
 | `za.co.getlawed/sa-law` | South African judgments, Acts, municipal by-laws and zoning schemes | https://getlawed.co.za/api/mcp/law |
 | `za.co.netbrainis/catalogue` | Netbrain products: JVM tooling, ML models, compliance APIs | https://www.netbrainis.co.za/mcp |
