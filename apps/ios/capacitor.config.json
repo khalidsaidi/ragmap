@@ -1,0 +1,30 @@
+{
+  "appId": "com.ragmap.app",
+  "appName": "RAGMap",
+  "webDir": "www",
+  "ios": {
+    "path": "xcode",
+    "backgroundColor": "#113440",
+    "contentInset": "never",
+    "preferredContentMode": "mobile",
+    "allowsLinkPreview": false,
+    "appendUserAgent": "RAGMapiOS/1.0.0 AppShell"
+  },
+  "server": {
+    "url": "https://ragmap.xyz/?source=ios",
+    "errorPath": "index.html",
+    "allowNavigation": [
+      "ragmap.xyz",
+      "www.ragmap.xyz"
+    ]
+  },
+  "plugins": {
+    "PushNotifications": {
+      "presentationOptions": [
+        "badge",
+        "sound",
+        "alert"
+      ]
+    }
+  }
+}

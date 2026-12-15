@@ -3,7 +3,7 @@
 // Protected by the PUSH_NOTIFY_SECRET bearer token.
 import { timingSafeEqual } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { readJson, sendOne, sendTopic } from './_push.js';
+import { apnsKey, parseApnsToken, readJson, sendOne, sendTopic } from './_push.js';
 
 function authorized(req: IncomingMessage) {
   const secret = process.env.PUSH_NOTIFY_SECRET ?? '';
@@ -19,9 +19,11 @@ export default async function handler(req: IncomingMessage & { body?: unknown },
     return res.end(JSON.stringify({ error: 'not allowed' }));
   }
   const body = readJson(req.body);
-  // Test mode: one notification to one subscribed browser, nobody else.
-  if (body.test === true && typeof body.endpoint === 'string') {
-    const sent = await sendOne(body.endpoint, { title: 'RAGMap test notification', body: 'Push works. Tap to open the new servers view.', url: '/?view=new', tag: 'test' });
+  // Test mode: one notification to one subscribed browser ({endpoint}) or iOS device ({apns: {token}}), nobody else.
+  const apnsToken = parseApnsToken(body.apns);
+  const one = typeof body.endpoint === 'string' ? body.endpoint : apnsToken ? apnsKey(apnsToken) : null;
+  if (body.test === true && one) {
+    const sent = await sendOne(one, { title: 'RAGMap test notification', body: 'Push works. Tap to open the new servers view.', url: '/?view=new', tag: 'test' });
     return res.end(JSON.stringify({ sent: sent ? 1 : 0 }));
   }
   const added = (Array.isArray(body.added) ? body.added : [])

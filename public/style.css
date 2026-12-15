@@ -36,3 +36,5 @@ footer a { color: var(--muted); margin-right: 14px; }
 .views a[aria-current] { font-weight: 700; text-decoration: none; color: var(--fg); }
 .notify { display: block; font-size: 14px; margin: 10px 0 0; }
 .notify .meta { display: block; margin: 2px 0 0 24px; }
+/* Inside the iOS app: hide what only applies to the Android app or a browser. */
+html.app-shell-ios [data-hide-in-ios-app] { display: none !important; }
