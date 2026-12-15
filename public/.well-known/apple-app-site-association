@@ -1,0 +1,56 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "WTU7K8X486.com.ragmap.app"
+        ],
+        "components": [
+          {
+            "/": "/api/*",
+            "exclude": true
+          },
+          {
+            "/": "/mcp",
+            "exclude": true
+          },
+          {
+            "/": "/.well-known/*",
+            "exclude": true
+          },
+          {
+            "/": "/servers.json",
+            "exclude": true
+          },
+          {
+            "/": "/sw.js",
+            "exclude": true
+          },
+          {
+            "/": "/manifest.webmanifest",
+            "exclude": true
+          },
+          {
+            "/": "/offline",
+            "exclude": true
+          },
+          {
+            "/": "/llms.txt",
+            "exclude": true
+          },
+          {
+            "/": "/robots.txt",
+            "exclude": true
+          },
+          {
+            "/": "/sitemap.xml",
+            "exclude": true
+          },
+          {
+            "/": "*"
+          }
+        ]
+      }
+    ]
+  }
+}
