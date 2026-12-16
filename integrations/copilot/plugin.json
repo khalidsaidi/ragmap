@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ragmap",
+  "version": "2.1.0",
+  "description": "Find a retrieval MCP server that works today: a daily-checked list of servers that search knowledge.",
+  "license": "MIT",
+  "author": {
+    "name": "Khalid Saidi",
+    "url": "https://github.com/khalidsaidi"
+  },
+  "homepage": "https://ragmap.xyz",
+  "repository": "https://github.com/khalidsaidi/ragmap",
+  "keywords": [
+    "rag",
+    "retrieval",
+    "mcp",
+    "discovery"
+  ]
+}
