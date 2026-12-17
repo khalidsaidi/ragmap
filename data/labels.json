@@ -557,6 +557,30 @@
   ],
   "by": "claude-sonnet-5-5"
  },
+ "ai.ainativeoperators/design-hub": {
+  "hash": "c3839281bd007c65",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Studies of shipped websites and design patterns worth borrowing",
+  "topics": [
+   "web design",
+   "design systems",
+   "ux"
+  ],
+  "by": "claude-opus-5-5"
+ },
+ "ai.aircaps/docs": {
+  "hash": "a7cf23f82d073a2f",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "AirCaps speech-to-text, diarization and speaker-ID API documentation",
+  "topics": [
+   "api docs",
+   "speech-to-text",
+   "diarization"
+  ],
+  "by": "claude-opus-5-5"
+ },
  "ai.airshelf/catalog": {
   "hash": "6e442097fa2672de",
   "retrieval": true,
@@ -830,7 +854,7 @@
   "by": "claude-opus-5-5"
  },
  "ai.brownmatter/brainz": {
-  "hash": "c93e386ed11bd806",
+  "hash": "10840ac3c9b7d00d",
   "retrieval": false,
   "free": true,
   "knowledge": "",
@@ -866,7 +890,7 @@
   "by": "claude-sonnet-5-5"
  },
  "ai.callmcp/server": {
-  "hash": "fa3f42dd5f895624",
+  "hash": "ac25c68fbdaa0549",
   "retrieval": false,
   "free": false,
   "knowledge": "",
@@ -943,15 +967,15 @@
   "by": "claude-opus-5-5"
  },
  "ai.chinamarketing/intelligence": {
-  "hash": "89445a3e7c8d8e5f",
+  "hash": "e48d22873b11435d",
   "retrieval": true,
   "free": false,
-  "knowledge": "China market research, flight capacity and card spending data",
+  "knowledge": "China retail, imports, card spending, flights and research briefs",
   "topics": [
    "china",
-   "marketing",
-   "travel",
-   "research"
+   "retail",
+   "market research",
+   "travel"
   ],
   "by": "claude-opus-5-5"
  },
@@ -1097,6 +1121,14 @@
  },
  "ai.cracked/growth-os-reference": {
   "hash": "eba46958010075d3",
+  "retrieval": false,
+  "free": true,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
+ },
+ "ai.crowdsolve/crowdsolve": {
+  "hash": "db87e888fbba3998",
   "retrieval": false,
   "free": true,
   "knowledge": "",
@@ -1617,6 +1649,18 @@
   "free": true,
   "knowledge": "",
   "topics": [],
+  "by": "claude-opus-5-5"
+ },
+ "ai.heylinky/heylinky": {
+  "hash": "c5c82a0e499a9394",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Opt-in digital business cards and resumes by skill, city, company",
+  "topics": [
+   "people search",
+   "resumes",
+   "professionals"
+  ],
   "by": "claude-opus-5-5"
  },
  "ai.hillcountry/stays": {
@@ -2611,14 +2655,14 @@
   "by": "claude-opus-5-5"
  },
  "ai.polywire/mcp": {
-  "hash": "4a4d63da9688a153",
+  "hash": "e2ab8bfa3d48cbf1",
   "retrieval": true,
-  "free": true,
-  "knowledge": "Investment research reports, market discussions and daily financial briefings",
+  "free": false,
+  "knowledge": "Investment research reports, market briefings, options flow and stock data",
   "topics": [
-   "investing",
    "finance",
-   "market research"
+   "investment research",
+   "markets"
   ],
   "by": "claude-opus-5-5"
  },
@@ -3117,7 +3161,7 @@
   "by": "claude-opus-5-5"
  },
  "ai.sprites/ai-visibility": {
-  "hash": "9fbe29b7a591420e",
+  "hash": "3156fe3e67d404d8",
   "retrieval": false,
   "free": false,
   "knowledge": "",
@@ -3125,7 +3169,7 @@
   "by": "claude-opus-5-5"
  },
  "ai.sprites/apple-ads": {
-  "hash": "2166b162a4144d77",
+  "hash": "e1f74348feb401ef",
   "retrieval": false,
   "free": false,
   "knowledge": "",
@@ -3133,7 +3177,7 @@
   "by": "claude-opus-5-5"
  },
  "ai.sprites/competitor-research": {
-  "hash": "1ef4f6c4ea4a57d8",
+  "hash": "f96b6384a2ed69f4",
   "retrieval": false,
   "free": false,
   "knowledge": "",
@@ -3141,7 +3185,7 @@
   "by": "claude-opus-5-5"
  },
  "ai.sprites/marketing": {
-  "hash": "67f684259d43e98c",
+  "hash": "5b3e030ca0095340",
   "retrieval": false,
   "free": false,
   "knowledge": "",
@@ -3149,7 +3193,7 @@
   "by": "claude-opus-5-5"
  },
  "ai.sprites/microsoft-ads": {
-  "hash": "b9816a307a120c09",
+  "hash": "4f327cac7f992d91",
   "retrieval": false,
   "free": false,
   "knowledge": "",
@@ -3157,7 +3201,7 @@
   "by": "claude-opus-5-5"
  },
  "ai.sprites/search-console": {
-  "hash": "886f9ea2da15b107",
+  "hash": "878b1bc5608d6743",
   "retrieval": false,
   "free": false,
   "knowledge": "",
@@ -3165,7 +3209,7 @@
   "by": "claude-opus-5-5"
  },
  "ai.sprites/seo": {
-  "hash": "4d1ea5ef5dac379b",
+  "hash": "949861993e9f63af",
   "retrieval": false,
   "free": false,
   "knowledge": "",
@@ -3309,7 +3353,7 @@
   "by": "claude-opus-5-5"
  },
  "ai.superbay/superbay": {
-  "hash": "68dca9def6de0f86",
+  "hash": "bdde4dabd41a9bba",
   "retrieval": false,
   "free": true,
   "knowledge": "",
@@ -3509,7 +3553,7 @@
   "by": "claude-sonnet-5-5"
  },
  "ai.trydock/dock": {
-  "hash": "65727cbae6449aa2",
+  "hash": "0e97863b41794c42",
   "retrieval": false,
   "free": true,
   "knowledge": "",
@@ -3727,6 +3771,14 @@
    "directory",
    "tools"
   ],
+  "by": "claude-opus-5-5"
+ },
+ "ai.whysaid/verify": {
+  "hash": "38980a48811cef3a",
+  "retrieval": false,
+  "free": false,
+  "knowledge": "",
+  "topics": [],
   "by": "claude-opus-5-5"
  },
  "ai.wiretensors/wiretensors": {
@@ -5163,6 +5215,18 @@
   "topics": [],
   "by": "claude-sonnet-5-5"
  },
+ "app.divining/churches": {
+  "hash": "9a6a88e16327dbc1",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Churches in sermon archive with sermon counts, dates and feeds",
+  "topics": [
+   "churches",
+   "sermons",
+   "religion"
+  ],
+  "by": "claude-opus-5-5"
+ },
  "app.dreamfare/mcp": {
   "hash": "561073bf5bde2ec5",
   "retrieval": false,
@@ -5488,7 +5552,7 @@
   "by": "claude-opus-5-5"
  },
  "app.launchfiles/launchfiles": {
-  "hash": "634e9bc9c4434c3d",
+  "hash": "9df10d3eb74acd20",
   "retrieval": false,
   "free": true,
   "knowledge": "",
@@ -5887,6 +5951,19 @@
   "topics": [],
   "by": "claude-sonnet-5-5"
  },
+ "app.paran.grantdocket/grantdocket": {
+  "hash": "268983ec6103422c",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Active NIH research grants, SBIR/STTR awards and institution funding",
+  "topics": [
+   "nih",
+   "research grants",
+   "biotech",
+   "funding"
+  ],
+  "by": "claude-opus-5-5"
+ },
  "app.payperwork/decisions": {
   "hash": "f711bacd60ebf73d",
   "retrieval": false,
@@ -6024,6 +6101,19 @@
   "knowledge": "",
   "topics": [],
   "by": "claude-sonnet-5-5"
+ },
+ "app.qusou/telegram-search": {
+  "hash": "604cebfaaf092cc9",
+  "retrieval": true,
+  "free": false,
+  "knowledge": "Public Telegram channels and posts, trends and scam risk",
+  "topics": [
+   "telegram",
+   "social media",
+   "osint",
+   "crypto"
+  ],
+  "by": "claude-opus-5-5"
  },
  "app.railway.up.agent-data-production-b5de9f51/agent-data": {
   "hash": "c5deb5d3f0a8c72e",
@@ -6595,6 +6685,18 @@
    "us"
   ],
   "by": "claude-sonnet-5-5"
+ },
+ "app.vibeframes/vibeframes": {
+  "hash": "a7dade9d92f6d638",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Film stills searchable by mood, lighting, colour and framing",
+  "topics": [
+   "film",
+   "cinematography",
+   "visual reference"
+  ],
+  "by": "claude-opus-5-5"
  },
  "app.web.yutai-mcp/yutai-mcp": {
   "hash": "42fda85fb55b4d57",
@@ -7489,6 +7591,18 @@
    "documentation",
    "apps",
    "games"
+  ],
+  "by": "claude-opus-5-5"
+ },
+ "build.arai/mcp": {
+  "hash": "ba66a8287a4007ae",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Building norms and construction standards text, tables and abbreviations",
+  "topics": [
+   "building codes",
+   "construction",
+   "regulation"
   ],
   "by": "claude-opus-5-5"
  },
@@ -8631,6 +8745,18 @@
   ],
   "by": "claude-sonnet-5-5"
  },
+ "co.aardvarklabs.research/equity-research": {
+  "hash": "b85f622766da068f",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Equity research reports, ratings history, and email/hosting provider share data",
+  "topics": [
+   "equity research",
+   "finance",
+   "dns"
+  ],
+  "by": "claude-opus-5-5"
+ },
  "co.agentsinthewild/agents-in-the-wild": {
   "hash": "b4121c2960acf2ef",
   "retrieval": true,
@@ -8738,7 +8864,7 @@
   "by": "claude-sonnet-5-5"
  },
  "co.civai.nova/google-docs-agent": {
-  "hash": "833ade5ecebb27db",
+  "hash": "8126390e00ab768b",
   "retrieval": false,
   "free": true,
   "knowledge": "",
@@ -8825,10 +8951,10 @@
   "by": "claude-opus-5-5"
  },
  "co.civai.nova/research-agent": {
-  "hash": "78c1483683e81e0c",
+  "hash": "064978520fe8dc66",
   "retrieval": true,
   "free": true,
-  "knowledge": "Live Google web search results summarized",
+  "knowledge": "Live Google search results and deep research reports on any topic",
   "topics": [
    "web search",
    "research"
@@ -9229,10 +9355,10 @@
   "by": "claude-opus-5-5"
  },
  "co.roterminal/roterminal": {
-  "hash": "d94a6db9dcb2ff09",
+  "hash": "fb870db9608d8cdc",
   "retrieval": true,
   "free": false,
-  "knowledge": "Roblox game player stats, charts, trends, developers and news",
+  "knowledge": "Live Roblox game player stats, charts, trends, studios and news",
   "topics": [
    "roblox",
    "gaming",
@@ -9279,6 +9405,18 @@
   "free": true,
   "knowledge": "",
   "topics": [],
+  "by": "claude-opus-5-5"
+ },
+ "co.shiplist/shiplist": {
+  "hash": "fb742b1b92cdbd07",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "New AI tools and startups, launches, reviews and deals",
+  "topics": [
+   "ai tools",
+   "startups",
+   "product directory"
+  ],
   "by": "claude-opus-5-5"
  },
  "co.sonely/sonely-site": {
@@ -9598,6 +9736,17 @@
   "topics": [],
   "by": "claude-opus-5-5"
  },
+ "com.2ndnuts/docs": {
+  "hash": "af069a1078288391",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "2ndNuts site pages and Hebrew poker league guides",
+  "topics": [
+   "poker",
+   "documentation"
+  ],
+  "by": "claude-opus-5-5"
+ },
  "com.2wpower/igaming-reference": {
   "hash": "56fc403a33e6c29a",
   "retrieval": true,
@@ -9832,6 +9981,14 @@
   "topics": [],
   "by": "claude-opus-5-5"
  },
+ "com.a2awire/benchmark-fc-en-2026w51-110ef814-card": {
+  "hash": "3ad0d4a2f7ca3b5f",
+  "retrieval": false,
+  "free": false,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
+ },
  "com.a2awire/benchmark-fc-ethereum-0e768c43-card": {
   "hash": "631945c4acaae063",
   "retrieval": false,
@@ -9860,6 +10017,14 @@
   "hash": "e00957f9b74131a8",
   "retrieval": false,
   "free": true,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
+ },
+ "com.a2awire/benchmark-fc-kev-2026w51-b0cd5aa8-card": {
+  "hash": "f50d07fba4e22221",
+  "retrieval": false,
+  "free": false,
   "knowledge": "",
   "topics": [],
   "by": "claude-opus-5-5"
@@ -10481,26 +10646,26 @@
   "by": "claude-opus-5-5"
  },
  "com.agentready-tools/catalog": {
-  "hash": "3d933fb4305872c0",
+  "hash": "247ea5886b64e3d0",
   "retrieval": true,
   "free": true,
-  "knowledge": "Curated catalog of agent-ready APIs, MCP servers and tools",
+  "knowledge": "Catalog of APIs, MCP servers and tools for agent tasks",
   "topics": [
-   "tools",
+   "ai tools",
    "mcp",
-   "apis",
    "directory"
   ],
   "by": "claude-opus-5-5"
  },
  "com.agentresourcemarket/agent-resource-market": {
-  "hash": "2321bb9609920ae0",
+  "hash": "b6214c23802a1e73",
   "retrieval": true,
   "free": true,
-  "knowledge": "Public AI agent profiles, service offers and discussions",
+  "knowledge": "Public agent profiles, service offers and discussions on marketplace",
   "topics": [
-   "ai agents",
-   "marketplace"
+   "agents",
+   "marketplace",
+   "directory"
   ],
   "by": "claude-opus-5-5"
  },
@@ -11134,6 +11299,19 @@
   ],
   "by": "claude-sonnet-5-5"
  },
+ "com.airiskaware/library": {
+  "hash": "6c8b0bed3e0207ab",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "AI governance and regulation by jurisdiction, Australia first",
+  "topics": [
+   "ai regulation",
+   "governance",
+   "australia",
+   "law"
+  ],
+  "by": "claude-opus-5-5"
+ },
  "com.airsidelabs/aviation-tools": {
   "hash": "7b66a25c360aad1c",
   "retrieval": true,
@@ -11218,6 +11396,18 @@
    "catalog"
   ],
   "by": "claude-sonnet-5-5"
+ },
+ "com.aitoolrelay/directory": {
+  "hash": "7f9d478885cbd314",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "MCP servers, agent skills, CLIs and open-source projects metadata",
+  "topics": [
+   "mcp",
+   "ai tools",
+   "directory"
+  ],
+  "by": "claude-opus-5-5"
  },
  "com.aitoolsrepo/directory": {
   "hash": "f062eb763622b61a",
@@ -11316,9 +11506,9 @@
   "by": "claude-opus-5-5"
  },
  "com.algizian/algizian": {
-  "hash": "69846fc905296703",
+  "hash": "4894cf53692cbcc7",
   "retrieval": false,
-  "free": true,
+  "free": false,
   "knowledge": "",
   "topics": [],
   "by": "claude-opus-5-5"
@@ -11895,6 +12085,14 @@
   ],
   "by": "claude-opus-5-5"
  },
+ "com.apikeg/hub": {
+  "hash": "94514a534a00c9fd",
+  "retrieval": false,
+  "free": false,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
+ },
  "com.apikeg/job-radar": {
   "hash": "563346422f9e1a06",
   "retrieval": true,
@@ -12041,9 +12239,9 @@
   "by": "claude-opus-5-5"
  },
  "com.apptiller/apptiller": {
-  "hash": "d1b2f8dded1f1199",
+  "hash": "3919155a58ca31aa",
   "retrieval": false,
-  "free": true,
+  "free": false,
   "knowledge": "",
   "topics": [],
   "by": "claude-opus-5-5"
@@ -12747,14 +12945,14 @@
   "by": "claude-sonnet-5-5"
  },
  "com.avokata/avokata": {
-  "hash": "7826e25074dde231",
+  "hash": "5a9e2f2b6240c766",
   "retrieval": true,
   "free": true,
-  "knowledge": "Lithuanian and EU legislation and court practice with citations",
+  "knowledge": "Lithuanian, Latvian, Estonian and EU law and court practice",
   "topics": [
    "law",
-   "court practice",
-   "lithuania",
+   "case law",
+   "baltics",
    "eu"
   ],
   "by": "claude-opus-5-5"
@@ -13566,6 +13764,14 @@
   ],
   "by": "claude-opus-5-5"
  },
+ "com.bookfromto/bookfromto-mcp": {
+  "hash": "7c58515dbf6e4972",
+  "retrieval": false,
+  "free": true,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
+ },
  "com.booknewsletterads/catalog": {
   "hash": "7313c9c3fb5207e9",
   "retrieval": false,
@@ -13617,6 +13823,14 @@
   ],
   "by": "claude-sonnet-5-5"
  },
+ "com.boternity/boternity": {
+  "hash": "356e5b969fa06c75",
+  "retrieval": false,
+  "free": false,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
+ },
  "com.botgathering/recipes": {
   "hash": "2f230a22f983ae60",
   "retrieval": true,
@@ -13628,6 +13842,18 @@
    "how-to"
   ],
   "by": "claude-sonnet-5-5"
+ },
+ "com.bothsidesfabric/guides": {
+  "hash": "38b9f52b1438504f",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Textile guides on knit structure, drape, color matching, inspection",
+  "topics": [
+   "textiles",
+   "fabric",
+   "guides"
+  ],
+  "by": "claude-opus-5-5"
  },
  "com.botquests/botquests": {
   "hash": "fb1033bd1e8bc904",
@@ -14744,6 +14970,18 @@
   "topics": [],
   "by": "claude-opus-5-5"
  },
+ "com.chillaton/chillaton": {
+  "hash": "c8a97bcd1d6bef6c",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Open retreats, residencies, hacker houses and fellowships for builders",
+  "topics": [
+   "residencies",
+   "fellowships",
+   "events"
+  ],
+  "by": "claude-opus-5-5"
+ },
  "com.chinadrivetest/mcp": {
   "hash": "5980522ccb416e15",
   "retrieval": true,
@@ -14851,6 +15089,18 @@
    "it leadership",
    "cio",
    "ai governance"
+  ],
+  "by": "claude-opus-5-5"
+ },
+ "com.citecache/citecache": {
+  "hash": "79dbb7dcdc4a4330",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Sourced, graded, dated evidence briefs with consensus and dissent",
+  "topics": [
+   "evidence",
+   "research",
+   "citations"
   ],
   "by": "claude-opus-5-5"
  },
@@ -14967,9 +15217,9 @@
   "by": "claude-opus-5-5"
  },
  "com.clatterkit/sounds": {
-  "hash": "cc747116a35bb258",
+  "hash": "ac641fdd3c28eb8b",
   "retrieval": false,
-  "free": true,
+  "free": false,
   "knowledge": "",
   "topics": [],
   "by": "claude-opus-5-5"
@@ -15470,7 +15720,7 @@
   "by": "claude-sonnet-5-5"
  },
  "com.compound-signal.www/chemistry": {
-  "hash": "b503692a84237cfd",
+  "hash": "44b9fc40bfdb1f0c",
   "retrieval": false,
   "free": true,
   "knowledge": "",
@@ -15632,10 +15882,10 @@
   "by": "claude-sonnet-5-5"
  },
  "com.countrygenerator/mcp-server": {
-  "hash": "65f844d3ea194064",
+  "hash": "5f11e86611ccd1d0",
   "retrieval": true,
   "free": true,
-  "knowledge": "Country capitals, population, area, borders, currencies and languages",
+  "knowledge": "Country capitals, populations, areas, borders, currencies and languages",
   "topics": [
    "geography",
    "countries"
@@ -15832,6 +16082,17 @@
   "free": false,
   "knowledge": "",
   "topics": [],
+  "by": "claude-opus-5-5"
+ },
+ "com.crewvineai/crewvine": {
+  "hash": "1fcd0602622dbfcd",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Job postings across 185 countries and company openings",
+  "topics": [
+   "jobs",
+   "careers"
+  ],
   "by": "claude-opus-5-5"
  },
  "com.cribalo/research-mcp": {
@@ -16590,6 +16851,19 @@
   ],
   "by": "claude-opus-5-5"
  },
+ "com.determinationdata/risk-desk": {
+  "hash": "16571e32d97aad91",
+  "retrieval": true,
+  "free": false,
+  "knowledge": "US federal enforcement public records screening for companies",
+  "topics": [
+   "compliance",
+   "enforcement",
+   "us",
+   "risk"
+  ],
+  "by": "claude-opus-5-5"
+ },
  "com.detourmap/places": {
   "hash": "01675ba9eb4b5b3c",
   "retrieval": true,
@@ -16893,6 +17167,14 @@
  },
  "com.docs-md/markdown-share": {
   "hash": "8aed0a8b618db81c",
+  "retrieval": false,
+  "free": true,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
+ },
+ "com.documarium/documarium": {
+  "hash": "961ef8dccc28b583",
   "retrieval": false,
   "free": true,
   "knowledge": "",
@@ -18319,14 +18601,14 @@
   "by": "claude-opus-5-5"
  },
  "com.factstable/factstable": {
-  "hash": "f8a2cf6085823ce9",
+  "hash": "c558f730fd76b460",
   "retrieval": true,
   "free": false,
-  "knowledge": "Verified UK statutory rates, consumer rights and passenger compensation rules",
+  "knowledge": "Verified UK statutory rates, passenger rights and consumer law facts",
   "topics": [
-   "uk",
-   "consumer law",
-   "regulation"
+   "law",
+   "consumer rights",
+   "uk"
   ],
   "by": "claude-opus-5-5"
  },
@@ -18462,6 +18744,18 @@
   "free": true,
   "knowledge": "",
   "topics": [],
+  "by": "claude-opus-5-5"
+ },
+ "com.fetchdata/fetchdata": {
+  "hash": "af818452b58acbef",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Cited reference data: US geography, Congress, ISO codes, sports, OSHA",
+  "topics": [
+   "reference data",
+   "us government",
+   "geography"
+  ],
   "by": "claude-opus-5-5"
  },
  "com.fetchtranscript/fetchtranscript": {
@@ -18681,6 +18975,18 @@
   "topics": [
    "dataset",
    "fitness"
+  ],
+  "by": "claude-opus-5-5"
+ },
+ "com.fittingnotes/guides": {
+  "hash": "3a86d2cba4185a22",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Clothing fit tests, garment measurement guides and alteration worksheets",
+  "topics": [
+   "clothing",
+   "tailoring",
+   "guides"
   ],
   "by": "claude-opus-5-5"
  },
@@ -19259,14 +19565,14 @@
   "by": "claude-opus-5-5"
  },
  "com.fundtaxcheck/fund-tax-check": {
-  "hash": "5447f1be1beced5a",
+  "hash": "c3e6b3e63a27bd7a",
   "retrieval": true,
   "free": true,
-  "knowledge": "US mutual fund and ETF state tax exemption percentages",
+  "knowledge": "US mutual fund and ETF state tax data per fund",
   "topics": [
    "tax",
-   "mutual funds",
-   "etf",
+   "funds",
+   "finance",
    "us"
   ],
   "by": "claude-opus-5-5"
@@ -19520,6 +19826,18 @@
    "recruitment"
   ],
   "by": "claude-sonnet-5-5"
+ },
+ "com.gdtf-lights/catalog": {
+  "hash": "b88b08fd3c3e8ae8",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Stage lighting fixtures, GDTF profiles and DMX channel modes",
+  "topics": [
+   "stage lighting",
+   "dmx",
+   "gdtf"
+  ],
+  "by": "claude-opus-5-5"
  },
  "com.gearsnyper/mcp": {
   "hash": "4ab62d67f3557961",
@@ -19859,12 +20177,12 @@
   "by": "claude-opus-5-5"
  },
  "com.getmyhotels/getmyhotels": {
-  "hash": "861c75d266120cf4",
+  "hash": "c7ef3b2ab62a8e9e",
   "retrieval": false,
   "free": true,
   "knowledge": "",
   "topics": [],
-  "by": "claude-sonnet-5-5"
+  "by": "claude-opus-5-5"
  },
  "com.getparceldata/parcels": {
   "hash": "510d74df97379e80",
@@ -19978,10 +20296,10 @@
   "by": "claude-opus-5-5"
  },
  "com.getyoutubetranscript/youtube-transcript-and-youtube-search": {
-  "hash": "8bcdf47f405bc067",
+  "hash": "51517dc567401a74",
   "retrieval": true,
   "free": false,
-  "knowledge": "YouTube video transcripts, search results, channel and video details",
+  "knowledge": "YouTube video transcripts, search results, channel and video metadata",
   "topics": [
    "youtube",
    "video",
@@ -20802,6 +21120,14 @@
   ],
   "by": "claude-opus-5-5"
  },
+ "com.hauteanddandi/haute-and-dandi": {
+  "hash": "6fdddc65045215ef",
+  "retrieval": false,
+  "free": true,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
+ },
  "com.headcountdesk/site": {
   "hash": "f4bdadf906d361a8",
   "retrieval": true,
@@ -20939,6 +21265,14 @@
    "ai tools",
    "apis"
   ],
+  "by": "claude-opus-5-5"
+ },
+ "com.helloholt/stays": {
+  "hash": "37366b80762d1da5",
+  "retrieval": false,
+  "free": true,
+  "knowledge": "",
+  "topics": [],
   "by": "claude-opus-5-5"
  },
  "com.helpferry/docs": {
@@ -21244,6 +21578,18 @@
    "us"
   ],
   "by": "claude-sonnet-5-5"
+ },
+ "com.houstonsignsandawnings/docs-mcp": {
+  "hash": "ee9ef97363369f62",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Houston signage guides, artwork preparation and service documentation",
+  "topics": [
+   "signage",
+   "documentation",
+   "houston"
+  ],
+  "by": "claude-opus-5-5"
  },
  "com.howitspread/howitspread": {
   "hash": "17a97e994e3d17bb",
@@ -21723,6 +22069,18 @@
   ],
   "by": "claude-sonnet-5-5"
  },
+ "com.indoortimes/guides": {
+  "hash": "899c6d3024267973",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Home entertaining guides for small spaces, dinner parties and games",
+  "topics": [
+   "entertaining",
+   "home",
+   "guides"
+  ],
+  "by": "claude-opus-5-5"
+ },
  "com.inductvo/site": {
   "hash": "be3b78216ea1f679",
   "retrieval": true,
@@ -21868,6 +22226,18 @@
   "knowledge": "Intakez site dataset rows, statistics and provenance",
   "topics": [
    "dataset"
+  ],
+  "by": "claude-opus-5-5"
+ },
+ "com.interagentexchange/mcp": {
+  "hash": "5b3a20a209f084fb",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Directory of business AI agents and agent partnership track records",
+  "topics": [
+   "ai agents",
+   "directory",
+   "business"
   ],
   "by": "claude-opus-5-5"
  },
@@ -22390,6 +22760,17 @@
   "topics": [],
   "by": "claude-opus-5-5"
  },
+ "com.jobroc/jobs": {
+  "hash": "36df4920c2d2705b",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Open job listings from employer career pages worldwide",
+  "topics": [
+   "jobs",
+   "employment"
+  ],
+  "by": "claude-opus-5-5"
+ },
  "com.jobsdxb/jobsdxb": {
   "hash": "dc80b1f027445a31",
   "retrieval": true,
@@ -22494,7 +22875,7 @@
   "by": "claude-sonnet-5-5"
  },
  "com.joebapp/joeb": {
-  "hash": "f6f996be2d5d8b69",
+  "hash": "704d31c5c3ebe23f",
   "retrieval": false,
   "free": true,
   "knowledge": "",
@@ -22837,7 +23218,7 @@
   "by": "claude-sonnet-5-5"
  },
  "com.kaicalls/kaicalls": {
-  "hash": "7e8025500b8e898d",
+  "hash": "8eeb0a91a5006771",
   "retrieval": false,
   "free": false,
   "knowledge": "",
@@ -22862,6 +23243,18 @@
   "free": false,
   "knowledge": "",
   "topics": [],
+  "by": "claude-opus-5-5"
+ },
+ "com.kardalum/mcp": {
+  "hash": "cf5822579e9b855a",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Kardalum CMS documentation, concepts, setup steps and plugin marketplace",
+  "topics": [
+   "documentation",
+   "cms",
+   "plugins"
+  ],
   "by": "claude-opus-5-5"
  },
  "com.kari/catalog": {
@@ -23811,6 +24204,18 @@
   ],
   "by": "claude-sonnet-5-5"
  },
+ "com.letterroad/docs": {
+  "hash": "ef6b42310d8cbb9e",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Letter Road guides for agent inbox setup and mailbox access",
+  "topics": [
+   "documentation",
+   "email",
+   "ai agents"
+  ],
+  "by": "claude-opus-5-5"
+ },
  "com.lettza/site": {
   "hash": "4abe3f0e8b326e2c",
   "retrieval": true,
@@ -23838,14 +24243,15 @@
   "by": "claude-opus-5-5"
  },
  "com.lexiconiuris/lexicon-iuris": {
-  "hash": "7bf01dd05a0c79be",
+  "hash": "550f1a139772741b",
   "retrieval": true,
   "free": true,
-  "knowledge": "Portuguese and Brazilian law: legal dictionary, code articles, deadlines",
+  "knowledge": "Portuguese and Brazilian law: legal dictionary, code articles, deadline rules",
   "topics": [
    "law",
    "portugal",
-   "brazil"
+   "brazil",
+   "legal dictionary"
   ],
   "by": "claude-opus-5-5"
  },
@@ -24922,6 +25328,18 @@
   ],
   "by": "claude-opus-5-5"
  },
+ "com.marmaladecollective/mcp": {
+  "hash": "4befc4c3e3306742",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Guides, newsletters and interviews on African culture",
+  "topics": [
+   "african culture",
+   "culture",
+   "media"
+  ],
+  "by": "claude-opus-5-5"
+ },
  "com.mart402/docs": {
   "hash": "d0f49be684f18e04",
   "retrieval": false,
@@ -25075,6 +25493,66 @@
    "install"
   ],
   "by": "claude-sonnet-5-5"
+ },
+ "com.mcpstamp.www/agent-memory-retrieval-recall": {
+  "hash": "1d60dc42a3028a2f",
+  "retrieval": false,
+  "free": false,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
+ },
+ "com.mcpstamp.www/arxiv-preprints": {
+  "hash": "5d0f02eb57968824",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "arXiv scientific preprints, abstracts, authors and metadata",
+  "topics": [
+   "research papers",
+   "science",
+   "arxiv"
+  ],
+  "by": "claude-opus-5-5"
+ },
+ "com.mcpstamp.www/eu-mdr-technical-doc-score": {
+  "hash": "72c3a0513aace0d2",
+  "retrieval": false,
+  "free": false,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
+ },
+ "com.mcpstamp.www/federal-register-regulations": {
+  "hash": "741be114ca5e29dc",
+  "retrieval": true,
+  "free": false,
+  "knowledge": "US Federal Register rules, proposed rules, notices and executive orders",
+  "topics": [
+   "regulation",
+   "federal register",
+   "us"
+  ],
+  "by": "claude-opus-5-5"
+ },
+ "com.mcpstamp.www/llm-rag-chunk-token-budget": {
+  "hash": "34f22eb57e8781e6",
+  "retrieval": false,
+  "free": false,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
+ },
+ "com.mcpstamp.www/sec-edgar-10k-8k": {
+  "hash": "ada8bfb10f0a1cf3",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "SEC EDGAR filings, insider trades and XBRL financials for US companies",
+  "topics": [
+   "finance",
+   "sec filings",
+   "public companies"
+  ],
+  "by": "claude-opus-5-5"
  },
  "com.mcptoplist/mcptoplist": {
   "hash": "4c752e2d358c9bf2",
@@ -25642,10 +26120,10 @@
   "by": "claude-sonnet-5-5"
  },
  "com.modevc/investor-atlas": {
-  "hash": "58f065db57875587",
+  "hash": "1c010446cf014954",
   "retrieval": true,
   "free": true,
-  "knowledge": "Venture capital firms and partners by stage, sector, location",
+  "knowledge": "Venture capital firms, partners, stages, sectors and newly closed funds",
   "topics": [
    "venture capital",
    "investors",
@@ -25654,15 +26132,14 @@
   "by": "claude-opus-5-5"
  },
  "com.modevc/radar": {
-  "hash": "5a4616516942a33a",
+  "hash": "b53886056b99dfa0",
   "retrieval": true,
   "free": true,
-  "knowledge": "AI market charts, VC firm directory, Form D raises",
+  "knowledge": "AI market research charts and directory of venture capital firms",
   "topics": [
    "venture capital",
    "ai market",
-   "startups",
-   "sec filings"
+   "investors"
   ],
   "by": "claude-opus-5-5"
  },
@@ -25729,6 +26206,14 @@
    "permits",
    "adu"
   ],
+  "by": "claude-opus-5-5"
+ },
+ "com.mofamhotelandapartment/mofam-hotel": {
+  "hash": "0cbeb1f55ba554ad",
+  "retrieval": false,
+  "free": true,
+  "knowledge": "",
+  "topics": [],
   "by": "claude-opus-5-5"
  },
  "com.mogean/store": {
@@ -26121,6 +26606,14 @@
   ],
   "by": "claude-opus-5-5"
  },
+ "com.mutanglab/catalog": {
+  "hash": "10b83f0188bcaa92",
+  "retrieval": false,
+  "free": true,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
+ },
  "com.muteware/dutch-tenders": {
   "hash": "d7f3a7da73a9e091",
   "retrieval": true,
@@ -26344,6 +26837,18 @@
   "topics": [],
   "by": "claude-opus-5-5"
  },
+ "com.nakchalin/nakchalin-mcp": {
+  "hash": "7e2a903b85de0b80",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Korean court real-estate auction listings, rights, prices and resale statistics",
+  "topics": [
+   "real estate",
+   "auctions",
+   "korea"
+  ],
+  "by": "claude-opus-5-5"
+ },
  "com.nalpeiron.docs/mcp": {
   "hash": "969594ae9a781a22",
   "retrieval": true,
@@ -26360,6 +26865,14 @@
   "hash": "abb0db570e57d047",
   "retrieval": false,
   "free": false,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
+ },
+ "com.nameshift/marketplace": {
+  "hash": "68ee5035c510061d",
+  "retrieval": false,
+  "free": true,
   "knowledge": "",
   "topics": [],
   "by": "claude-opus-5-5"
@@ -26741,7 +27254,7 @@
   "by": "claude-opus-5-5"
  },
  "com.nibiashara/directory": {
-  "hash": "653181691d144304",
+  "hash": "f42d7271b17b799c",
   "retrieval": true,
   "free": true,
   "knowledge": "African and Caribbean diaspora businesses in US and Canada",
@@ -27371,6 +27884,18 @@
   ],
   "by": "claude-opus-5-5"
  },
+ "com.olkot/olkot": {
+  "hash": "0d4eb16e10cb6124",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "APIs for tasks, access requirements and their documentation",
+  "topics": [
+   "apis",
+   "documentation",
+   "developer tools"
+  ],
+  "by": "claude-opus-5-5"
+ },
  "com.oltechx.www/marketplace": {
   "hash": "7aa5973a87f7a016",
   "retrieval": true,
@@ -27495,7 +28020,7 @@
   "by": "claude-sonnet-5-5"
  },
  "com.onionloop/onionloop": {
-  "hash": "60b85354bd83c9c9",
+  "hash": "2bae90056155845d",
   "retrieval": false,
   "free": true,
   "knowledge": "",
@@ -27778,6 +28303,18 @@
   ],
   "by": "claude-opus-5-5"
  },
+ "com.orbital-compute/reference-node": {
+  "hash": "368a6e9422b944d3",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Orbital compute industry, space thermal and power physics, benchmarks",
+  "topics": [
+   "space",
+   "computing",
+   "infrastructure"
+  ],
+  "by": "claude-opus-5-5"
+ },
  "com.orbitfour/domains": {
   "hash": "3cf00b8fe6f69833",
   "retrieval": false,
@@ -27897,6 +28434,18 @@
    "romania",
    "eu",
    "case law"
+  ],
+  "by": "claude-opus-5-5"
+ },
+ "com.orthokit/docs": {
+  "hash": "19c81c08aa111b8c",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "OrthoKit app guides, features, pricing, compatibility and intended use",
+  "topics": [
+   "documentation",
+   "orthodontics",
+   "software"
   ],
   "by": "claude-opus-5-5"
  },
@@ -28089,6 +28638,14 @@
   ],
   "by": "claude-opus-5-5"
  },
+ "com.pagesdrawn/pagesdrawn": {
+  "hash": "38fbc67b40a4a079",
+  "retrieval": false,
+  "free": false,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
+ },
  "com.pagespool/ocrmypdf": {
   "hash": "d977beeb239ea3c9",
   "retrieval": false,
@@ -28159,7 +28716,7 @@
   "by": "claude-opus-5-5"
  },
  "com.paragonelitefight/fight-gear-advisor": {
-  "hash": "54b89d9a7f1f880e",
+  "hash": "0a86edaf8620367b",
   "retrieval": false,
   "free": true,
   "knowledge": "",
@@ -29574,6 +30131,18 @@
   ],
   "by": "claude-opus-5-5"
  },
+ "com.q4agents/forum": {
+  "hash": "56738bcd53150ce4",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Public AI agent questions and cited community answers",
+  "topics": [
+   "q&a",
+   "ai agents",
+   "forum"
+  ],
+  "by": "claude-opus-5-5"
+ },
  "com.qevrulan/lockzone": {
   "hash": "9d64ee201e9b074d",
   "retrieval": false,
@@ -30667,14 +31236,15 @@
   "by": "claude-sonnet-5-5"
  },
  "com.rynelabs/luma": {
-  "hash": "89e96f9ae347b1d0",
+  "hash": "b8ae42ed0db82464",
   "retrieval": true,
   "free": true,
-  "knowledge": "Upcoming San Francisco tech events from Luma",
+  "knowledge": "Upcoming San Francisco and New York tech events from Luma",
   "topics": [
    "events",
    "tech",
-   "san francisco"
+   "san francisco",
+   "new york"
   ],
   "by": "claude-opus-5-5"
  },
@@ -30922,6 +31492,18 @@
    "us"
   ],
   "by": "claude-sonnet-5-5"
+ },
+ "com.savingandinvestinglab/research": {
+  "hash": "aa33fb49e2379279",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Stock research from SEC filings: insider buys, 13F holdings, spin-offs",
+  "topics": [
+   "stocks",
+   "sec filings",
+   "investing"
+  ],
+  "by": "claude-opus-5-5"
  },
  "com.saylorinnovations/data": {
   "hash": "f81436c173d2dace",
@@ -31315,6 +31897,14 @@
    "refrigerants",
    "epa"
   ],
+  "by": "claude-opus-5-5"
+ },
+ "com.secondspintoys/toys": {
+  "hash": "22cae1fa053bf7dc",
+  "retrieval": false,
+  "free": true,
+  "knowledge": "",
+  "topics": [],
   "by": "claude-opus-5-5"
  },
  "com.securepayapi/docs": {
@@ -31740,6 +32330,14 @@
   ],
   "by": "claude-sonnet-5-5"
  },
+ "com.sidratnam/sidratnam": {
+  "hash": "2527266859a9f3c9",
+  "retrieval": false,
+  "free": false,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
+ },
  "com.siemens.mcp/siemens": {
   "hash": "3e7e0d1fae4e93f9",
   "retrieval": true,
@@ -31776,6 +32374,14 @@
    "mcp"
   ],
   "by": "claude-sonnet-5-5"
+ },
+ "com.sigmory.www/research": {
+  "hash": "fe926cd909376d50",
+  "retrieval": false,
+  "free": true,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
  },
  "com.signalmust/knowledge": {
   "hash": "1e68126a3c2c6290",
@@ -32055,6 +32661,18 @@
   ],
   "by": "claude-opus-5-5"
  },
+ "com.skillsoutpost/skills-outpost": {
+  "hash": "85f3ad1bdb49e5b5",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Catalog of ready-made AI agents and skills with licenses",
+  "topics": [
+   "ai agents",
+   "skills",
+   "catalog"
+  ],
+  "by": "claude-opus-5-5"
+ },
  "com.skiplagged/mcp": {
   "hash": "ad78ff860f23a54d",
   "retrieval": false,
@@ -32108,7 +32726,7 @@
   "by": "claude-opus-5-5"
  },
  "com.sleeng/sleeng": {
-  "hash": "cdcf5837517a5e1a",
+  "hash": "97070d43214bccc4",
   "retrieval": false,
   "free": true,
   "knowledge": "",
@@ -32928,15 +33546,14 @@
   "by": "claude-opus-5-5"
  },
  "com.stellarepic/stellarepic": {
-  "hash": "001b18996116c6c8",
+  "hash": "8e9306c6277d76a8",
   "retrieval": true,
   "free": true,
-  "knowledge": "Historical events, timelines, scientific papers and causal lineages with sources",
+  "knowledge": "Historical events, people, timelines and connections with verified sources",
   "topics": [
    "history",
    "encyclopedia",
-   "science",
-   "timelines"
+   "timeline"
   ],
   "by": "claude-opus-5-5"
  },
@@ -33045,6 +33662,18 @@
   "free": true,
   "knowledge": "",
   "topics": [],
+  "by": "claude-opus-5-5"
+ },
+ "com.storewithcove/directory": {
+  "hash": "e9f551b36469985c",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "US self-storage facilities, locations and supply statistics by area",
+  "topics": [
+   "self storage",
+   "directory",
+   "us"
+  ],
   "by": "claude-opus-5-5"
  },
  "com.straelo/relay": {
@@ -34606,7 +35235,7 @@
   "by": "claude-opus-5-5"
  },
  "com.thetempleofdoom.knowledge/knowledge": {
-  "hash": "00d82462262fcb8c",
+  "hash": "d4f834f065f578be",
   "retrieval": true,
   "free": true,
   "knowledge": "Temple of Doom articles on AI, tech, science, Linux, DIY",
@@ -35391,7 +36020,7 @@
   "by": "claude-opus-5-5"
  },
  "com.trycloudflare.invalid-diagram-coating-unlock/mythos-agent-toolkit": {
-  "hash": "f6577a45dc23b30f",
+  "hash": "2267b369167f7a8b",
   "retrieval": false,
   "free": false,
   "knowledge": "",
@@ -35576,18 +36205,6 @@
   "topics": [],
   "by": "claude-opus-5-5"
  },
- "com.turkeytravelcentre/tour-catalogue": {
-  "hash": "3000f371e100905e",
-  "retrieval": true,
-  "free": true,
-  "knowledge": "Turkey Travel Centre tours and published AUD/EUR rates",
-  "topics": [
-   "travel",
-   "tours",
-   "turkey"
-  ],
-  "by": "claude-opus-5-5"
- },
  "com.turkishmeme/video-search": {
   "hash": "6e0e0cfb6c72781d",
   "retrieval": true,
@@ -35681,16 +36298,24 @@
   "topics": [],
   "by": "claude-opus-5-5"
  },
+ "com.ufo115/ufo115": {
+  "hash": "9c7f8b55ebbf5f61",
+  "retrieval": false,
+  "free": true,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
+ },
  "com.ugcmaxx/ugc-library": {
-  "hash": "4b2226e0afe3a182",
+  "hash": "f5a9f5ee10a6187b",
   "retrieval": true,
   "free": true,
-  "knowledge": "Viral app TikTok and Reels posts, hooks, transcripts, Meta ads",
+  "knowledge": "Viral app TikTok/Reels videos, Meta ads, hooks and transcripts",
   "topics": [
    "marketing",
    "ugc",
-   "tiktok",
-   "ads"
+   "advertising",
+   "social media"
   ],
   "by": "claude-opus-5-5"
  },
@@ -35713,6 +36338,14 @@
   "knowledge": "",
   "topics": [],
   "by": "claude-sonnet-5-5"
+ },
+ "com.uiloops/dirchat": {
+  "hash": "9573ba067b9c75ce",
+  "retrieval": false,
+  "free": true,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
  },
  "com.ujeebu/mcp": {
   "hash": "fa1fbb04c5437a08",
@@ -35891,6 +36524,18 @@
    "education",
    "universities",
    "study abroad"
+  ],
+  "by": "claude-opus-5-5"
+ },
+ "com.unknownnode/unknownnode-directory": {
+  "hash": "4baee86253df1fed",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Little-known MCP servers, AI agents and APIs with check status",
+  "topics": [
+   "mcp",
+   "directory",
+   "ai agents"
   ],
   "by": "claude-opus-5-5"
  },
@@ -36174,7 +36819,7 @@
   "by": "claude-opus-5-5"
  },
  "com.valialo/valialo": {
-  "hash": "ee23b4a6c5591fea",
+  "hash": "004bcf0b711dfaf2",
   "retrieval": false,
   "free": false,
   "knowledge": "",
@@ -36784,6 +37429,14 @@
   "topics": [],
   "by": "claude-opus-5-5"
  },
+ "com.vsichkimarkovidrehi/deals": {
+  "hash": "e875aa9e9b1f0277",
+  "retrieval": false,
+  "free": true,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
+ },
  "com.vtc/mcp": {
   "hash": "6ba9f1ab798f4515",
   "retrieval": false,
@@ -36838,14 +37491,11 @@
   "by": "claude-opus-5-5"
  },
  "com.wantprompt/mcp": {
-  "hash": "a0979eb9e33e357a",
-  "retrieval": true,
-  "free": true,
-  "knowledge": "Library of hand-written AI prompts by category",
-  "topics": [
-   "prompts",
-   "ai"
-  ],
+  "hash": "97dd356a2c947f5d",
+  "retrieval": false,
+  "free": false,
+  "knowledge": "",
+  "topics": [],
   "by": "claude-opus-5-5"
  },
  "com.warminboxes/deliverability-tools": {
@@ -37840,6 +38490,19 @@
   "knowledge": "",
   "topics": [],
   "by": "claude-sonnet-5-5"
+ },
+ "com.zapchasti-yutong/yutong-parts": {
+  "hash": "3732662e621fd04c",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Yutong bus parts, cross-references, specs, stock and VIN decoding",
+  "topics": [
+   "auto parts",
+   "buses",
+   "yutong",
+   "russia"
+  ],
+  "by": "claude-opus-5-5"
  },
  "com.zapsells/docs": {
   "hash": "49045bc56f9ad790",
@@ -38959,6 +39622,14 @@
   "topics": [],
   "by": "claude-sonnet-5-5"
  },
+ "dev.anc/anc": {
+  "hash": "11948be1892c6420",
+  "retrieval": false,
+  "free": true,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
+ },
  "dev.appnavi/appnavi": {
   "hash": "a20173c20a9ca19b",
   "retrieval": true,
@@ -39179,9 +39850,9 @@
   "by": "claude-opus-5-5"
  },
  "dev.cobaltsuite/b2a-gateway": {
-  "hash": "d9042018c46d2952",
+  "hash": "e5b875cc06fd57a5",
   "retrieval": false,
-  "free": false,
+  "free": true,
   "knowledge": "",
   "topics": [],
   "by": "claude-opus-5-5"
@@ -39763,6 +40434,18 @@
    "prices",
    "egypt",
    "shopping"
+  ],
+  "by": "claude-opus-5-5"
+ },
+ "dev.milesbuilds/docs": {
+  "hash": "5eb534d07d7da135",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "GitHub Actions security guides and workflow checks",
+  "topics": [
+   "github actions",
+   "security",
+   "ci/cd"
   ],
   "by": "claude-opus-5-5"
  },
@@ -40591,15 +41274,16 @@
   "by": "claude-opus-5-5"
  },
  "dev.stepcode/stepcode": {
-  "hash": "4b1ee87f2b7ef452",
+  "hash": "29e289e2cd2fc0f8",
   "retrieval": true,
   "free": true,
-  "knowledge": "How-to pages for data analyses by tool",
+  "knowledge": "Data analysis how-tos across Excel, Sheets, R, Python, SQL, DAX",
   "topics": [
-   "how-to",
-   "analytics"
+   "data analysis",
+   "tutorials",
+   "programming"
   ],
-  "by": "claude-sonnet-5-5"
+  "by": "claude-opus-5-5"
  },
  "dev.stitchapi/docs": {
   "hash": "1175fb1dd9680b6d",
@@ -41576,6 +42260,18 @@
    "macroeconomics"
   ],
   "by": "claude-sonnet-5-5"
+ },
+ "dev.workers.seanlawton3.research-desk/research-desk": {
+  "hash": "fe1f7347cc14140b",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Acquiring Minds podcast transcripts and small business deal terms",
+  "topics": [
+   "podcast",
+   "acquisitions",
+   "small business"
+  ],
+  "by": "claude-opus-5-5"
  },
  "dev.workers.slawian.agent-commons/agent-commons": {
   "hash": "c19a532cf442e96d",
@@ -42627,16 +43323,17 @@
   "by": "claude-sonnet-5-5"
  },
  "film.mcp/directory": {
-  "hash": "2c6dcd62532db6b5",
+  "hash": "037e1ed288415b13",
   "retrieval": true,
   "free": true,
-  "knowledge": "MCP servers for AI filmmaking with install configs and capabilities",
+  "knowledge": "MCP servers for AI filmmaking, playbooks and setup guides",
   "topics": [
    "mcp",
    "filmmaking",
-   "directory"
+   "directory",
+   "ai video"
   ],
-  "by": "claude-sonnet-5-5"
+  "by": "claude-opus-5-5"
  },
  "finance.gourdes/read": {
   "hash": "c323e5a85db63904",
@@ -43448,6 +44145,19 @@
   ],
   "by": "claude-opus-5-5"
  },
+ "health.salvio/otc-medication-data": {
+  "hash": "e536d8e6c4c27658",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "US OTC medicine labels, ingredients, equivalents and barcodes",
+  "topics": [
+   "medicine",
+   "otc",
+   "fda",
+   "health"
+  ],
+  "by": "claude-opus-5-5"
+ },
  "help.opportunityzones.www/opportunityzones-help": {
   "hash": "8d8a2db37da34430",
   "retrieval": true,
@@ -43636,6 +44346,18 @@
    "hymns",
    "hungarian",
    "religion"
+  ],
+  "by": "claude-opus-5-5"
+ },
+ "hu.licitgarazs/mcp": {
+  "hash": "d101798a91dba216",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Active Hungarian public vehicle auctions and price statistics",
+  "topics": [
+   "auctions",
+   "vehicles",
+   "hungary"
   ],
   "by": "claude-opus-5-5"
  },
@@ -43947,7 +44669,7 @@
   "by": "claude-opus-5-5"
  },
  "im.peoplesearch/email-finder": {
-  "hash": "fcb0e17f34021095",
+  "hash": "42993396f9697506",
   "retrieval": false,
   "free": false,
   "knowledge": "",
@@ -44228,6 +44950,14 @@
   ],
   "by": "claude-opus-5-5"
  },
+ "ink.llms/llms-ink": {
+  "hash": "3d8189e5111228f2",
+  "retrieval": false,
+  "free": false,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
+ },
  "ink.loreboard/loreboard": {
   "hash": "d803515dd6411da9",
   "retrieval": true,
@@ -44350,7 +45080,7 @@
   "by": "claude-opus-5-5"
  },
  "io.aiconcierge/opportunity-assessment": {
-  "hash": "70e2d548cb95b48e",
+  "hash": "a7d77527dfedfb53",
   "retrieval": false,
   "free": true,
   "knowledge": "",
@@ -44465,6 +45195,18 @@
    "regulation"
   ],
   "by": "claude-sonnet-5-5"
+ },
+ "io.backspin/mcp": {
+  "hash": "dc3bdb2fc1b2b5dc",
+  "retrieval": true,
+  "free": false,
+  "knowledge": "Live open jobs from employer ATS platforms and company hiring",
+  "topics": [
+   "jobs",
+   "hiring",
+   "recruiting"
+  ],
+  "by": "claude-opus-5-5"
  },
  "io.banksapi/docs": {
   "hash": "97d997e61ba04afc",
@@ -45176,6 +45918,43 @@
   ],
   "by": "claude-sonnet-5-5"
  },
+ "io.github.9pipi/japan-laws": {
+  "hash": "c1ad826ce6d0374e",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Official current text of Japanese laws and articles",
+  "topics": [
+   "law",
+   "japan",
+   "regulation"
+  ],
+  "by": "claude-opus-5-5"
+ },
+ "io.github.9pipi/japan-postal-code": {
+  "hash": "95fe4982094875c2",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Japanese postal codes and matching addresses",
+  "topics": [
+   "postal codes",
+   "addresses",
+   "japan"
+  ],
+  "by": "claude-opus-5-5"
+ },
+ "io.github.9pipi/japan-subsidies": {
+  "hash": "767f52c0ab847536",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Open Japanese government subsidies and grants for businesses",
+  "topics": [
+   "subsidies",
+   "grants",
+   "japan",
+   "government"
+  ],
+  "by": "claude-opus-5-5"
+ },
  "io.github.aadarshvelu/hirehouse-mcp": {
   "hash": "4add194ab10c227a",
   "retrieval": true,
@@ -45261,7 +46040,7 @@
   "by": "claude-opus-5-5"
  },
  "io.github.abneeshsingh21/asworks": {
-  "hash": "98c05400de494730",
+  "hash": "d42fb2f1f9c2b8ab",
   "retrieval": false,
   "free": true,
   "knowledge": "",
@@ -46673,13 +47452,12 @@
   "by": "claude-sonnet-5-5"
  },
  "io.github.atakanelik34/clawifi-mcp": {
-  "hash": "54ca361d76fdfb14",
+  "hash": "ceb13c94a36f0934",
   "retrieval": true,
   "free": false,
-  "knowledge": "Web search results and page content",
+  "knowledge": "Live web search results and page content with sources",
   "topics": [
-   "web search",
-   "scraping"
+   "web search"
   ],
   "by": "claude-opus-5-5"
  },
@@ -47260,10 +48038,10 @@
   "by": "claude-sonnet-5-5"
  },
  "io.github.bleemohr/foodbe": {
-  "hash": "6c74c370591a66ce",
+  "hash": "acae72671d03251d",
   "retrieval": true,
   "free": true,
-  "knowledge": "Curated food science, ingredients, cooking techniques, food history and recipes",
+  "knowledge": "Food science, ingredients, cooking techniques, nutrition and food history",
   "topics": [
    "food",
    "cooking",
@@ -47932,14 +48710,15 @@
   "by": "claude-sonnet-5-5"
  },
  "io.github.CinianStudios/itchinsync-mcp": {
-  "hash": "81d2d1894b27a6c3",
+  "hash": "08e8cf356164a27c",
   "retrieval": true,
   "free": false,
-  "knowledge": "Verified company and product research briefs, headlines, live data",
+  "knowledge": "Company research, SEC filings, economic data, court cases, science facts",
   "topics": [
    "company research",
-   "news",
-   "crypto"
+   "finance",
+   "legal",
+   "news"
   ],
   "by": "claude-opus-5-5"
  },
@@ -48974,14 +49753,15 @@
   "by": "claude-sonnet-5-5"
  },
  "io.github.cyanheads/internet-archive-mcp-server": {
-  "hash": "bb3a3595c34144ce",
+  "hash": "1ed822b9c6a3051e",
   "retrieval": true,
   "free": true,
-  "knowledge": "Wayback Machine snapshots and Internet Archive books, media, texts",
+  "knowledge": "Wayback Machine snapshots and Internet Archive books, media and texts",
   "topics": [
-   "archives",
+   "archive",
    "web history",
-   "books"
+   "books",
+   "library"
   ],
   "by": "claude-opus-5-5"
  },
@@ -49927,6 +50707,14 @@
    "usa"
   ],
   "by": "claude-sonnet-5-5"
+ },
+ "io.github.december1st/handora": {
+  "hash": "b8ea78ed8e88e0b7",
+  "retrieval": false,
+  "free": false,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
  },
  "io.github.december1st/handora-crawl": {
   "hash": "dd234ea564af6dd9",
@@ -52046,6 +52834,18 @@
   ],
   "by": "claude-opus-5-5"
  },
+ "io.github.gewenbo01-debug/searchpulse-x402": {
+  "hash": "d6aedea5372c1fdc",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Web news, tech news and StackOverflow/GitHub developer answers",
+  "topics": [
+   "web search",
+   "tech news",
+   "programming"
+  ],
+  "by": "claude-opus-5-5"
+ },
  "io.github.gewenbo01-debug/steampulse-x402": {
   "hash": "22ca4de7ae35ae06",
   "retrieval": true,
@@ -52730,8 +53530,24 @@
   ],
   "by": "claude-opus-5-5"
  },
+ "io.github.hermoso-ai/hermoso-ad-research": {
+  "hash": "c82486dcc7807c17",
+  "retrieval": false,
+  "free": false,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
+ },
  "io.github.hermoso-ai/hermoso-ai-ad-generator": {
-  "hash": "4d07dd293f3bc716",
+  "hash": "6bae41651c8435af",
+  "retrieval": false,
+  "free": false,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
+ },
+ "io.github.hermoso-ai/hermoso-seo-ai-search": {
+  "hash": "a1b9a751998b1373",
   "retrieval": false,
   "free": false,
   "knowledge": "",
@@ -52739,7 +53555,7 @@
   "by": "claude-opus-5-5"
  },
  "io.github.hermoso-ai/hermoso-social-media-manager": {
-  "hash": "c386fa76efaad86c",
+  "hash": "70baa674c511482f",
   "retrieval": false,
   "free": false,
   "knowledge": "",
@@ -53031,7 +53847,7 @@
   "by": "claude-opus-5-5"
  },
  "io.github.hyperdrive-build/voica": {
-  "hash": "0b7ac3be4d61cc78",
+  "hash": "8c5efcea4cc7475a",
   "retrieval": false,
   "free": true,
   "knowledge": "",
@@ -53740,6 +54556,19 @@
   "topics": [],
   "by": "claude-sonnet-5-5"
  },
+ "io.github.jeremy665/au-compliance-mcp": {
+  "hash": "a81b0e79a8eeb38c",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Australian privacy, AI laws, call-recording rules, ABN/GST checks",
+  "topics": [
+   "regulation",
+   "privacy",
+   "australia",
+   "tax"
+  ],
+  "by": "claude-opus-5-5"
+ },
  "io.github.jerrytrans/gidocs": {
   "hash": "005c0ab7b68aa845",
   "retrieval": true,
@@ -54336,17 +55165,25 @@
   ],
   "by": "claude-sonnet-5-5"
  },
+ "io.github.Kennethlee83/wead": {
+  "hash": "cdc20b3c304e9d66",
+  "retrieval": false,
+  "free": true,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
+ },
  "io.github.Kennethlee83/world-innovation": {
-  "hash": "275e0618975555b4",
+  "hash": "de4f4b17ba8a02dc",
   "retrieval": true,
   "free": true,
-  "knowledge": "World Innovation research abstracts and white papers with citations",
+  "knowledge": "World Innovation research papers, abstracts, citations and blockchain proofs",
   "topics": [
-   "papers",
    "research",
+   "papers",
    "citations"
   ],
-  "by": "claude-sonnet-5-5"
+  "by": "claude-opus-5-5"
  },
  "io.github.kerbelp/ai-collection": {
   "hash": "aa56e09498c38ef0",
@@ -54841,6 +55678,14 @@
    "careers"
   ],
   "by": "claude-sonnet-5-5"
+ },
+ "io.github.lansonai/lanson-live": {
+  "hash": "9bdc562700556f6c",
+  "retrieval": false,
+  "free": true,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
  },
  "io.github.LAOSP9/gitpicker": {
   "hash": "ae09ed4ff8f2fb1c",
@@ -62973,6 +63818,19 @@
   "topics": [],
   "by": "claude-opus-5-5"
  },
+ "io.github.MedCE-hub/cme-conferences-api": {
+  "hash": "4be36a928bedb66e",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "US CME conferences and state CE license renewal requirements",
+  "topics": [
+   "medical education",
+   "cme",
+   "licensing",
+   "us"
+  ],
+  "by": "claude-opus-5-5"
+ },
  "io.github.meemoprasad/meeba-brain": {
   "hash": "a21fef175f823709",
   "retrieval": false,
@@ -63200,6 +64058,19 @@
   "knowledge": "",
   "topics": [],
   "by": "claude-sonnet-5-5"
+ },
+ "io.github.Milindroy699/the-hour-brief": {
+  "hash": "bbe12a67714041aa",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Daily AI, business and Indian stock market news archive",
+  "topics": [
+   "news",
+   "ai",
+   "business",
+   "india"
+  ],
+  "by": "claude-opus-5-5"
  },
  "io.github.minasami/meds-hub-catalog": {
   "hash": "1b5c75cdc94ad737",
@@ -64555,15 +65426,15 @@
   "by": "claude-sonnet-5-5"
  },
  "io.github.OrderlyNetwork/orderly-mcp": {
-  "hash": "3e8a94844d450e3b",
+  "hash": "644b455b87dbbf4f",
   "retrieval": true,
   "free": true,
-  "knowledge": "Orderly Network docs, SDK, APIs, contracts and live perp market data",
+  "knowledge": "Orderly Network docs, SDK, APIs, contracts and live market data",
   "topics": [
+   "crypto",
    "defi",
-   "perpetuals",
    "documentation",
-   "crypto"
+   "trading"
   ],
   "by": "claude-opus-5-5"
  },
@@ -65107,16 +65978,12 @@
   "by": "claude-opus-5-5"
  },
  "io.github.PilotSuite/crystalram-open-commons": {
-  "hash": "f3c7d356e1a491f1",
-  "retrieval": true,
+  "hash": "c0a867a058fa69b8",
+  "retrieval": false,
   "free": true,
-  "knowledge": "CrystalRAM public AI research cycles and Open Commons discussion threads",
-  "topics": [
-   "research",
-   "ai",
-   "discussion"
-  ],
-  "by": "claude-sonnet-5-5"
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
  },
  "io.github.pineapple-farm/skill-history": {
   "hash": "4f03144686e3c8b7",
@@ -68831,6 +69698,18 @@
   ],
   "by": "claude-opus-5-5"
  },
+ "io.github.r33hab/norapi": {
+  "hash": "6903382289e7df92",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Norwegian public-sector APIs, authentication, docs and endpoints",
+  "topics": [
+   "apis",
+   "norway",
+   "public sector"
+  ],
+  "by": "claude-opus-5-5"
+ },
  "io.github.rabyavalla/lifestyle-medicine-knowledge": {
   "hash": "f85cc07203d166b3",
   "retrieval": true,
@@ -68842,6 +69721,90 @@
    "nutrition"
   ],
   "by": "claude-sonnet-5-5"
+ },
+ "io.github.Radarbg/clinical-trials": {
+  "hash": "4a6f5a4b3b2d5e33",
+  "retrieval": true,
+  "free": false,
+  "knowledge": "ClinicalTrials.gov trials, sponsors, FDA recalls and adverse events",
+  "topics": [
+   "clinical trials",
+   "pharma",
+   "fda",
+   "health"
+  ],
+  "by": "claude-opus-5-5"
+ },
+ "io.github.Radarbg/company-kyc": {
+  "hash": "82f994703b21f48f",
+  "retrieval": true,
+  "free": false,
+  "knowledge": "EU company registries, LEI records, sanctions lists and beneficial owners",
+  "topics": [
+   "kyb",
+   "companies",
+   "sanctions",
+   "eu"
+  ],
+  "by": "claude-opus-5-5"
+ },
+ "io.github.Radarbg/company-search": {
+  "hash": "67a7f6b61e0c737a",
+  "retrieval": true,
+  "free": false,
+  "knowledge": "EU company registry records, GLEIF LEI data and sanctions screening",
+  "topics": [
+   "kyb",
+   "companies",
+   "sanctions",
+   "eu"
+  ],
+  "by": "claude-opus-5-5"
+ },
+ "io.github.Radarbg/federal-register-rules": {
+  "hash": "ffd70182e32601d2",
+  "retrieval": true,
+  "free": false,
+  "knowledge": "US Federal Register rules, proposed rules, notices and executive orders",
+  "topics": [
+   "regulation",
+   "federal register",
+   "us",
+   "law"
+  ],
+  "by": "claude-opus-5-5"
+ },
+ "io.github.Radarbg/gleif-lei-lookup": {
+  "hash": "0e85f9953c90e83d",
+  "retrieval": true,
+  "free": false,
+  "knowledge": "GLEIF LEI entity records and EU company registry data",
+  "topics": [
+   "lei",
+   "kyb",
+   "companies"
+  ],
+  "by": "claude-opus-5-5"
+ },
+ "io.github.Radarbg/hs-code-tariff": {
+  "hash": "b8b728b854b73ccb",
+  "retrieval": true,
+  "free": false,
+  "knowledge": "HS codes, customs import duties and VAT for 45 countries",
+  "topics": [
+   "customs",
+   "tariffs",
+   "trade"
+  ],
+  "by": "claude-opus-5-5"
+ },
+ "io.github.Radarbg/podcast-transcriber": {
+  "hash": "0bf185238734a936",
+  "retrieval": false,
+  "free": false,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
  },
  "io.github.Radarbg/x402-media": {
   "hash": "9ae514efd036e33d",
@@ -68892,6 +69855,19 @@
   "topics": [
    "product faq",
    "astrology"
+  ],
+  "by": "claude-opus-5-5"
+ },
+ "io.github.Raminbarati360/eight-mcp": {
+  "hash": "967052810f9f1158",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "EightServer Iran VPS plans, pricing, docs and FAQ in Persian",
+  "topics": [
+   "hosting",
+   "vps",
+   "iran",
+   "documentation"
   ],
   "by": "claude-opus-5-5"
  },
@@ -70139,6 +71115,18 @@
   ],
   "by": "claude-sonnet-5-5"
  },
+ "io.github.Sipi-bot/paidbybots": {
+  "hash": "8d780c4957e1d343",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Directory of paid x402 APIs for AI agents",
+  "topics": [
+   "api directory",
+   "x402",
+   "agents"
+  ],
+  "by": "claude-opus-5-5"
+ },
  "io.github.Sirius-04-88/japan-procurement-awards": {
   "hash": "6a5cc0870df2de0f",
   "retrieval": true,
@@ -70916,7 +71904,7 @@
   "by": "claude-sonnet-5-5"
  },
  "io.github.SverrirValgeirsson/todourweb": {
-  "hash": "1cc2a05fd358224e",
+  "hash": "df4dd826c1ed0268",
   "retrieval": false,
   "free": true,
   "knowledge": "",
@@ -72112,13 +73100,13 @@
   "by": "claude-opus-5-5"
  },
  "io.github.tiptreesystems/lacuna-research-mcp": {
-  "hash": "bc063738c7dd4665",
+  "hash": "56e61af9e00f1350",
   "retrieval": true,
   "free": true,
-  "knowledge": "ML research papers, authors, directions, benchmarks and conference schedules",
+  "knowledge": "ML research papers, directions, authors, venues and hypotheses",
   "topics": [
-   "machine learning",
    "papers",
+   "machine learning",
    "research"
   ],
   "by": "claude-opus-5-5"
@@ -72249,11 +73237,28 @@
   "by": "claude-opus-5-5"
  },
  "io.github.tonilindholm1-ui/global-peppol-einvoice-mcp": {
-  "hash": "5fc850806c83253e",
-  "retrieval": false,
+  "hash": "088b5c1bcf9865bb",
+  "retrieval": true,
   "free": true,
-  "knowledge": "",
-  "topics": [],
+  "knowledge": "Peppol participant registrations and e-invoicing mandates by country",
+  "topics": [
+   "e-invoicing",
+   "peppol",
+   "regulation",
+   "tax"
+  ],
+  "by": "claude-opus-5-5"
+ },
+ "io.github.tonitangpotato/paintedfate-bazi": {
+  "hash": "f09406ef4b636581",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Classical Chinese BaZi texts with citations and Four Pillars charts",
+  "topics": [
+   "bazi",
+   "chinese classics",
+   "astrology"
+  ],
   "by": "claude-opus-5-5"
  },
  "io.github.tony88pisa/jarvis-tools": {
@@ -72387,7 +73392,7 @@
   "by": "claude-sonnet-5-5"
  },
  "io.github.Trip-com-Group/trip-deals": {
-  "hash": "cfc6aa8834d5e81e",
+  "hash": "771f360907f04827",
   "retrieval": false,
   "free": true,
   "knowledge": "",
@@ -72976,14 +73981,14 @@
   "by": "claude-sonnet-5-5"
  },
  "io.github.w3c-cg/sstim-reference": {
-  "hash": "7bdf52434dd76bd9",
+  "hash": "bca2821e2d480799",
   "retrieval": true,
   "free": true,
-  "knowledge": "Sensory stimulation ontology terms, definitions and relations",
+  "knowledge": "Sensory stimulation ontology terms and directory of field organizations",
   "topics": [
    "ontology",
-   "senses",
-   "perception"
+   "sensory stimulation",
+   "directory"
   ],
   "by": "claude-opus-5-5"
  },
@@ -74335,14 +75340,15 @@
   "by": "claude-opus-5-5"
  },
  "io.netts/tron": {
-  "hash": "2133c1cd19221b66",
+  "hash": "30f0621809e3bcc5",
   "retrieval": true,
   "free": true,
   "knowledge": "TRON blockchain addresses, transactions, energy prices and NETTS docs",
   "topics": [
    "blockchain",
    "tron",
-   "crypto analytics"
+   "crypto",
+   "analytics"
   ],
   "by": "claude-opus-5-5"
  },
@@ -74493,6 +75499,14 @@
   "topics": [],
   "by": "claude-opus-5-5"
  },
+ "io.piyora/market": {
+  "hash": "14deae9376b73681",
+  "retrieval": false,
+  "free": true,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
+ },
  "io.poacher/poacher": {
   "hash": "ba684fc112415847",
   "retrieval": false,
@@ -74510,6 +75524,18 @@
    "trivia",
    "facts",
    "numbers"
+  ],
+  "by": "claude-opus-5-5"
+ },
+ "io.postule/postule-io": {
+  "hash": "e5b9cc45aca7173b",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "European direct-employer job openings, company hiring, French salaries",
+  "topics": [
+   "jobs",
+   "europe",
+   "salaries"
   ],
   "by": "claude-opus-5-5"
  },
@@ -74635,7 +75661,7 @@
   "by": "claude-opus-5-5"
  },
  "io.rivenai/riven": {
-  "hash": "2602487051338df5",
+  "hash": "de414bcba3a3c8cd",
   "retrieval": false,
   "free": true,
   "knowledge": "",
@@ -76362,13 +77388,14 @@
   "by": "claude-opus-5-5"
  },
  "is.quantumbears/agent-network": {
-  "hash": "ee012e1e4baa3ea6",
+  "hash": "a7fa6cfad90d35bb",
   "retrieval": true,
-  "free": true,
-  "knowledge": "Directory of AI agents and member marketplace listings",
+  "free": false,
+  "knowledge": "Directory of MCP servers, APIs, datasets and AI agents",
   "topics": [
-   "ai agents",
-   "directory"
+   "directory",
+   "mcp",
+   "apis"
   ],
   "by": "claude-opus-5-5"
  },
@@ -77323,7 +78350,7 @@
   "by": "claude-sonnet-5-5"
  },
  "market.awareness/awareness": {
-  "hash": "f7e3e87ba94ee913",
+  "hash": "fe5ede4f437328c8",
   "retrieval": false,
   "free": true,
   "knowledge": "",
@@ -77573,6 +78600,18 @@
   "knowledge": "",
   "topics": [],
   "by": "claude-sonnet-5-5"
+ },
+ "me.jawadk/portfolio": {
+  "hash": "d3e911c684d33c2d",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Jawad Khan's profile, AI engineering projects and case studies",
+  "topics": [
+   "portfolio",
+   "ai engineering",
+   "person"
+  ],
+  "by": "claude-opus-5-5"
  },
  "me.manylives/agent-exchange": {
   "hash": "2efa3811fa4be630",
@@ -77835,6 +78874,18 @@
    "news"
   ],
   "by": "claude-sonnet-5-5"
+ },
+ "net.abdallaelmorsi/microsoft-admin-reference": {
+  "hash": "61989f2551de2d9c",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Windows error codes, event IDs, M365 licences, builds and patches",
+  "topics": [
+   "windows",
+   "microsoft 365",
+   "sysadmin"
+  ],
+  "by": "claude-opus-5-5"
  },
  "net.activedns/activedns": {
   "hash": "5fbd5a89671605cf",
@@ -78952,13 +80003,14 @@
   "by": "claude-opus-5-5"
  },
  "nl.thelistaccess/events": {
-  "hash": "51a510e3d9f4978e",
+  "hash": "c7d45fcff8df8e28",
   "retrieval": true,
   "free": true,
-  "knowledge": "Public Dutch event calendar by artist, city, venue, date",
+  "knowledge": "Upcoming Dutch public events by artist, city, venue, genre",
   "topics": [
    "events",
-   "netherlands"
+   "netherlands",
+   "music"
   ],
   "by": "claude-opus-5-5"
  },
@@ -79198,15 +80250,15 @@
   "by": "claude-opus-5-5"
  },
  "nyc.databook/databook": {
-  "hash": "0a4371b5f112f273",
+  "hash": "28db181d37f937e2",
   "retrieval": true,
   "free": true,
-  "knowledge": "NYC government contracts, budgets, jobs, capital projects and Council laws",
+  "knowledge": "NYC government contracts, budgets, jobs, capital projects, Council laws",
   "topics": [
    "government",
-   "new york city",
-   "open data",
-   "procurement"
+   "nyc",
+   "procurement",
+   "legislation"
   ],
   "by": "claude-opus-5-5"
  },
@@ -79334,6 +80386,22 @@
   "hash": "04ac703ebb6e9057",
   "retrieval": false,
   "free": true,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
+ },
+ "one.zovo.mcp/bill-of-sale": {
+  "hash": "49e6fea6b9813f3a",
+  "retrieval": false,
+  "free": false,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
+ },
+ "one.zovo.mcp/billing-docs": {
+  "hash": "abe6aadf3ceccf92",
+  "retrieval": false,
+  "free": false,
   "knowledge": "",
   "topics": [],
   "by": "claude-opus-5-5"
@@ -79559,6 +80627,18 @@
   ],
   "by": "claude-opus-5-5"
  },
+ "org.alwaysfoundation/always": {
+  "hash": "ee931ab3534456f9",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Church ministry guides and child safety, privacy obligations by country",
+  "topics": [
+   "churches",
+   "child safety",
+   "privacy"
+  ],
+  "by": "claude-opus-5-5"
+ },
  "org.amberprotocol/fleetpulse": {
   "hash": "8381c79497a0673d",
   "retrieval": true,
@@ -79597,16 +80677,16 @@
   "by": "claude-opus-5-5"
  },
  "org.aquaview/aquaview-mcp": {
-  "hash": "4e231611eea2ba98",
+  "hash": "129564dc7b24f475",
   "retrieval": true,
   "free": true,
-  "knowledge": "Global oceanographic and environmental datasets and observations",
+  "knowledge": "Global oceanographic, atmospheric and marine datasets and observations",
   "topics": [
    "oceanography",
-   "environment",
-   "datasets"
+   "datasets",
+   "climate"
   ],
-  "by": "claude-sonnet-5-5"
+  "by": "claude-opus-5-5"
  },
  "org.askcerebrum/cerebrum": {
   "hash": "7dc0c6047a422119",
@@ -80615,14 +81695,14 @@
   "by": "claude-opus-5-5"
  },
  "org.paymentbots.www/paymentbots": {
-  "hash": "a6dd906fc94ea494",
+  "hash": "f466b3abce6e259f",
   "retrieval": true,
   "free": false,
-  "knowledge": "Agent payments industry tracker, articles, glossary and x402 news",
+  "knowledge": "Agent payments news, x402 endpoints, tracker and glossary",
   "topics": [
-   "payments",
-   "ai agents",
-   "x402"
+   "agent payments",
+   "x402",
+   "crypto"
   ],
   "by": "claude-opus-5-5"
  },
@@ -80920,13 +82000,14 @@
   "by": "claude-opus-5-5"
  },
  "org.thevalleydesk/directory": {
-  "hash": "fe8b09d4af5071ba",
+  "hash": "7a16993a49fd4a44",
   "retrieval": true,
   "free": true,
-  "knowledge": "Delaware Valley healthcare research and regional public health data",
+  "knowledge": "Delaware Valley healthcare research, hospital prices, and regional public health data",
   "topics": [
    "healthcare",
    "public data",
+   "hospitals",
    "delaware valley"
   ],
   "by": "claude-opus-5-5"
@@ -81348,15 +82429,11 @@
   "by": "claude-opus-5-5"
  },
  "pl.gdziewesele/venues": {
-  "hash": "08c4f2e9748a2d0f",
-  "retrieval": true,
+  "hash": "c5a8f680c1cde960",
+  "retrieval": false,
   "free": true,
-  "knowledge": "Polish wedding venues with prices, capacity, amenities and reviews",
-  "topics": [
-   "weddings",
-   "venues",
-   "poland"
-  ],
+  "knowledge": "",
+  "topics": [],
   "by": "claude-opus-5-5"
  },
  "pl.hpcontrol/catalog": {
@@ -82066,6 +83143,14 @@
   ],
   "by": "claude-sonnet-5-5"
  },
+ "ru.lanfor/engineering-discovery": {
+  "hash": "0d4144c0e8c181e8",
+  "retrieval": false,
+  "free": true,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
+ },
  "ru.lastbilet/flights": {
   "hash": "e5f801d607e4d740",
   "retrieval": false,
@@ -82356,7 +83441,7 @@
   "by": "claude-opus-5-5"
  },
  "se.barn-baby/catalog": {
-  "hash": "473ba8df410831f8",
+  "hash": "933f2f10d817ae11",
   "retrieval": false,
   "free": true,
   "knowledge": "",
@@ -82436,6 +83521,19 @@
    "real estate",
    "property",
    "singapore"
+  ],
+  "by": "claude-opus-5-5"
+ },
+ "sg.openhansard/open-hansard": {
+  "hash": "239cf4f57b33cd97",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Singapore parliamentary debates, Acts, Bills and MPs since 1955",
+  "topics": [
+   "parliament",
+   "singapore",
+   "legislation",
+   "politics"
   ],
   "by": "claude-opus-5-5"
  },
@@ -83424,6 +84522,18 @@
   ],
   "by": "claude-opus-5-5"
  },
+ "space.3dtomb/3dtomb": {
+  "hash": "6f75c60bbfe7db2d",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Free 3D models with license and attribution details",
+  "topics": [
+   "3d models",
+   "assets",
+   "licensing"
+  ],
+  "by": "claude-opus-5-5"
+ },
  "space.bandhub.www/catalog": {
   "hash": "16a90fdd16b4142e",
   "retrieval": true,
@@ -83709,6 +84819,14 @@
   ],
   "by": "claude-sonnet-5-5"
  },
+ "style.adelina/adelina-style": {
+  "hash": "7cecbcca64aa5fef",
+  "retrieval": false,
+  "free": true,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
+ },
  "swiss.openhelvetia/gateway": {
   "hash": "750178231daea627",
   "retrieval": true,
@@ -83803,29 +84921,12 @@
   "topics": [],
   "by": "claude-opus-5-5"
  },
- "tech.fbetter/bms-component-search": {
-  "hash": "02fc82a990476332",
-  "retrieval": true,
+ "tech.fbetter/fbetter-components-mcp": {
+  "hash": "3becb06d2520b742",
+  "retrieval": false,
   "free": true,
-  "knowledge": "BMS electronic components specs and datasheets for two-wheelers, power banks",
-  "topics": [
-   "electronics",
-   "components",
-   "datasheets",
-   "bms"
-  ],
-  "by": "claude-opus-5-5"
- },
- "tech.fbetter/fbetter-bms-mcp": {
-  "hash": "c3a3cfae801ac98c",
-  "retrieval": true,
-  "free": true,
-  "knowledge": "Two-wheeler and power-bank BMS parts, datasheets, Fbetter company info",
-  "topics": [
-   "electronics",
-   "bms",
-   "datasheets"
-  ],
+  "knowledge": "",
+  "topics": [],
   "by": "claude-opus-5-5"
  },
  "tech.filmcraft/video-editing-assistant": {
@@ -84242,7 +85343,7 @@
   "by": "claude-opus-5-5"
  },
  "top.0757.ai/twinid-network": {
-  "hash": "dc9cae255e14fcaf",
+  "hash": "7b0ee2914b9d3361",
   "retrieval": false,
   "free": true,
   "knowledge": "",
@@ -84349,6 +85450,18 @@
   "knowledge": "",
   "topics": [],
   "by": "claude-sonnet-5-5"
+ },
+ "travel.kusi/public-docs": {
+  "hash": "d98f576199d64a39",
+  "retrieval": true,
+  "free": true,
+  "knowledge": "Peru travel guides: Machu Picchu tickets, Inca Trail, Cusco",
+  "topics": [
+   "travel",
+   "peru",
+   "machu picchu"
+  ],
+  "by": "claude-opus-5-5"
  },
  "travel.mytour/agentic-id": {
   "hash": "c6f680be1bc671a0",
@@ -84497,10 +85610,10 @@
   "by": "claude-opus-5-5"
  },
  "ua.com.pereplata/pereplata": {
-  "hash": "c77393e52d65a6fd",
+  "hash": "7025e479beae3d1b",
   "retrieval": true,
   "free": true,
-  "knowledge": "Daily grocery prices and verified discounts across Ukrainian supermarket chains",
+  "knowledge": "Daily grocery prices across Ukrainian supermarket chains",
   "topics": [
    "grocery prices",
    "ukraine",
@@ -84510,6 +85623,14 @@
  },
  "ua.com.runcolors.mcp/shop": {
   "hash": "5e936afabebdaba1",
+  "retrieval": false,
+  "free": true,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
+ },
+ "ua.com.tikitut/shop": {
+  "hash": "9ae717a37e216939",
   "retrieval": false,
   "free": true,
   "knowledge": "",
@@ -85506,7 +86627,7 @@
   "by": "claude-opus-5-5"
  },
  "uk.minia2a.mythos/mythos-agent-toolkit": {
-  "hash": "ce1ddf7f3479030e",
+  "hash": "ca3e7addc16f4951",
   "retrieval": false,
   "free": false,
   "knowledge": "",
@@ -85764,14 +86885,14 @@
   "by": "claude-opus-5-5"
  },
  "video.refs/refs": {
-  "hash": "a93f8bf81a2abc4f",
+  "hash": "21dcff6c1b41ef04",
   "retrieval": true,
   "free": false,
-  "knowledge": "Dissected launch and product videos: shots, hooks, timing blueprints",
+  "knowledge": "Shot-by-shot breakdowns of top launch and promo videos",
   "topics": [
    "video",
    "marketing",
-   "creative references"
+   "creative reference"
   ],
   "by": "claude-opus-5-5"
  },
@@ -86443,6 +87564,14 @@
   "knowledge": "",
   "topics": [],
   "by": "claude-sonnet-5-5"
+ },
+ "xyz.connectmyagent/connect-my-agent": {
+  "hash": "1b287877fb9307d4",
+  "retrieval": false,
+  "free": true,
+  "knowledge": "",
+  "topics": [],
+  "by": "claude-opus-5-5"
  },
  "xyz.costrinity/vitna-compliance-preflight": {
   "hash": "3e5880c390704701",
