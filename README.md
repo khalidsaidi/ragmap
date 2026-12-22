@@ -42,6 +42,34 @@ Tools:
 
 The package reads the latest list from this repo and falls back to the copy it ships with when offline.
 
+### Ask and get an answer (npm package only)
+
+The local package has a fourth tool, `ragmap_ask`: it picks the servers that know about your question, searches them, and returns an answer in which every statement carries a quote and the server it came from.
+
+```json
+{ "question": "Which sunscreen ingredients are banned in the EU?" }
+```
+
+- **Your own model key.** It runs on your Anthropic credentials, never RAGMap's: `ant auth login`, or set `ANTHROPIC_API_KEY` ([ant CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)). The model is `claude-opus-5-6`; set `RAGMAP_MODEL` to change it. Without credentials the other three tools still work and `ragmap_ask` tells you what to set.
+- **Quotes are checked.** A statement is kept only if its quote is found in the text the server returned. Statements that can't be backed are dropped and counted (`unsupportedClaimsDropped`), and when the servers have no answer it says so instead of guessing.
+- **Read-only.** It only calls a server's tools that read. Tools that refresh, submit, send or change anything are never called.
+- **Your own sources.** Servers that need a key, or sit on your network, go in `~/.config/ragmap/sources.json` (or the file named by `RAGMAP_SOURCES`). `${NAME}` in a header is read from the environment, so the file holds no secrets. A source's credentials are sent to that source's own address only.
+
+  ```json
+  { "sources": [ { "name": "acme/wiki", "url": "https://wiki.acme.example/mcp",
+                   "knowledge": "Acme engineering wiki",
+                   "headers": { "Authorization": "Bearer ${ACME_WIKI_TOKEN}" } } ] }
+  ```
+- **Finding servers by meaning.** With the optional package `@huggingface/transformers` installed, questions are matched to servers by meaning, in any language, using a small model that runs on your machine (a one-time 130 MB download from huggingface.co). Without it, matching is by words. On this repo's labelled questions that is a right server in the first four for 36 of 38 with it and 23 of 38 without.
+
+  ```bash
+  npx -y -p @khalidsaidi/ragmap-mcp -p @huggingface/transformers ragmap-mcp
+  ```
+
+Your question goes to the third-party servers it picks and, with what they return, to Anthropic under your account. Nothing goes to RAGMap. See [privacy](https://ragmap.xyz/privacy).
+
+Release gates: `npm test` (who can read what, quotes, time limits), `npm run gates` (list age, retrieval on `eval/retrieval.json`, ranking latency) and `npm run check-live` (the live site, GitHub copy and hosted endpoint serve a current list).
+
 ## Where it is listed
 
 - [Claude connector directory](https://claude.ai/directory/connectors/ragmap): add RAGMap in Claude, no sign-in.

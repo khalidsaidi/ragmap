@@ -1,0 +1,24 @@
+name: freshness
+
+# Asks the live site, the GitHub copy and the hosted MCP endpoint how old their list is.
+# Fails, and so emails the repository owner, when any of them is over 36 hours old or unreachable.
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check-live

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your RAGMap account</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+<header><img src="/icon.png" alt=""><a href="/">RAGMap</a></header>
+<h1>Your account</h1>
+<p class="lead">Only needed for <code>ragmap_ask</code> at <code>https://ragmap.xyz/ask</code>. The list at <code>https://ragmap.xyz/mcp</code> needs no account.</p>
+<p id="status" class="meta">Loading…</p>
+
+<section id="signed-out" hidden>
+  <p><button id="sign-in" type="button">Sign in with Google</button></p>
+</section>
+
+<section id="signed-in" hidden>
+  <h2>Your Anthropic API key</h2>
+  <p><code>ragmap_ask</code> writes its answers with your key, on your Anthropic account. RAGMap stores it encrypted and never shows it again. <span id="key-state" class="meta"></span></p>
+  <form id="key-form">
+    <input id="key" type="password" autocomplete="off" placeholder="sk-ant-…" aria-label="Anthropic API key" required>
+    <button type="submit">Save key</button>
+    <button id="key-remove" type="button">Remove key</button>
+  </form>
+
+  <h2>Your own sources</h2>
+  <p>MCP servers only you may search, such as ones that need a key. They must be reachable at an <code>https://</code> address on the internet. Header values are stored encrypted and sent to that source's own address only. Saving replaces the whole list, so include the header values each time.</p>
+  <form id="sources-form">
+    <textarea id="sources" rows="10" spellcheck="false" aria-label="Sources, as JSON">{ "sources": [] }</textarea>
+    <button type="submit">Save sources</button>
+  </form>
+  <ul id="source-list"></ul>
+
+  <h2>Leave</h2>
+  <p><button id="sign-out" type="button">Sign out</button> <button id="delete" type="button">Delete my account and everything stored for it</button></p>
+</section>
+</main>
+<script src="/auth.js"></script>
+<script src="/account.js"></script>
+</body>
+</html>

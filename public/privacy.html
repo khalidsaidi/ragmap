@@ -22,18 +22,36 @@
 <main>
 <header><img src="/icon.png" alt=""><a href="/">RAGMap</a></header>
 <h1>Privacy</h1>
-<p class="lead">Short version: RAGMap has no accounts and never stores or sends what you search for. Google Analytics counts website visits and which MCP tools are called, without the words. If you turn on notifications, your browser's push address (in the iOS app, the app's Apple push token) is stored until you turn them off.</p>
+<p class="lead">Short version: the list needs no account, and RAGMap never stores or sends what you search for. An account is optional and only for <code>ragmap_ask</code> on the hosted server; it holds your own Anthropic key and sources, encrypted, until you delete it. Google Analytics counts website visits and which MCP tools are called, without the words. If you turn on notifications, your browser's push address (in the iOS app, the app's Apple push token) is stored until you turn them off.</p>
 
 <h2>Who runs RAGMap</h2>
 <p>RAGMap is an open-source project run by Khalid Saidi. Contact: <a href="mailto:khalidsaidi66@gmail.com">khalidsaidi66@gmail.com</a>, or open an issue at <a href="https://github.com/khalidsaidi/ragmap/issues">github.com/khalidsaidi/ragmap/issues</a>.</p>
 
 <h2>Accounts</h2>
-<p>RAGMap has no accounts and no sign-in, on the website, <span data-hide-in-ios-app>in the Android app, </span>in the iOS app or on the MCP server. There is nothing you post or upload.</p>
+<p>The website, <span data-hide-in-ios-app>the Android app, </span>the iOS app and the MCP server at <code>ragmap.xyz/mcp</code> need no account and no sign-in.</p>
+<p>An account exists only if you choose to use <code>ragmap_ask</code> on the hosted server (<code>ragmap.xyz/ask</code>). You create it by signing in with Google at <a href="/account">ragmap.xyz/account</a>. Then RAGMap holds:</p>
+<ul>
+  <li>your sign-in, kept by Google's Firebase Authentication: the email address, name and picture of the Google account you used, and an account id;</li>
+  <li>your Anthropic API key, if you save one, encrypted. It is used only to answer your own questions and is never shown again, to you or anyone;</li>
+  <li>your own sources, if you add any: their addresses, descriptions and the credentials you gave for them, encrypted. A source's credentials are sent to that source's own address only;</li>
+  <li>a record of each assistant you allowed to use your account, so you can be asked once and so access can be removed.</li>
+</ul>
+<p>When an assistant asks a question through your account, the server sends a search based on it to the servers it picks (up to four: third-party servers from the list under their own privacy terms, and your own sources), and sends the question and what they returned to Anthropic with your key, under your Anthropic account and its terms. RAGMap does not write questions or answers to a database, a file or its logs; what a server returned may be kept in the server's memory for up to ten minutes to answer a repeated question.</p>
+<p>"Delete my account" on the account page deletes your key, your sources and every assistant connection at once. To remove the sign-in record too, write to the address above.</p>
 
 <h2>The MCP server (ragmap.xyz/mcp)</h2>
 <p>When an AI client calls RAGMap, the server receives the MCP request: the tool name and its arguments, such as the words you search for in <code>ragmap_find</code> or a server name in <code>ragmap_get</code>. It also receives what every web request carries: your IP address, user agent and HTTP headers.</p>
 <p>RAGMap uses the request only to answer it. The code does not write requests, arguments or IP addresses to a database, a file or its logs. To answer, it reads RAGMap's own public list from GitHub; that read contains nothing from your request.</p>
-<p>To count usage, the hosted server sends one event per tool call to Google Analytics, from the server: the tool name, the outcome (<code>ok</code>, <code>no_match</code>, <code>not_found</code> or <code>error</code>) and how many results it returned. It never sends what you searched for, the server name you asked about, any other argument, or your IP address, and it uses a random id per request, so calls can't be linked to you or to each other. The npm package sends nothing.</p>
+<p>To count usage, the hosted server sends one event per tool call to Google Analytics, from the server: the tool name, the outcome (<code>ok</code>, <code>no_match</code>, <code>not_found</code> or <code>error</code>) and how many results it returned. It never sends what you searched for, the server name you asked about, any other argument, or your IP address, and it uses a random id per request, so calls can't be linked to you or to each other. The npm package sends nothing to RAGMap.</p>
+
+<h2>The npm package and <code>ragmap_ask</code></h2>
+<p>The npm package runs on your own machine. Its list tools download RAGMap's public list from GitHub and send nothing else anywhere. <code>ragmap_ask</code>, which only the npm package has, answers a question, and to do that your machine sends, directly and not through RAGMap:</p>
+<ul>
+  <li>a search based on your question to the servers it picks, up to four per question. Servers from the list are run by third parties under their own privacy terms; servers you added yourself receive the credentials you gave for them, and only at their own address;</li>
+  <li>your question and what those servers returned to Anthropic, under your own Anthropic account and its terms, to write the answer. RAGMap has no key in this and pays for nothing;</li>
+  <li>if you installed the optional embedding package, one download of a model file from huggingface.co. Your question is then compared with the list on your machine.</li>
+</ul>
+<p>RAGMap's servers receive none of this. Your own sources and their credentials stay in a file on your machine.</p>
 
 <h2>The website and the <span data-hide-in-ios-app>Android and </span>iOS app<span data-hide-in-ios-app>s</span></h2>
 <p><span data-hide-in-ios-app>The Android app opens this website full screen in Chrome. </span>The iOS app shows this website inside the app. Everything in this section applies to the website and the app<span data-hide-in-ios-app>s</span> alike. Search runs on your device against the list downloaded from this site; the words you type are not sent anywhere.</p>
@@ -51,9 +69,10 @@
 <h2>Who processes data for RAGMap</h2>
 <ul>
   <li><a href="https://vercel.com">Vercel</a> hosts the website, app pages and MCP server. Like any host, it processes request metadata (IP address, time, path, user agent, status) to serve and protect the site and keeps platform logs for a limited time under its <a href="https://vercel.com/legal/privacy-policy">privacy policy</a>. RAGMap does not add Vercel Analytics or Speed Insights.</li>
-  <li>Google: Google Analytics (above), Google Cloud Firestore (notification records) and, for Chrome, Firebase Cloud Messaging, which delivers the notifications. Other browsers use their own push service.</li>
+  <li>Google: Google Analytics (above), Firebase Authentication (sign-in, only if you make an account), Google Cloud Firestore (notification records and account data) and, for Chrome, Firebase Cloud Messaging, which delivers the notifications. Other browsers use their own push service.</li>
   <li>Apple: the Apple Push Notification service delivers notifications to the iOS app. It receives the device token and the notification text.</li>
   <li>GitHub hosts the code and the public server list.</li>
+  <li>Anthropic, only for <code>ragmap_ask</code> and only with your own key: it receives your question and the passages retrieved for it, under your own Anthropic account.</li>
 </ul>
 <p>RAGMap does not sell or share data with anyone else.</p>
 

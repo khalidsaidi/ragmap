@@ -1,0 +1,54 @@
+{
+  "about": "Labelled questions for the retrieval gate. `accept` is a case-insensitive pattern over a server's name, knowledge and topics: every server it matches is a right answer, so the labels follow the list as servers come and go. A question passes at k when a right answer is in the first k results. Slices: direct (the question uses the list's own words), paraphrase (it doesn't), other-language (not English). `k` is how many servers ragmap_ask searches for one question. Thresholds are the share of a slice that must pass; `vector` is ranking by meaning (the embedding package installed), `keyword` is the fallback without it, which is only held to the direct slice.",
+  "k": 4,
+  "thresholds": {
+    "vector": {
+      "direct": 0.93,
+      "paraphrase": 0.7,
+      "other-language": 0.85
+    },
+    "keyword": {
+      "direct": 0.93
+    }
+  },
+  "questions": [
+    { "slice": "direct", "q": "earthquake events", "accept": "earthquake" },
+    { "slice": "direct", "q": "FIDE laws of chess", "accept": "chess" },
+    { "slice": "direct", "q": "pubmed biomedical literature", "accept": "pubmed" },
+    { "slice": "direct", "q": "Austrian federal law and court decisions", "accept": "ris-austria|at-ris" },
+    { "slice": "direct", "q": "Quran verses with tafsir", "accept": "quran" },
+    { "slice": "direct", "q": "OFAC sanctions list screening", "accept": "sanction" },
+    { "slice": "direct", "q": "PostgreSQL documentation", "accept": "postgres" },
+    { "slice": "direct", "q": "EU trademark register", "accept": "trademark|trade mark" },
+    { "slice": "direct", "q": "Hacker News stories and comments", "accept": "hacker news|hackernews|hn-mcp" },
+    { "slice": "direct", "q": "Korean statutes and court precedents", "accept": "korea.*(law|statute)|(law|statute).*korea" },
+    { "slice": "direct", "q": "UK mortgage lender criteria", "accept": "mortgage" },
+    { "slice": "direct", "q": "Pokémon type matchups", "accept": "pok[eé]mon|pokeapi|typematchup" },
+    { "slice": "direct", "q": "wine appellations and grapes", "accept": "(^|[^a-z])wine" },
+    { "slice": "direct", "q": "GDPR privacy law clauses", "accept": "gdpr" },
+    { "slice": "direct", "q": "UAE beach clubs day pass prices", "accept": "beachclubs" },
+    { "slice": "paraphrase", "q": "recent seismic activity near Tokyo", "accept": "earthquake" },
+    { "slice": "paraphrase", "q": "which opening did Kasparov play against Karpov", "accept": "chess" },
+    { "slice": "paraphrase", "q": "peer-reviewed studies on statins and muscle pain", "accept": "pubmed|biomedical|medical (literature|evidence)|clinical trial" },
+    { "slice": "paraphrase", "q": "how many days of annual leave does an employee get in Vienna", "accept": "ris-austria|at-ris" },
+    { "slice": "paraphrase", "q": "what does Islam's holy book say about charity", "accept": "quran" },
+    { "slice": "paraphrase", "q": "is this Russian bank blacklisted by the US Treasury", "accept": "sanction" },
+    { "slice": "paraphrase", "q": "can I protect my brand name and logo in Europe", "accept": "trademark|trade mark" },
+    { "slice": "paraphrase", "q": "home loan interest rates in the United States", "accept": "mortgage" },
+    { "slice": "paraphrase", "q": "which seeds attract cardinals and finches to a feeder", "accept": "\\tbirds|,birds|bird species" },
+    { "slice": "paraphrase", "q": "Miyazaki movies and their characters", "accept": "ghibli" },
+    { "slice": "paraphrase", "q": "where can I sunbathe by a pool in Dubai for an afternoon", "accept": "beachclubs" },
+    { "slice": "paraphrase", "q": "bills before the National Assembly in Seoul, in English", "accept": "korea.*(law|statute)|(law|statute).*korea" },
+    { "slice": "paraphrase", "q": "which sunscreen and lipstick ingredients are banned in Europe", "accept": "cosing|cosmetic.*regul|regul.*cosmetic|cosmetic ingredient" },
+    { "slice": "paraphrase", "q": "rules for sending personal data abroad from Switzerland", "accept": "gdpr|data protection" },
+    { "slice": "paraphrase", "q": "what are programmers discussing on Y Combinator's forum today", "accept": "hacker news|hackernews|hn-mcp" },
+    { "slice": "other-language", "q": "terremotos recientes", "accept": "earthquake" },
+    { "slice": "other-language", "q": "österreichisches Bundesrecht und Gerichtsentscheidungen", "accept": "ris-austria|at-ris" },
+    { "slice": "other-language", "q": "한국 법령 판례", "accept": "korea.*(law|statute)|(law|statute).*korea" },
+    { "slice": "other-language", "q": "آيات القرآن مع التفسير", "accept": "quran" },
+    { "slice": "other-language", "q": "EUの化粧品成分規制", "accept": "cosing|cosmetic.*regul|regul.*cosmetic|cosmetic ingredient" },
+    { "slice": "other-language", "q": "marques déposées en Europe", "accept": "trademark|trade mark" },
+    { "slice": "other-language", "q": "vins italiens et leurs cépages", "accept": "(^|[^a-z])wine" },
+    { "slice": "other-language", "q": "partidas históricas de ajedrez", "accept": "chess" }
+  ]
+}

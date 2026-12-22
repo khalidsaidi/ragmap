@@ -1,7 +1,7 @@
 {
   "name": "@khalidsaidi/ragmap-mcp",
   "version": "2.1.0",
-  "description": "Find a retrieval MCP server that works today. A daily-checked list of remote MCP servers that search a body of knowledge, as a local stdio MCP server or hosted at ragmap.xyz/mcp.",
+  "description": "Find a retrieval MCP server that works today, or ask and get an answer with a quote behind every claim. A daily-checked list of remote MCP servers that search a body of knowledge, as a local stdio MCP server or hosted at ragmap.xyz/mcp.",
   "keywords": [
     "mcp",
     "model-context-protocol",
@@ -36,7 +36,11 @@
   },
   "files": [
     "dist",
+    "!dist/hosted.*",
+    "!dist/oidc.*",
     "data/servers.json",
+    "data/vectors.json",
+    "data/vectors.bin",
     "README.md",
     "LICENSE",
     "server.json"
@@ -46,17 +50,32 @@
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.scripts.json",
     "test": "node --import tsx --test test/*.test.ts",
     "data": "tsx scripts/build-data.ts",
+    "vectors": "tsx scripts/build-vectors.ts",
+    "gates": "tsx scripts/gates.ts",
+    "check-live": "tsx scripts/check-live.ts",
+    "eval-live": "tsx scripts/eval-live.ts",
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.3.0",
     "@modelcontextprotocol/sdk": "^1.26.0",
-    "zod": "^3.23.8"
+    "zod": "^3.25.0"
+  },
+  "peerDependencies": {
+    "@huggingface/transformers": ">=3"
+  },
+  "peerDependenciesMeta": {
+    "@huggingface/transformers": {
+      "optional": true
+    }
   },
   "devDependencies": {
-    "@anthropic-ai/sdk": "^1.3.0",
+    "@huggingface/transformers": "^4.3.2",
     "@types/node": "^25.2.1",
+    "@types/oidc-provider": "~9.15.0",
     "@types/web-push": "^3.6.4",
     "firebase-admin": "^13.10.0",
+    "oidc-provider": "~9.15.1",
     "tsx": "^4.7.0",
     "typescript": "^5.4.0",
     "web-push": "^3.6.7"

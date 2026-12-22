@@ -17,4 +17,10 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ragmap/models
+          key: embed-multilingual-e5-small-q8
+      - name: Gates (retrieval, latency, vectors match the list)
+        run: npm run gates -- --no-age
       - run: npm run build

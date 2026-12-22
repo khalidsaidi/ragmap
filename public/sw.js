@@ -2,7 +2,7 @@
 // Pages are network-first (a fresh deploy always wins); the last good copy of a page is served when
 // the network is down, and the offline page when nothing is saved. Versioned scripts (?v=<hash>) and
 // icons are cache-first. The server list (/servers.json) is network-first with the saved copy as
-// fallback, so search still works offline. /api/ and /mcp are never intercepted.
+// fallback, so search still works offline. /api/, /mcp and the sign-in paths are never intercepted.
 // The site is plain multi-page HTML, so every in-app navigation reaches this worker; no client
 // "keep-page" messages are needed.
 const VERSION = 'v2';
@@ -46,6 +46,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/') || url.pathname === '/mcp') return;
+  // Sign-in and accounts are never cached or answered offline.
+  if (url.pathname === '/ask' || url.pathname === '/account' || /^\/(oauth|connect|\.well-known)\//.test(url.pathname)) return;
 
   if (request.mode === 'navigate') {
     event.respondWith(

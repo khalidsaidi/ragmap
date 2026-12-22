@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect an assistant to RAGMap</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+<header><img src="/icon.png" alt=""><a href="/">RAGMap</a></header>
+<h1>Connect an assistant</h1>
+<p id="status" class="meta">Loading…</p>
+
+<section id="request" hidden>
+  <p class="lead"><strong id="client"></strong> wants to ask questions through your RAGMap account.</p>
+  <p>That is the name the app gave itself. If you allow it, the approval is sent to <strong id="redirect"></strong>.</p>
+  <p>It will be able to call <code>ragmap_ask</code> as you: questions it asks are answered with your Anthropic key, on your Anthropic account, and may search your own sources. It cannot see your key, your sources' credentials or your account page.</p>
+  <p id="signed-out" hidden><button id="sign-in" type="button">Sign in with Google</button></p>
+  <p id="decide" hidden><button id="allow" type="button">Allow</button> <button id="deny" type="button">Don't allow</button></p>
+</section>
+</main>
+<script src="/auth.js"></script>
+<script src="/connect.js"></script>
+</body>
+</html>

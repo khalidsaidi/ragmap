@@ -1,0 +1,43 @@
+name: eval-live
+
+# The two gates that need a real model: citations and end-to-end latency. Runs labelled questions
+# through ragmap_ask against the live third-party servers, on the repository's Anthropic key
+# (two model calls per question). Never runs by itself: start it by hand, or put [eval-live] in a
+# commit message.
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: How many questions
+        default: '10'
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[eval-live]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ragmap/models
+          key: embed-multilingual-e5-small-q8
+      - name: Ask the labelled questions
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          N: ${{ inputs.n || '10' }}
+        run: npm run eval-live -- --n "$N" | tee "$RUNNER_TEMP/eval.txt"
+      - name: Summary
+        if: always()
+        run: |
+          { echo '```'; cat "$RUNNER_TEMP/eval.txt" 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

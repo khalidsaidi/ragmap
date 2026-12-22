@@ -27,9 +27,10 @@
   }
 
   // The same ranking as the MCP server (src/data.ts): rarer words and topic matches count more.
+  var WORD = /[a-z0-9]+|(?:(?![a-z0-9])[\p{L}\p{N}])+/gu;
   function words(text) {
-    return String(text || '').toLowerCase().split(/[^a-z0-9]+/)
-      .filter(function (w) { return w.length > 1 && STOPWORDS.indexOf(w) < 0; });
+    var folded = String(text || '').normalize('NFKD').replace(/\p{M}+/gu, '').toLowerCase();
+    return (folded.match(WORD) || []).filter(function (w) { return (w.length > 1 || w > '\u2e7f') && STOPWORDS.indexOf(w) < 0; });
   }
   function matches(have, w) {
     if (have[w]) return true;

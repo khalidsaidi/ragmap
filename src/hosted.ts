@@ -1,0 +1,130 @@
+// ragmap_ask on the hosted endpoint: a signed-in account's own Anthropic key and own sources, kept
+// encrypted, and the tool that uses them. Signing in is src/oidc.ts.
+import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
+import type { Principal, Source } from './access.js';
+import { ask, ResultCache } from './ask.js';
+import { anthropicModel, type Model } from './model.js';
+import { httpConnect, type Connect } from './remote.js';
+import { parseSources, SourcesError } from './sources.js';
+import type { AskTool } from './tools.js';
+
+// ---------- pointing MCP clients at sign-in ----------
+
+/** What an MCP client reads to learn where to sign in (RFC 9728). */
+export const resourceMetadata = (o: { resource: string; issuer: string }) => ({ resource: o.resource, authorization_servers: [o.issuer], scopes_supported: ['ask'], bearer_methods_supported: ['header'], resource_name: 'RAGMap' });
+export const challenge = (metadataUrl: string) => `Bearer resource_metadata="${metadataUrl}"`;
+
+// ---------- accounts ----------
+
+export type AccountRecord = { key?: string; sources?: string; updatedAt: number };
+export interface AccountStore {
+  get(id: string): Promise<AccountRecord | null>;
+  set(id: string, record: AccountRecord): Promise<void>;
+  delete(id: string): Promise<void>;
+}
+export function memoryStore(): AccountStore & { records: Map<string, AccountRecord> } {
+  const records = new Map<string, AccountRecord>();
+  return { records, get: async (id) => records.get(id) ?? null, set: async (id, r) => void records.set(id, r), delete: async (id) => void records.delete(id) };
+}
+
+export class AccountError extends Error {
+  readonly userFacing = true;
+}
+
+const MAX_SOURCES = 20;
+
+/**
+ * An account's Anthropic key and sources, encrypted before they are stored. Each value is bound to the
+ * account it was saved for, so a stored value copied onto another account does not decrypt.
+ */
+export class Accounts {
+  constructor(private readonly store: AccountStore, private readonly secret: Buffer, private readonly now: () => number = Date.now) {
+    if (secret.length !== 32) throw new Error('the account secret must be 32 bytes');
+  }
+
+  private seal(tenant: string, field: string, text: string): string {
+    const iv = randomBytes(12);
+    const cipher = createCipheriv('aes-256-gcm', this.secret, iv);
+    cipher.setAAD(Buffer.from(`${tenant}\n${field}`));
+    const body = Buffer.concat([cipher.update(text, 'utf8'), cipher.final()]);
+    return Buffer.concat([iv, cipher.getAuthTag(), body]).toString('base64');
+  }
+
+  private open(tenant: string, field: string, sealed: string | undefined): string | null {
+    if (!sealed) return null;
+    try {
+      const raw = Buffer.from(sealed, 'base64');
+      const decipher = createDecipheriv('aes-256-gcm', this.secret, raw.subarray(0, 12));
+      decipher.setAAD(Buffer.from(`${tenant}\n${field}`));
+      decipher.setAuthTag(raw.subarray(12, 28));
+      return Buffer.concat([decipher.update(raw.subarray(28)), decipher.final()]).toString('utf8');
+    } catch {
+      return null;
+    }
+  }
+
+  async key(tenant: string): Promise<string | null> {
+    return this.open(tenant, 'key', (await this.store.get(tenant))?.key);
+  }
+
+  async sources(tenant: string): Promise<Source[]> {
+    const text = this.open(tenant, 'sources', (await this.store.get(tenant))?.sources);
+    return text ? parseSources(text, tenant, null) : [];
+  }
+
+  async setKey(tenant: string, key: string): Promise<void> {
+    if (!/^sk-ant-[A-Za-z0-9_-]{20,300}$/.test(key)) throw new AccountError('That does not look like an Anthropic API key (it starts with sk-ant-).');
+    const record = (await this.store.get(tenant)) ?? { updatedAt: 0 };
+    await this.store.set(tenant, { ...record, key: this.seal(tenant, 'key', key), updatedAt: this.now() });
+  }
+
+  async setSources(tenant: string, text: string): Promise<void> {
+    if (text.length > 50_000) throw new AccountError('The sources are too long.');
+    let parsed: Source[];
+    try {
+      parsed = parseSources(text, tenant, null);
+    } catch (err) {
+      throw new AccountError(err instanceof SourcesError ? err.message : 'The sources could not be read.');
+    }
+    if (parsed.length > MAX_SOURCES) throw new AccountError(`At most ${MAX_SOURCES} sources.`);
+    // The server makes these requests, so they must go out to the public internet, encrypted.
+    const plain = parsed.find((s) => !s.url.startsWith('https://'));
+    if (plain) throw new AccountError(`${plain.name}: the URL must start with https://`);
+    const record = (await this.store.get(tenant)) ?? { updatedAt: 0 };
+    await this.store.set(tenant, { ...record, sources: this.seal(tenant, 'sources', text), updatedAt: this.now() });
+  }
+
+  async removeKey(tenant: string): Promise<void> {
+    const record = await this.store.get(tenant);
+    if (record) await this.store.set(tenant, { sources: record.sources, updatedAt: this.now() });
+  }
+
+  remove(tenant: string): Promise<void> {
+    return this.store.delete(tenant);
+  }
+
+  /** What the account page shows. Never the key, never header values. */
+  async status(tenant: string) {
+    const key = await this.key(tenant);
+    return {
+      hasKey: !!key,
+      keyEnding: key ? key.slice(-4) : null,
+      sources: (await this.sources(tenant)).map((s) => ({ name: s.name, url: s.url, knowledge: s.knowledge, headers: Object.keys(s.headers ?? {}) }))
+    };
+  }
+}
+
+// ---------- the tool ----------
+
+export function hostedAsk(opts: { accounts: Accounts; principal: Principal; cache: ResultCache; accountUrl: string; model?: (apiKey: string) => Model; connect?: Connect }): AskTool {
+  // No source may be on a private network here, the caller's own included: this runs on RAGMap's server.
+  const connect = opts.connect ?? httpConnect();
+  return async (input, catalog, signal) => {
+    const { tenant } = opts.principal;
+    const apiKey = await opts.accounts.key(tenant);
+    if (!apiKey) throw new AccountError(`ragmap_ask runs on your own Anthropic key and this account has none. Add it at ${opts.accountUrl}`);
+    const privateSources = await opts.accounts.sources(tenant);
+    const model = opts.model ? opts.model(apiKey) : anthropicModel({ apiKey });
+    return ask({ ...input, principal: opts.principal, catalog, privateSources, model, connect, cache: opts.cache, signal });
+  };
+}

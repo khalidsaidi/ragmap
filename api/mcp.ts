@@ -1,8 +1,13 @@
-// Hosted MCP endpoint (Vercel): https://ragmap.xyz/mcp, streamable HTTP, stateless, no auth.
+// Hosted MCP endpoint (Vercel), streamable HTTP, stateless.
+//   https://ragmap.xyz/mcp   no sign-in: the three list tools, as always.
+//   https://ragmap.xyz/ask   signed in (when sign-in is configured): the same three plus ragmap_ask, which
+//                            runs on the account's own Anthropic key and may read the account's own sources.
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { randomUUID } from 'node:crypto';
-import { createServer, type ToolCall } from '../dist/tools.js';
+import { createServer, type AskTool, type ToolCall } from '../dist/tools.js';
+
+const SITE = 'https://ragmap.xyz';
 
 // Each tool call becomes one GA4 event: tool name, outcome and result count only, never the arguments.
 const GA = 'https://www.google-analytics.com/mp/collect?measurement_id=G-3XT8QRSQCL&api_secret=';
@@ -48,8 +53,32 @@ export default async function handler(req: IncomingMessage & { body?: unknown },
     res.end(JSON.stringify({ jsonrpc: '2.0', error: { code: -32000, message: 'Use POST. Setup guide: https://ragmap.xyz' }, id: null }));
     return;
   }
+  let ask: AskTool | undefined;
+  if (new URL(req.url ?? '/', SITE).searchParams.get('auth') === 'required') {
+    // Loaded only here, so the public endpoint starts exactly as before.
+    const [{ challenge, hostedAsk }, { hosted }] = await Promise.all([import('../dist/hosted.js'), import('./_hosted.js')]);
+    const h = hosted();
+    res.setHeader('Content-Type', 'application/json');
+    if (!h) {
+      res.statusCode = 404;
+      res.end(JSON.stringify({ jsonrpc: '2.0', error: { code: -32000, message: 'Sign-in is not available. Use https://ragmap.xyz/mcp' }, id: null }));
+      return;
+    }
+    const principal = await h.verify(req.headers.authorization).catch((err) => {
+      console.error('mcp auth', (err as Error).message);
+      return null;
+    });
+    if (!principal) {
+      // The MCP client reads this and starts sign-in.
+      res.statusCode = 401;
+      res.setHeader('WWW-Authenticate', challenge(`${SITE}/.well-known/oauth-protected-resource`));
+      res.end(JSON.stringify({ jsonrpc: '2.0', error: { code: -32001, message: 'Sign in to use https://ragmap.xyz/ask, or use https://ragmap.xyz/mcp without signing in.' }, id: null }));
+      return;
+    }
+    ask = hostedAsk({ accounts: h.accounts, principal: { tenant: principal.tenant }, cache: h.cache, accountUrl: `${SITE}/account` });
+  }
   const calls: ToolCall[] = [];
-  const server = createServer({ onToolCall: (call) => calls.push(call) });
+  const server = createServer({ onToolCall: (call) => calls.push(call), ask });
   const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
   res.on('close', () => {
     void transport.close();

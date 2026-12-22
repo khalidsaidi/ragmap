@@ -8,12 +8,47 @@
     {
       "source": "/mcp",
       "destination": "/api/mcp"
+    },
+    {
+      "source": "/ask",
+      "destination": "/api/mcp?auth=required"
+    },
+    {
+      "source": "/.well-known/oauth-protected-resource",
+      "destination": "/api/oauth-protected-resource"
+    },
+    {
+      "source": "/.well-known/oauth-protected-resource/ask",
+      "destination": "/api/oauth-protected-resource"
+    },
+    {
+      "source": "/.well-known/oauth-authorization-server",
+      "destination": "/api/oidc?p=/.well-known/oauth-authorization-server"
+    },
+    {
+      "source": "/.well-known/openid-configuration",
+      "destination": "/api/oidc?p=/.well-known/openid-configuration"
+    },
+    {
+      "source": "/oauth/:path*",
+      "destination": "/api/oidc?p=/oauth/:path*"
+    },
+    {
+      "source": "/connect/:uid/:action(details|confirm)",
+      "destination": "/api/connect?uid=:uid&action=:action"
+    },
+    {
+      "source": "/connect/:uid",
+      "destination": "/connect.html"
     }
   ],
   "functions": {
     "api/mcp.ts": {
-      "maxDuration": 30,
+      "maxDuration": 60,
       "includeFiles": "data/servers.json"
+    },
+    "api/oidc.ts": {
+      "maxDuration": 30
     }
   },
   "headers": [
