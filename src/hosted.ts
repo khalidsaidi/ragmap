@@ -2,7 +2,7 @@
 // encrypted, and the tool that uses them. Signing in is src/oidc.ts.
 import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
 import type { Principal, Source } from './access.js';
-import { ask, ResultCache } from './ask.js';
+import { ask, ResultCache, type Ranker } from './ask.js';
 import { anthropicModel, type Model } from './model.js';
 import { httpConnect, type Connect } from './remote.js';
 import { parseSources, SourcesError } from './sources.js';
@@ -116,7 +116,7 @@ export class Accounts {
 
 // ---------- the tool ----------
 
-export function hostedAsk(opts: { accounts: Accounts; principal: Principal; cache: ResultCache; accountUrl: string; model?: (apiKey: string) => Model; connect?: Connect }): AskTool {
+export function hostedAsk(opts: { accounts: Accounts; principal: Principal; cache: ResultCache; accountUrl: string; rank?: Ranker; model?: (apiKey: string) => Model; connect?: Connect }): AskTool {
   // No source may be on a private network here, the caller's own included: this runs on RAGMap's server.
   const connect = opts.connect ?? httpConnect();
   return async (input, catalog, signal) => {
@@ -125,6 +125,6 @@ export function hostedAsk(opts: { accounts: Accounts; principal: Principal; cach
     if (!apiKey) throw new AccountError(`ragmap_ask runs on your own Anthropic key and this account has none. Add it at ${opts.accountUrl}`);
     const privateSources = await opts.accounts.sources(tenant);
     const model = opts.model ? opts.model(apiKey) : anthropicModel({ apiKey });
-    return ask({ ...input, principal: opts.principal, catalog, privateSources, model, connect, cache: opts.cache, signal });
+    return ask({ ...input, principal: opts.principal, catalog, privateSources, model, connect, cache: opts.cache, rank: opts.rank, signal });
   };
 }

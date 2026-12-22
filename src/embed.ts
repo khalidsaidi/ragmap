@@ -15,15 +15,26 @@ export interface Embedder {
 
 export const modelCacheDir = () => path.join(process.env.XDG_CACHE_HOME || path.join(os.homedir(), '.cache'), 'ragmap', 'models');
 
-export function localEmbedder(opts: { cacheDir?: string; onLoadError?: (err: unknown) => void } = {}): Embedder {
+export type EmbedderOptions = {
+  /** Where the model files are kept. */
+  cacheDir?: string;
+  /** False: use only model files already in cacheDir, never the network. */
+  remote?: boolean;
+  /** How to load @huggingface/transformers. A server passes a plain import so its bundler ships the package. */
+  load?: () => Promise<unknown>;
+  onLoadError?: (err: unknown) => void;
+};
+
+export function localEmbedder(opts: EmbedderOptions = {}): Embedder {
   let extractor: Promise<((texts: string[], o: object) => Promise<{ data: Float32Array; dims: number[] }>) | null> | undefined;
   function load() {
     return (extractor ??= (async () => {
       try {
         // A variable, so the package is looked up when this runs and not when the code is built.
         const name = '@huggingface/transformers';
-        const lib: any = await import(name);
+        const lib: any = await (opts.load ? opts.load() : import(name));
         lib.env.cacheDir = opts.cacheDir ?? modelCacheDir();
+        if (opts.remote === false) lib.env.allowRemoteModels = false;
         // The first run downloads the model (about 130 MB) from huggingface.co and keeps it.
         return await lib.pipeline('feature-extraction', EMBED_MODEL, { dtype: 'q8' });
       } catch (err) {

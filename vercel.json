@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "npm run build && cp data/servers.json public/servers.json && node scripts/stamp-assets.mjs",
+  "buildCommand": "npm run build && cp data/servers.json public/servers.json && node scripts/stamp-assets.mjs && (node scripts/fetch-model.mjs || echo 'embedding model not fetched: hosted matching falls back to words')",
   "outputDirectory": "public",
   "cleanUrls": true,
   "rewrites": [
@@ -53,7 +53,8 @@
   "functions": {
     "api/mcp.ts": {
       "maxDuration": 60,
-      "includeFiles": "data/servers.json"
+      "includeFiles": "{data/servers.json,data/vectors.json,data/vectors.bin,models/**}",
+      "excludeFiles": "node_modules/onnxruntime-node/bin/napi-v*/{darwin,win32}/**"
     },
     "api/oidc.ts": {
       "maxDuration": 30

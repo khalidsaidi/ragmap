@@ -75,7 +75,7 @@ export default async function handler(req: IncomingMessage & { body?: unknown },
       res.end(JSON.stringify({ jsonrpc: '2.0', error: { code: -32001, message: 'Sign in to use https://ragmap.xyz/ask, or use https://ragmap.xyz/mcp without signing in.' }, id: null }));
       return;
     }
-    ask = hostedAsk({ accounts: h.accounts, principal: { tenant: principal.tenant }, cache: h.cache, accountUrl: `${SITE}/account` });
+    ask = hostedAsk({ accounts: h.accounts, principal: { tenant: principal.tenant }, cache: h.cache, rank: h.rank, accountUrl: `${SITE}/account` });
   }
   const calls: ToolCall[] = [];
   const server = createServer({ onToolCall: (call) => calls.push(call), ask });

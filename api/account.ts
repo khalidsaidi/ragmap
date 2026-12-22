@@ -1,9 +1,9 @@
 // The signed-in account behind https://ragmap.xyz/ask, for the account page. Every call carries the
 // browser's own Firebase sign-in as a bearer token (not an assistant's token: an assistant can ask
 // questions as the account, it cannot read or change the account).
-//   GET    /api/account          {hasKey, keyEnding, sources: [{name, url, knowledge, headers: [names]}]}
+//   GET    /api/account          {hasKey, keyEnding, sources: [{name, url, knowledge, headers: [names]}], assistants: [{id, name, connectedAt}]}
 //   PUT    /api/account          {anthropicKey} and/or {sources: "<the sources JSON text>"}
-//   DELETE /api/account          delete the account; DELETE /api/account?key removes only the Anthropic key
+//   DELETE /api/account          delete the account; ?key removes only the Anthropic key; ?assistant=<id> disconnects one assistant
 // The key and header values are never returned.
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { hosted, signedInAs, SITE } from './_hosted.js';
@@ -21,16 +21,21 @@ export default async function handler(req: IncomingMessage & { body?: unknown },
   const query = new URL(req.url ?? '/', SITE).searchParams;
   const tenant = await signedInAs(/^Bearer\s+(\S+)$/i.exec(req.headers.authorization ?? '')?.[1]);
   if (!tenant) return reply(res, 401, { error: 'sign in first' });
+  const status = async () => ({ ...(await h.accounts.status(tenant)), assistants: await h.assistants(tenant) });
   try {
-    if (req.method === 'GET') return reply(res, 200, await h.accounts.status(tenant));
+    if (req.method === 'GET') return reply(res, 200, await status());
     if (req.method === 'DELETE') {
+      if (query.has('assistant')) {
+        if (!(await h.disconnect(tenant, query.get('assistant') ?? ''))) return reply(res, 404, { error: 'That assistant is not connected to this account.' });
+        return reply(res, 200, await status());
+      }
       if (query.has('key')) await h.accounts.removeKey(tenant);
       else {
         await h.accounts.remove(tenant);
         await h.forget(tenant);
       }
       h.cache.forget(tenant);
-      return reply(res, 200, query.has('key') ? await h.accounts.status(tenant) : { deleted: true });
+      return reply(res, 200, query.has('key') ? await status() : { deleted: true });
     }
     if (req.method !== 'PUT') {
       res.setHeader('Allow', 'GET, PUT, DELETE');
@@ -43,7 +48,7 @@ export default async function handler(req: IncomingMessage & { body?: unknown },
       // Results fetched with the old sources or credentials are not reused.
       h.cache.forget(tenant);
     }
-    return reply(res, 200, await h.accounts.status(tenant));
+    return reply(res, 200, await status());
   } catch (err) {
     if ((err as { userFacing?: boolean }).userFacing) return reply(res, 400, { error: (err as Error).message });
     console.error('account', (err as Error).message);

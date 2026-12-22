@@ -22,9 +22,33 @@
     $('key-remove').hidden = !account.hasKey;
     var list = $('source-list');
     list.textContent = '';
+    showAssistants(account);
     account.sources.forEach(function (s) {
       var li = document.createElement('li');
       li.textContent = s.name + ': ' + s.knowledge + ' (' + s.url + (s.headers.length ? ', headers: ' + s.headers.join(', ') : '') + ')';
+      list.appendChild(li);
+    });
+  }
+  function showAssistants(account) {
+    var list = $('assistant-list');
+    list.textContent = '';
+    if (!account.assistants || !account.assistants.length) {
+      var none = document.createElement('li');
+      none.textContent = 'None.';
+      list.appendChild(none);
+      return;
+    }
+    account.assistants.forEach(function (a) {
+      var li = document.createElement('li');
+      li.textContent = a.name + ', connected ' + new Date(a.connectedAt).toLocaleDateString() + ' ';
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = 'Disconnect';
+      button.addEventListener('click', function () {
+        button.disabled = true;
+        api('DELETE', '?assistant=' + encodeURIComponent(a.id)).then(function (next) { show(next); say(a.name + ' disconnected.'); }).catch(function (err) { button.disabled = false; fail(err); });
+      });
+      li.appendChild(button);
       list.appendChild(li);
     });
   }

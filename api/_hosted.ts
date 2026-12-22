@@ -7,13 +7,16 @@
 //   FIREBASE_WEB_CONFIG  the Firebase web app config (public), JSON: what the sign-in pages load
 // The Firebase project is the one GOOGLE_APPLICATION_CREDENTIALS_JSON belongs to.
 import { createHash } from 'node:crypto';
+import path from 'node:path';
 import { cert, getApps, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { getFirestore, type DocumentSnapshot } from 'firebase-admin/firestore';
 import type Provider from 'oidc-provider';
-import { ResultCache } from '../dist/ask.js';
+import { keywordRanker, ResultCache, type Ranker } from '../dist/ask.js';
+import { localEmbedder } from '../dist/embed.js';
 import { Accounts, type AccountRecord, type AccountStore } from '../dist/hosted.js';
 import { buildProvider, verifyAskToken } from '../dist/oidc.js';
+import { loadVectors, vectorRanker, type VectorIndex } from '../dist/vectors.js';
 
 export const SITE = 'https://ragmap.xyz';
 export const ISSUER = (process.env.OAUTH_ISSUER ?? SITE).replace(/\/$/, '');
@@ -125,11 +128,35 @@ function accountStore(): AccountStore {
   };
 }
 
+// Servers are matched to a question by meaning, with the embedding model shipped in the function
+// (fetched at build time into models/). If it is missing or fails to load, matching falls back to words.
+function ranker(): Ranker {
+  let cached: { at: number; value: Promise<VectorIndex | null> } | null = null;
+  const index = () => {
+    if (!cached || Date.now() - cached.at > 10 * 60 * 1000) cached = { at: Date.now(), value: loadVectors({ bundledDir: new URL('../data/', import.meta.url) }) };
+    return cached.value;
+  };
+  const embedder = localEmbedder({
+    cacheDir: path.join(process.cwd(), 'models'),
+    remote: false,
+    load: () => import('@huggingface/transformers'),
+    onLoadError: (err) => console.error('embedding model', (err as Error).message)
+  });
+  return vectorRanker({ index, embedder, fallback: keywordRanker });
+}
+
+export type Assistant = { id: string; name: string; connectedAt: number };
+
 type Hosted = {
   provider: Provider;
   webConfig: unknown;
   accounts: Accounts;
   cache: ResultCache;
+  rank: Ranker;
+  /** The assistants this account has allowed. */
+  assistants(tenant: string): Promise<Assistant[]>;
+  /** Removes one assistant's access: its grant and every token issued under it. False if it is not this account's. */
+  disconnect(tenant: string, id: string): Promise<boolean>;
   /** The account behind an MCP bearer token, or null. */
   verify(authorization: string | undefined): Promise<{ tenant: string } | null>;
   /** Deleting an account: every assistant connection and session it had. */
@@ -150,6 +177,24 @@ export function hosted(): Hosted | null {
       webConfig: JSON.parse(process.env.FIREBASE_WEB_CONFIG),
       accounts: new Accounts(accountStore(), secret),
       cache: new ResultCache(),
+      rank: ranker(),
+      async assistants(tenant) {
+        const snap = await db().collection('oauth').where('accountId', '==', tenant).where('model', '==', 'Grant').get();
+        const live = snap.docs.map((d) => d.data() as Stored).filter((d) => d.expiresAt === null || d.expiresAt > Date.now());
+        const out = await Promise.all(
+          live.map(async (d): Promise<Assistant> => {
+            const client = await provider.Client.find(String(d.payload.clientId)).catch(() => undefined);
+            return { id: String(d.payload.jti), name: client?.clientName ?? 'An app that gave no name', connectedAt: Number(d.payload.iat ?? 0) * 1000 };
+          })
+        );
+        return out.sort((a, b) => b.connectedAt - a.connectedAt);
+      },
+      async disconnect(tenant, id) {
+        const grant = await provider.Grant.find(id).catch(() => undefined);
+        if (!grant || grant.accountId !== tenant) return false;
+        await sweep('grantId', id);
+        return true;
+      },
       verify: (authorization) => verifyAskToken(provider, o, authorization),
       forget: (tenant) => sweep('accountId', tenant)
     });

@@ -13,3 +13,6 @@ dist/
 # Vercel
 .vercel
 public/servers.json
+
+# Embedding model, fetched at build time
+models/

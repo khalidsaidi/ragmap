@@ -109,7 +109,8 @@ export function anthropicModel(opts: AnthropicModelOptions = {}): Model {
     },
     answer({ question, passages }, signal) {
       const content = `Question: ${question}\n\nPassages, one JSON object per line:\n${passages.map((p) => JSON.stringify(p)).join('\n')}`;
-      return ask(Answer, 'medium', ANSWER_SYSTEM, content, signal);
+      // Low effort: the answer is assembled from quotes, and every quote is checked afterwards.
+      return ask(Answer, 'low', ANSWER_SYSTEM, content, signal);
     }
   };
 }
