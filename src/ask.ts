@@ -30,7 +30,7 @@ export type Limits = {
 
 export const DEFAULT_LIMITS: Limits = {
   maxServers: 4,
-  shortlist: 60,
+  shortlist: 120,
   maxCalls: 6,
   maxToolsPerServer: 12,
   serverTimeoutMs: 8000,

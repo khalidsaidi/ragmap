@@ -43,6 +43,8 @@ for (const q of questions) {
     if (cited) rightServerCited++;
     if (searched) rightServerSearched++;
     console.log(`${r.insufficient ? 'no answer' : 'answered '} ${String(r.timings.totalMs).padStart(6)} ms  claims ${r.claims.length} dropped ${r.unsupportedClaimsDropped}  servers ok ${r.consulted.filter((c) => c.ok).length}/${r.consulted.length} ${searched ? 'right server searched' : 'RIGHT SERVER NOT SEARCHED'}  ${q.q}`);
+    // Why, when there is no answer or the wrong servers were searched.
+    if (r.insufficient || !searched || only.length) console.log(`           ${r.reason ?? 'cited: ' + [...new Set(r.sources.map((s) => s.server))].join(', ')} | ${r.consulted.map((c) => `${c.server} ${c.ok ? `${c.calls ?? 0} call(s)` : 'failed'}${c.error ? ` (${c.error.slice(0, 90)})` : ''}`).join('; ')}`);
   } catch (err) {
     if (err instanceof ModelSetupError) {
       console.error(err.message);
