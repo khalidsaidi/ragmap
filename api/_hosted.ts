@@ -14,7 +14,7 @@ import { getFirestore, type DocumentSnapshot } from 'firebase-admin/firestore';
 import type Provider from 'oidc-provider';
 import { keywordRanker, ResultCache, type Ranker } from '../dist/ask.js';
 import { localEmbedder } from '../dist/embed.js';
-import { Accounts, type AccountRecord, type AccountStore } from '../dist/hosted.js';
+import { Accounts, type AccountRecord, type AccountStore, type Counter } from '../dist/hosted.js';
 import { buildProvider, verifyAskToken } from '../dist/oidc.js';
 import { loadVectors, vectorRanker, type VectorIndex } from '../dist/vectors.js';
 
@@ -146,6 +146,15 @@ function ranker(): Ranker {
 }
 
 export type Assistant = { id: string; name: string; connectedAt: number };
+
+// One small document per key and window in `limits` (server-only). `expiresAt` lets a Firestore TTL policy clear them.
+export const count: Counter = (key, windowStart, windowMs) =>
+  db().runTransaction(async (tx) => {
+    const ref = db().collection('limits').doc(createHash('sha256').update(`${key}@${windowStart}`).digest('hex'));
+    const n = (((await tx.get(ref)).data() as { n?: number } | undefined)?.n ?? 0) + 1;
+    tx.set(ref, { n, expiresAt: new Date(windowStart + 2 * windowMs) });
+    return n;
+  });
 
 type Hosted = {
   provider: Provider;

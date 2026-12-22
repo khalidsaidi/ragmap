@@ -4,7 +4,7 @@ import { z } from 'zod';
 import type { AskResult } from './ask.js';
 import { findServers, getServer, installConfig, loadCatalog, staleness, type Catalog } from './data.js';
 
-export const VERSION = '2.1.0';
+export const VERSION = '3.0.0';
 export const SITE = 'https://ragmap.xyz';
 const bundledPath = new URL('../data/servers.json', import.meta.url);
 const CACHE_MS = 10 * 60 * 1000;

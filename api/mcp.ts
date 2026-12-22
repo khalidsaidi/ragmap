@@ -56,7 +56,7 @@ export default async function handler(req: IncomingMessage & { body?: unknown },
   let ask: AskTool | undefined;
   if (new URL(req.url ?? '/', SITE).searchParams.get('auth') === 'required') {
     // Loaded only here, so the public endpoint starts exactly as before.
-    const [{ challenge, hostedAsk }, { hosted }] = await Promise.all([import('../dist/hosted.js'), import('./_hosted.js')]);
+    const [{ challenge, hostedAsk }, { hosted, count }] = await Promise.all([import('../dist/hosted.js'), import('./_hosted.js')]);
     const h = hosted();
     res.setHeader('Content-Type', 'application/json');
     if (!h) {
@@ -75,7 +75,7 @@ export default async function handler(req: IncomingMessage & { body?: unknown },
       res.end(JSON.stringify({ jsonrpc: '2.0', error: { code: -32001, message: 'Sign in to use https://ragmap.xyz/ask, or use https://ragmap.xyz/mcp without signing in.' }, id: null }));
       return;
     }
-    ask = hostedAsk({ accounts: h.accounts, principal: { tenant: principal.tenant }, cache: h.cache, rank: h.rank, accountUrl: `${SITE}/account` });
+    ask = hostedAsk({ accounts: h.accounts, principal: { tenant: principal.tenant }, cache: h.cache, rank: h.rank, count, accountUrl: `${SITE}/account` });
   }
   const calls: ToolCall[] = [];
   const server = createServer({ onToolCall: (call) => calls.push(call), ask });

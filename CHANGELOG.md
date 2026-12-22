@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v3.0.0 - 2026-12-22
 - npm package: new tool `ragmap_ask`. It picks the servers that know about a question, calls their read-only search tools, and answers with a quote and a named server behind every statement; statements whose quote is not in what a server returned are dropped. Runs on your own Anthropic credentials. The hosted endpoint is unchanged and still has three tools.
 - npm package: your own sources (servers that need a key or are on your network) in `~/.config/ragmap/sources.json`. Every source and passage carries its owner, checked again at each step; credentials go to their own source only.
 - npm package: servers are matched to a question by meaning when `@huggingface/transformers` is installed (optional), by words otherwise. The daily job writes `data/vectors.bin` and `data/vectors.json`.
@@ -9,6 +9,7 @@
 - `ragmap_ask` takes `scope`: `own` searches only your own sources, so the question is sent to no third-party server.
 - Hosted, off until configured: `https://ragmap.xyz/ask` is the same server for a signed-in account, with `ragmap_ask` running on the account's own Anthropic key and sources (stored encrypted). RAGMap is its own OAuth server for this (open client registration, PKCE, a consent page at `/connect/…`), people sign in with Google through Firebase, and there is an account page at `/account`. It turns on when `OIDC_JWKS`, `OIDC_COOKIE_KEYS`, `ACCOUNT_SECRET` and `FIREBASE_WEB_CONFIG` are set. `https://ragmap.xyz/mcp` is unchanged and needs no sign-in.
 - Hosted `/ask` matches servers to a question by meaning, with the embedding model shipped in the function; the account page lists connected assistants, each with Disconnect.
+- Hosted limits: an account may ask 60 questions an hour, and one address may register 20 assistants an hour.
 - Release gates: `npm run gates` (list age, retrieval on labelled questions, ranking latency), run in CI and in the daily job before it commits; `npm run check-live`, run every 6 hours and after each daily update, asks the live site, the GitHub copy and the hosted endpoint for their list.
 - Website: ragmap_find, ragmap_get and ragmap_install registered with WebMCP for in-browser agents, served with Chrome's WebMCP origin-trial token (expires 2027-03-29).
 - Website: Google Analytics (visits, searches without the words) and tool-call counts from the hosted endpoint.

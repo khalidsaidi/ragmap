@@ -88,9 +88,10 @@ export function anthropicModel(opts: AnthropicModelOptions = {}): Model {
       if (err instanceof Anthropic.RateLimitError) throw new ModelSetupError('Your Anthropic rate limit was reached. Try again shortly.');
       if (err instanceof Anthropic.APIUserAbortError) throw err;
       if (err instanceof Anthropic.APIError) throw new ModelError(`Anthropic API error ${err.status ?? ''}: ${err.message}`);
-      // The SDK reports missing credentials as a plain Error before any request is sent. With no key or
-      // token on the client, that is the only thing a non-API error here can mean to the caller.
-      if (client && client.apiKey == null && client.authToken == null && !(err instanceof Anthropic.AnthropicError) && !signal?.aborted) {
+      // The SDK reports missing credentials before any request is sent, as a plain Error or its own base
+      // error depending on the version. With no key or token on the client, that is the only thing a
+      // non-API error here can mean to the caller.
+      if (client && client.apiKey == null && client.authToken == null && !(err instanceof Anthropic.APIError) && !signal?.aborted) {
         throw new ModelSetupError('ragmap_ask runs on your own Anthropic credentials and found none. Run `ant auth login`, or set ANTHROPIC_API_KEY, then ask again.');
       }
       throw err;

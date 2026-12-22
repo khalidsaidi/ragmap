@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ResultCache } from '../src/ask.ts';
 import type { Catalog, Server } from '../src/data.ts';
-import { AccountError, Accounts, challenge, hostedAsk, memoryStore, resourceMetadata } from '../src/hosted.ts';
+import { AccountError, Accounts, ASKS_PER_HOUR, challenge, hostedAsk, LimitError, memoryCounter, memoryStore, overLimit, resourceMetadata } from '../src/hosted.ts';
 import type { Model } from '../src/model.ts';
 import type { Connect } from '../src/remote.ts';
 
@@ -109,4 +109,25 @@ test('hosted ragmap_ask: an account cannot point the server at its own network',
   assert.equal(r.insufficient, true);
   assert.equal(r.consulted.length, 2);
   for (const c of r.consulted) assert.match(c.error!, /internal address/);
+});
+
+test('limits: an account can ask only so many questions an hour, and a counting failure blocks nobody', async () => {
+  const count = memoryCounter();
+  const HOUR = 3600000;
+  const t = 1_800_000_000_000;
+  for (let i = 1; i <= 3; i++) assert.equal(await overLimit(count, 'k', 3, HOUR, t + i), false);
+  assert.equal(await overLimit(count, 'k', 3, HOUR, t + 10), true);
+  assert.equal(await overLimit(count, 'other', 3, HOUR, t + 10), false, 'keys are separate');
+  assert.equal(await overLimit(count, 'k', 3, HOUR, t + HOUR), false, 'a new hour starts again');
+  assert.equal(await overLimit(async () => { throw new Error('database down'); }, 'k', 3, HOUR), false);
+
+  const accounts = new Accounts(memoryStore(), SECRET);
+  await accounts.setKey('alice', KEY);
+  await accounts.setKey('bob', KEY);
+  const catalog: Catalog = { generatedAt: new Date().toISOString(), source: 'test', count: 0, servers: [] };
+  const never: Model = { plan: async () => [], answer: async () => ({ insufficient: true, claims: [] }) };
+  const tool = (tenant: string) => hostedAsk({ accounts, principal: { tenant }, cache: new ResultCache(), accountUrl: 'x', count, model: () => never });
+  for (let i = 0; i < ASKS_PER_HOUR; i++) await tool('alice')({ question: 'anything at all' }, catalog);
+  await assert.rejects(tool('alice')({ question: 'one too many' }, catalog), LimitError);
+  assert.equal((await tool('bob')({ question: 'anything at all' }, catalog)).insufficient, true, 'another account is not affected');
 });

@@ -42,9 +42,11 @@ Tools:
 
 The package reads the latest list from this repo and falls back to the copy it ships with when offline.
 
-### Ask and get an answer (npm package only)
+### Ask and get an answer
 
-The local package has a fourth tool, `ragmap_ask`: it picks the servers that know about your question, searches them, and returns an answer in which every statement carries a quote and the server it came from.
+A fourth tool, `ragmap_ask`, is in the local package and on the hosted endpoint `https://ragmap.xyz/ask`. Hosted: sign in at [ragmap.xyz/account](https://ragmap.xyz/account), save your own Anthropic API key, then connect `https://ragmap.xyz/ask` (`claude mcp add --transport http ragmap-ask https://ragmap.xyz/ask`); your client asks you to allow it once. `https://ragmap.xyz/mcp` stays as it is, with no sign-in.
+
+`ragmap_ask`: it picks the servers that know about your question, searches them, and returns an answer in which every statement carries a quote and the server it came from.
 
 ```json
 { "question": "Which sunscreen ingredients are banned in the EU?" }
@@ -66,7 +68,7 @@ The local package has a fourth tool, `ragmap_ask`: it picks the servers that kno
   npx -y -p @khalidsaidi/ragmap-mcp -p @huggingface/transformers ragmap-mcp
   ```
 
-Your question goes to the third-party servers it picks and, with what they return, to Anthropic under your account. Nothing goes to RAGMap. See [privacy](https://ragmap.xyz/privacy).
+Your question goes to the third-party servers it picks and, with what they return, to Anthropic under your account. With the local package nothing goes to RAGMap. See [privacy](https://ragmap.xyz/privacy).
 
 Release gates: `npm test` (who can read what, quotes, time limits), `npm run gates` (list age, retrieval on `eval/retrieval.json`, ranking latency) and `npm run check-live` (the live site, GitHub copy and hosted endpoint serve a current list).
 

@@ -114,13 +114,47 @@ export class Accounts {
   }
 }
 
+// ---------- limits ----------
+
+/** Counts one use in a fixed window and returns the count so far, this use included. */
+export type Counter = (key: string, windowStart: number, windowMs: number) => Promise<number>;
+
+export function memoryCounter(): Counter {
+  const counts = new Map<string, number>();
+  return async (key, windowStart) => {
+    const k = `${key}@${windowStart}`;
+    counts.set(k, (counts.get(k) ?? 0) + 1);
+    return counts.get(k)!;
+  };
+}
+
+export class LimitError extends Error {
+  readonly userFacing = true;
+}
+
+/** True when `key` has now gone over `max` uses in the current window. If counting fails, nobody is blocked. */
+export async function overLimit(count: Counter, key: string, max: number, windowMs: number, now = Date.now()): Promise<boolean> {
+  try {
+    return (await count(key, Math.floor(now / windowMs) * windowMs, windowMs)) > max;
+  } catch {
+    return false;
+  }
+}
+
+/** Questions one account may ask per hour. Each is at most four short model calls on that account's own key. */
+export const ASKS_PER_HOUR = 60;
+/** Assistants one address may register per hour. */
+export const REGISTRATIONS_PER_HOUR = 20;
+const HOUR = 60 * 60 * 1000;
+
 // ---------- the tool ----------
 
-export function hostedAsk(opts: { accounts: Accounts; principal: Principal; cache: ResultCache; accountUrl: string; rank?: Ranker; model?: (apiKey: string) => Model; connect?: Connect }): AskTool {
+export function hostedAsk(opts: { accounts: Accounts; principal: Principal; cache: ResultCache; accountUrl: string; rank?: Ranker; count?: Counter; model?: (apiKey: string) => Model; connect?: Connect }): AskTool {
   // No source may be on a private network here, the caller's own included: this runs on RAGMap's server.
   const connect = opts.connect ?? httpConnect();
   return async (input, catalog, signal) => {
     const { tenant } = opts.principal;
+    if (opts.count && (await overLimit(opts.count, `ask:${tenant}`, ASKS_PER_HOUR, HOUR))) throw new LimitError(`This account has asked ${ASKS_PER_HOUR} questions in the last hour, which is the limit. Try again later.`);
     const apiKey = await opts.accounts.key(tenant);
     if (!apiKey) throw new AccountError(`ragmap_ask runs on your own Anthropic key and this account has none. Add it at ${opts.accountUrl}`);
     const privateSources = await opts.accounts.sources(tenant);

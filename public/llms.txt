@@ -11,8 +11,9 @@
 ## Use it from an agent
 
 - MCP endpoint: https://ragmap.xyz/mcp (streamable HTTP, no sign-in). Tools: ragmap_find, ragmap_get, ragmap_install, all read-only.
+- MCP endpoint with answers: https://ragmap.xyz/ask (streamable HTTP, OAuth sign-in, account at https://ragmap.xyz/account). Adds ragmap_ask: answers a question from the listed servers with a quote and a named server behind every statement, on the user's own Anthropic API key.
 - WebMCP tools (in-browser agents, Chrome): ragmap_find, ragmap_get, ragmap_install, on https://ragmap.xyz/
 - Claude connector: https://claude.ai/directory/connectors/ragmap
-- npm package: https://www.npmjs.com/package/@khalidsaidi/ragmap-mcp (adds ragmap_ask: an answer with a quote and a named server behind every statement, run locally on your own Anthropic credentials)
+- npm package: https://www.npmjs.com/package/@khalidsaidi/ragmap-mcp (the same four tools run locally; ragmap_ask uses your own Anthropic credentials)
 - Official MCP Registry: io.github.khalidsaidi/ragmap (https://registry.modelcontextprotocol.io/v0/servers?search=io.github.khalidsaidi/ragmap)
 - Source: https://github.com/khalidsaidi/ragmap

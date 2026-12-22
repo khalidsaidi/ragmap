@@ -42,6 +42,15 @@
 </div>
 <p>Tools: <code>ragmap_find</code> (servers that know about what you need), <code>ragmap_get</code> (one server by name), <code>ragmap_install</code> (copy-paste config to connect it). All three only read the list.</p>
 
+<h2 id="ask">Get an answer, not just a list</h2>
+<p><code>ragmap_ask</code> takes a question, picks the servers that know about it, searches them, and answers with a quote and a named server behind every statement. Statements it can't back with a quote are left out, and it says so when the servers have no answer.</p>
+<div class="cards">
+  <div class="card"><h3>Hosted, with your account</h3><p>Sign in at <a href="/account">ragmap.xyz/account</a>, save your own Anthropic API key, then connect <code>https://ragmap.xyz/ask</code> in your AI client. It asks you to allow it once.</p></div>
+  <div class="card"><h3>Claude Code</h3><p><code>claude mcp add --transport http ragmap-ask https://ragmap.xyz/ask</code></p></div>
+  <div class="card"><h3>Your own sources</h3><p>Add MCP servers that need a key on your account page. Only you can search them, and their credentials go to their own address only.</p></div>
+</div>
+<p>Answers are written with your Anthropic key, on your Anthropic account: RAGMap pays for nothing and never shows the key again. Your question is sent to the servers it picks, which are run by third parties. See <a href="/privacy">privacy</a>.</p>
+
 <h2>Where RAGMap is listed</h2>
 <ul>
   <li><a href="https://claude.ai/directory/connectors/ragmap">Claude connector directory</a>: add RAGMap in Claude with one click, no sign-in.</li>
