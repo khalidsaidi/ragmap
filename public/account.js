@@ -18,7 +18,7 @@
     if (!account) return say('Signed out.');
     var user = A.user();
     say('Signed in' + (user && user.email ? ' as ' + user.email : '') + '.');
-    $('key-state').textContent = account.hasKey ? 'Saved: a ' + (NAMES[account.provider] || account.provider) + ' key ending in ' + account.keyEnding + ', model ' + account.model + '.' : 'No key saved yet.';
+    $('key-state').textContent = account.hasKey ? 'Saved: ' + (NAMES[account.provider] || account.provider) + ' key ending in ' + account.keyEnding + ', model ' + account.model + '.' : 'No key saved yet.';
     if (account.hasKey) { $('provider').value = account.provider; $('model').value = account.model || ''; }
     modelHelp();
     $('key-remove').hidden = !account.hasKey;
