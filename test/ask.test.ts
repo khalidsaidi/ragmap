@@ -350,7 +350,9 @@ test('retrieval: the model picks the servers from the shortlist, and only from i
   const limits = { maxServers: 2, shortlist: 10 };
   // By words alone the two Vienna servers come first; the model, reading what each knows, picks the law server.
   const r = await ask(base({ question, catalog, connect: w.connect, model: picking(['org.law/at', 'no.such/server', 'acme/wiki']), principal: { tenant: 'bob' }, privateSources: [acme], limits }));
-  assert.deepEqual(r.consulted.map((c) => c.server), ['org.law/at']);
+  assert.equal(r.sources[0].server, 'org.law/at', 'the model\'s pick is searched and cited first');
+  assert.equal(r.consulted.length, 2, 'the remaining place is filled from the ranking');
+  assert.ok(r.consulted.some((c) => c.server === 'org.law/at'));
   assert.ok(seen[0].includes('org.law/at') && !seen[0].includes('acme/wiki'), 'another tenant\'s source is never in the shortlist');
   assert.ok(!JSON.stringify(r).includes('Acme'));
   // Without a choice, or if choosing fails, the top of the ranking is used.

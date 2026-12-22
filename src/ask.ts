@@ -30,7 +30,7 @@ export type Limits = {
 
 export const DEFAULT_LIMITS: Limits = {
   maxServers: 4,
-  shortlist: 40,
+  shortlist: 60,
   maxCalls: 6,
   maxToolsPerServer: 12,
   serverTimeoutMs: 8000,
@@ -204,8 +204,10 @@ export async function ask(input: AskInput): Promise<AskResult> {
         return [] as string[];
       });
       // Only servers from the shortlist count, whatever names come back.
-      const chosen = pick(names.map((n) => shortlist.find((s) => s.name === n)).filter((s): s is Source => !!s));
-      return chosen.length ? chosen : shortlist.slice(0, limits.maxServers);
+      // The model's picks first, then the top of the ranking to fill the remaining places: one server
+      // alone may be down or return nothing.
+      const chosen = names.map((n) => shortlist.find((s) => s.name === n)).filter((s): s is Source => !!s);
+      return pick([...chosen, ...shortlist]);
     });
     if (!chosen.length && input.scope === 'own') return nothing('none of your own sources matches the question');
     if (!chosen.length) return nothing(input.servers?.length ? 'none of the named servers is in the list or among your own sources' : 'no server in the list matches the question');
