@@ -1,0 +1,10 @@
+rules_version = '2';
+// Everything in this database is read and written by the server only (notification records, accounts,
+// sign-in records). Browsers and apps get nothing, signed in or not.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
