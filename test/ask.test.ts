@@ -330,6 +330,44 @@ test('retrieval: the final prompt stays under the context ceiling whatever was r
   assert.equal(r.passagesLeftOut, 1);
 });
 
+test('retrieval: the model picks the servers from the shortlist, and only from it', async () => {
+  const catalog = catalogOf(listed('jobs/vienna', 'job listings in Vienna, annual leave perks'), listed('events/vienna', 'events in Vienna this annual season'), listed('org.law/at', 'Austrian federal law and court decisions'), listed('org.law/de', 'German federal law'));
+  const acme = own('alice', 'acme/wiki', 'Acme internal wiki about annual leave in Vienna');
+  const reply = (name: string) => () => `Passage from ${name} about annual leave entitlement in Vienna.`;
+  const w = world({ 'jobs/vienna': { reply: reply('jobs') }, 'events/vienna': { reply: reply('events') }, 'org.law/at': { reply: reply('the Austrian law server') }, 'org.law/de': { reply: reply('the German law server') }, 'acme/wiki': { reply: () => ACME_SECRET } });
+  const question = 'how many days of annual leave does an employee get in Vienna under Austrian law';
+  const seen: string[][] = [];
+  const picking = (names: string[] | Error) => {
+    const m = fakeModel();
+    m.model.select = async ({ candidates, max }) => {
+      seen.push(candidates.map((c) => c.server));
+      assert.equal(max, 2);
+      if (names instanceof Error) throw names;
+      return names;
+    };
+    return m.model;
+  };
+  const limits = { maxServers: 2, shortlist: 10 };
+  // By words alone the two Vienna servers come first; the model, reading what each knows, picks the law server.
+  const r = await ask(base({ question, catalog, connect: w.connect, model: picking(['org.law/at', 'no.such/server', 'acme/wiki']), principal: { tenant: 'bob' }, privateSources: [acme], limits }));
+  assert.deepEqual(r.consulted.map((c) => c.server), ['org.law/at']);
+  assert.ok(seen[0].includes('org.law/at') && !seen[0].includes('acme/wiki'), 'another tenant\'s source is never in the shortlist');
+  assert.ok(!JSON.stringify(r).includes('Acme'));
+  // Without a choice, or if choosing fails, the top of the ranking is used.
+  for (const names of [[], ['made/up'], new Error('model unavailable')]) {
+    const fallback = await ask(base({ question, catalog, connect: w.connect, model: picking(names), limits }));
+    assert.equal(fallback.consulted.length, 2);
+    assert.equal(fallback.insufficient, false);
+  }
+  // Naming servers skips the choice.
+  const before = seen.length;
+  await ask(base({ question, catalog, connect: w.connect, model: picking([]), servers: ['org.law/de'], limits }));
+  assert.equal(seen.length, before);
+  // A setup problem (no credentials) is reported, not papered over.
+  const setup = Object.assign(new Error('no credentials'), { userFacing: true });
+  await assert.rejects(ask(base({ question, catalog, connect: w.connect, model: picking(setup), limits })), /no credentials/);
+});
+
 test('latency: one slow or dead server costs its own timeout, not the answer', async () => {
   const catalog = catalogOf(listed('fast/docs', 'policy docs'), listed('dead/docs', 'policy docs'), listed('slow/docs', 'policy docs'));
   const w = world({

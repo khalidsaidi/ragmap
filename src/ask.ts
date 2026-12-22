@@ -12,6 +12,8 @@ export const keywordRanker: Ranker = async (sources, question, limit) => rankKey
 export type Limits = {
   /** Servers searched for one question. */
   maxServers: number;
+  /** Servers the ranking shortlists for the model to choose from, when the model can choose. */
+  shortlist: number;
   /** Tool calls across those servers, per round. */
   maxCalls: number;
   maxToolsPerServer: number;
@@ -28,6 +30,7 @@ export type Limits = {
 
 export const DEFAULT_LIMITS: Limits = {
   maxServers: 4,
+  shortlist: 40,
   maxCalls: 6,
   maxToolsPerServer: 12,
   serverTimeoutMs: 8000,
@@ -182,14 +185,27 @@ export async function ask(input: AskInput): Promise<AskResult> {
   try {
     // 1. Which servers. Only ones this caller may read are ever candidates.
     const inScope = (s: Source) => input.scope === 'own' ? s.tenant !== PUBLIC : input.scope === 'public' ? s.tenant === PUBLIC : true;
+    const pick = (found: Source[], limit = limits.maxServers): Source[] => {
+      const byName = new Map<string, Source>();
+      for (const s of found) if (access.allows(s) && inScope(s) && !byName.has(s.name)) byName.set(s.name, s);
+      return [...byName.values()].slice(0, limit);
+    };
     const chosen = await timed('selectMs', async () => {
       const pool = input.scope && input.scope !== 'all' ? access.sources.filter(inScope) : access.sources;
-      const picked = input.servers?.length
-        ? input.servers.map((name) => access.byName(name)).filter((s): s is Source => !!s)
-        : pool.length ? await (input.rank ?? keywordRanker)(pool, input.question, limits.maxServers, signal) : [];
-      const byName = new Map<string, Source>();
-      for (const s of picked) if (access.allows(s) && inScope(s) && !byName.has(s.name)) byName.set(s.name, s);
-      return [...byName.values()].slice(0, limits.maxServers);
+      if (input.servers?.length) return pick(input.servers.map((name) => access.byName(name)).filter((s): s is Source => !!s));
+      if (!pool.length) return [];
+      const rank = input.rank ?? keywordRanker;
+      if (!input.model.select) return pick(await rank(pool, input.question, limits.maxServers, signal));
+      // Ranking finds the neighbourhood; the model, reading what each server knows, picks within it.
+      const shortlist = pick(await rank(pool, input.question, limits.shortlist, signal), limits.shortlist);
+      if (shortlist.length <= 1) return shortlist;
+      const names = await input.model.select({ question: input.question, candidates: shortlist.map((s) => ({ server: s.name, knowledge: s.knowledge })), max: limits.maxServers }, signal).catch((err) => {
+        if (signal.aborted || (err as { userFacing?: boolean }).userFacing) throw err;
+        return [] as string[];
+      });
+      // Only servers from the shortlist count, whatever names come back.
+      const chosen = pick(names.map((n) => shortlist.find((s) => s.name === n)).filter((s): s is Source => !!s));
+      return chosen.length ? chosen : shortlist.slice(0, limits.maxServers);
     });
     if (!chosen.length && input.scope === 'own') return nothing('none of your own sources matches the question');
     if (!chosen.length) return nothing(input.servers?.length ? 'none of the named servers is in the list or among your own sources' : 'no server in the list matches the question');

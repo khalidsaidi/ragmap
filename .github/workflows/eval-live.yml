@@ -10,6 +10,9 @@ on:
       n:
         description: How many questions
         default: '10'
+      only:
+        description: Only questions containing this text (several separated by |)
+        default: ''
   push:
     branches-ignore: [main]
 
@@ -38,7 +41,10 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           N: ${{ inputs.n || '10' }}
-        run: npm run eval-live -- --n "$N" | tee "$RUNNER_TEMP/eval.txt"
+          ONLY: ${{ inputs.only }}
+        run: |
+          if [ -n "$ONLY" ]; then npm run eval-live -- --only "$ONLY" | tee "$RUNNER_TEMP/eval.txt"
+          else npm run eval-live -- --n "$N" | tee "$RUNNER_TEMP/eval.txt"; fi
       - name: Summary
         if: always()
         run: |
