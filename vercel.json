@@ -39,7 +39,7 @@
     },
     {
       "source": "/connect/:uid",
-      "destination": "/connect.html"
+      "destination": "/connect"
     }
   ],
   "functions": {
