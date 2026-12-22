@@ -1,4 +1,4 @@
-// Sign-in and accounts for the hosted endpoint, built the way LoopRush's are: RAGMap is its own OAuth
+// Sign-in and accounts for the hosted endpoint: RAGMap is its own OAuth
 // server (src/oidc.ts), people sign in with Firebase, everything is stored in Firestore.
 // Off until all of these are set; /mcp needs no sign-in either way:
 //   OIDC_JWKS            the server's private signing keys, a JWKS with one ES256 key

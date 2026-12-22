@@ -1,4 +1,4 @@
-// RAGMap as its own OAuth 2.1 authorization server for MCP clients, the same way LoopRush does it:
+// RAGMap as its own OAuth 2.1 authorization server for MCP clients:
 // oidc-provider (OpenID Certified) with storage, sign-in and the consent page supplied from outside.
 // An assistant asks to connect to https://ragmap.xyz/ask, the person signs in and allows it on
 // /connect/{uid}, and the assistant gets a token that can call ragmap_ask as that account: nothing else.
