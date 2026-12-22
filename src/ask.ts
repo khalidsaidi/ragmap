@@ -298,48 +298,66 @@ export async function ask(input: AskInput): Promise<AskResult> {
     await timed('searchMs', () => search(first));
     signal.throwIfAborted();
 
-    // 4. Optional follow-up. What a passage points to is fetched under the same checks as the first round.
-    if (input.expand && passages.length) {
+    // What a passage points to, or what the first searches missed, fetched under the same checks.
+    let followedUp = false;
+    async function followUp(): Promise<number> {
+      followedUp = true;
+      const before = passages.length;
       const seen = passages.map((p) => ({ id: p.id, server: p.server, excerpt: p.text.slice(0, 1500) }));
       const more = await timed('planMs', () => input.model.plan({ question: input.question, servers: planServers, maxCalls: limits.maxCalls, seen }, signal));
       await timed('searchMs', () => search(more));
       signal.throwIfAborted();
+      return passages.length - before;
     }
 
-    // 5. Build the prompt: only passages this caller may read right now, within the context ceiling.
-    const prompt: Passage[] = [];
-    let used = 0;
-    for (const p of passages) {
-      if (!access.allows(p)) continue;
-      if (used + p.text.length > limits.contextChars) {
-        passagesLeftOut++;
-        continue;
-      }
-      used += p.text.length;
-      prompt.push(p);
-    }
-    if (!prompt.length) return nothing('the servers returned nothing for this question');
+    // 4. Optional follow-up, asked for by the caller.
+    if (input.expand && passages.length) await followUp();
 
-    // 6. Answer, then keep only what the passages back.
-    const draft = await timed('answerMs', () => input.model.answer({ question: input.question, passages: prompt.map((p) => ({ id: p.id, server: p.server, text: p.text })) }, signal));
-    const byId = new Map(prompt.map((p) => [p.id, p]));
-    const numbered = new Map<string, number>();
     const sources: AskResult['sources'] = [];
     const claims: AskResult['claims'] = [];
     let unsupportedClaimsDropped = 0;
-    for (const claim of draft.insufficient ? [] : draft.claims) {
-      const cites: Array<{ source: number; quote: string }> = [];
-      for (const c of claim.citations) {
-        const p = byId.get(c.passage);
-        if (!p || !supported(c.quote, p.text)) continue;
-        if (!numbered.has(p.id)) {
-          numbered.set(p.id, sources.length + 1);
-          sources.push({ n: sources.length + 1, server: p.server, url: p.url, tool: p.tool, retrievedAt: p.retrievedAt, private: p.tenant !== PUBLIC });
+    let draft = { insufficient: true, claims: [] } as Awaited<ReturnType<Model['answer']>>;
+    for (;;) {
+      // 5. Build the prompt: only passages this caller may read right now, within the context ceiling.
+      //    When the prompt is full, the newest passages are kept: they were fetched knowing what was missing.
+      const prompt: Passage[] = [];
+      let used = 0;
+      passagesLeftOut = 0;
+      for (const p of followedUp ? [...passages].reverse() : passages) {
+        if (!access.allows(p)) continue;
+        if (used + p.text.length > limits.contextChars) {
+          passagesLeftOut++;
+          continue;
         }
-        cites.push({ source: numbered.get(p.id)!, quote: c.quote.trim() });
+        used += p.text.length;
+        prompt.push(p);
       }
-      if (cites.length && claim.text.trim()) claims.push({ text: claim.text.trim(), cites });
-      else unsupportedClaimsDropped++;
+      prompt.sort((x, y) => Number(x.id.slice(1)) - Number(y.id.slice(1)));
+      if (!prompt.length) return nothing('the servers returned nothing for this question');
+
+      // 6. Answer, then keep only what the passages back.
+      draft = await timed('answerMs', () => input.model.answer({ question: input.question, passages: prompt.map((p) => ({ id: p.id, server: p.server, text: p.text })) }, signal));
+      const byId = new Map(prompt.map((p) => [p.id, p]));
+      const numbered = new Map<string, number>();
+      for (const claim of draft.insufficient ? [] : draft.claims) {
+        const cites: Array<{ source: number; quote: string }> = [];
+        for (const c of claim.citations) {
+          const p = byId.get(c.passage);
+          if (!p || !supported(c.quote, p.text)) continue;
+          if (!numbered.has(p.id)) {
+            numbered.set(p.id, sources.length + 1);
+            sources.push({ n: sources.length + 1, server: p.server, url: p.url, tool: p.tool, retrievedAt: p.retrievedAt, private: p.tenant !== PUBLIC });
+          }
+          cites.push({ source: numbered.get(p.id)!, quote: c.quote.trim() });
+        }
+        if (cites.length && claim.text.trim()) claims.push({ text: claim.text.trim(), cites });
+        else unsupportedClaimsDropped++;
+      }
+      // 7. Nothing usable from the first searches: try once more, seeing what came back, if there is
+      //    time, and answer again only if that found something new.
+      if (claims.length || followedUp || performance.now() - started > limits.deadlineMs / 2) break;
+      if (!(await followUp())) break;
+      sources.length = 0;
     }
     if (!claims.length) {
       const reason = draft.insufficient ? 'the passages retrieved do not contain the answer' : 'no statement could be backed by a quote from the passages';
