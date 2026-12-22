@@ -24,7 +24,7 @@
 <main>
 <header><img src="/icon.png" alt=""><a href="/">RAGMap</a></header>
 <h1>Ask the knowledge servers. Get an answer you can check.</h1>
-<p class="lead">RAGMap does two things for AI agents. <strong>Find:</strong> a list of 4,000+ remote MCP servers that search a body of knowledge (docs, papers, laws, the web, a product or a topic), checked every day, free, no sign-in. <strong>Ask:</strong> put a question to those servers and get <a href="#ask">an answer with a quote and a named server behind every statement</a>, written with your own Anthropic key.</p>
+<p class="lead">RAGMap does two things for AI agents. <strong>Find:</strong> a list of 4,000+ remote MCP servers that search a body of knowledge (docs, papers, laws, the web, a product or a topic), checked every day, free, no sign-in. <strong>Ask:</strong> put a question to those servers and get <a href="#ask">an answer with a quote and a named server behind every statement</a>, written with a model key of your own (Anthropic, OpenAI, Gemini or OpenRouter).</p>
 <p>How the list is made: Every day it checks the keyless remote servers in the official MCP Registry that describe search or knowledge, and keeps the ones that answer, offer a search tool and really do retrieval.</p>
 
 <h2 id="search">Search the list</h2>
@@ -45,12 +45,16 @@
 
 <h2 id="ask">Get an answer, not just a list</h2>
 <p><code>ragmap_ask</code> takes a question, picks the servers that know about it, searches them, and answers with a quote and a named server behind every statement. Statements it can't back with a quote are left out, and it says so when the servers have no answer.</p>
-<div class="cards">
-  <div class="card"><h3>Hosted, with your account</h3><p>Sign in at <a href="/account">ragmap.xyz/account</a>, save your own Anthropic API key, then connect <code>https://ragmap.xyz/ask</code> in your AI client. It asks you to allow it once.</p></div>
-  <div class="card"><h3>Claude Code</h3><p><code>claude mcp add --transport http ragmap-ask https://ragmap.xyz/ask</code></p></div>
-  <div class="card"><h3>Your own sources</h3><p>Add MCP servers that need a key on your account page. Only you can search them, and their credentials go to their own address only.</p></div>
-</div>
-<p>Answers are written with your Anthropic key, on your Anthropic account: RAGMap pays for nothing and never shows the key again. Your question is sent to the servers it picks, which are run by third parties. See <a href="/privacy">privacy</a>.</p>
+<h3>Set it up, hosted</h3>
+<ol>
+  <li>Open <a href="/account">ragmap.xyz/account</a> and sign in with Google.</li>
+  <li>Get an API key from a model provider you have an account with: <a href="https://console.anthropic.com/settings/keys">Anthropic</a>, <a href="https://platform.openai.com/api-keys">OpenAI</a>, <a href="https://aistudio.google.com/apikey">Google Gemini</a> or <a href="https://openrouter.ai/keys">OpenRouter</a>.</li>
+  <li>On the account page choose that provider, paste the key under "Your model key" and save. It is stored encrypted and never shown again.</li>
+  <li>Connect <code>https://ragmap.xyz/ask</code> in your AI client, for example <code>claude mcp add --transport http ragmap-ask https://ragmap.xyz/ask</code>. It sends you to RAGMap once to allow it.</li>
+</ol>
+<h3>Or run it on your machine</h3>
+<p><code>ANTHROPIC_API_KEY=your-key npx -y @khalidsaidi/ragmap-mcp</code>. For another provider: <code>RAGMAP_PROVIDER=openai OPENAI_API_KEY=your-key RAGMAP_MODEL=model-name npx -y @khalidsaidi/ragmap-mcp</code> (also <code>gemini</code> with <code>GEMINI_API_KEY</code>, <code>openrouter</code> with <code>OPENROUTER_API_KEY</code>). The key stays on your machine.</p>
+<p>Answers are written with your key, on your account with that provider: RAGMap pays for nothing. Your question is sent to the servers it picks, which are run by third parties, and to the model provider you chose. You can also add servers that need a key as your own sources; only you can search them. See <a href="/privacy">privacy</a>.</p>
 
 <h2>Where RAGMap is listed</h2>
 <ul>

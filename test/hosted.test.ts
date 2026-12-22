@@ -26,7 +26,7 @@ test('accounts: keys and sources are stored encrypted and bound to their account
   const [source] = await accounts.sources('alice');
   assert.equal(source.tenant, 'alice');
   assert.equal(source.headers!.Authorization, 'Bearer ${HOME} acme-token', 'the server never fills ${NAME} from its own environment');
-  assert.deepEqual(await accounts.status('alice'), { hasKey: true, keyEnding: 'WXYZ', sources: [{ name: 'acme/wiki', url: 'https://wiki.acme.example/mcp', knowledge: 'Acme wiki: vacation policy', headers: ['Authorization'] }] });
+  assert.deepEqual(await accounts.status('alice'), { hasKey: true, keyEnding: 'WXYZ', provider: 'anthropic', model: 'claude-opus-5-6', sources: [{ name: 'acme/wiki', url: 'https://wiki.acme.example/mcp', knowledge: 'Acme wiki: vacation policy', headers: ['Authorization'] }] });
   assert.ok(!JSON.stringify(await accounts.status('alice')).includes('acme-token'));
 
   // Alice's stored record copied onto Bob's account gives Bob nothing.
@@ -44,7 +44,7 @@ test('accounts: keys and sources are stored encrypted and bound to their account
   assert.equal(await accounts.key('alice'), null);
   assert.equal((await accounts.sources('alice')).length, 1);
   await accounts.remove('alice');
-  assert.deepEqual(await accounts.status('alice'), { hasKey: false, keyEnding: null, sources: [] });
+  assert.deepEqual(await accounts.status('alice'), { hasKey: false, keyEnding: null, provider: null, model: null, sources: [] });
 
   await assert.rejects(accounts.setKey('alice', 'hunter2'), AccountError);
   await assert.rejects(accounts.setSources('alice', '{"sources":[{"name":"x","url":"http://x.example/mcp","knowledge":"k"}]}'), /https/);

@@ -23,13 +23,13 @@ export class ModelError extends Error {}
 
 export const DEFAULT_MODEL = 'claude-opus-5-6';
 
-const Plan = z.object({ calls: z.array(z.object({ server: z.string(), tool: z.string(), arguments_json: z.string() })) });
-const Answer = z.object({
+export const Plan = z.object({ calls: z.array(z.object({ server: z.string(), tool: z.string(), arguments_json: z.string() })) });
+export const Answer = z.object({
   insufficient: z.boolean(),
   claims: z.array(z.object({ text: z.string(), citations: z.array(z.object({ passage: z.string(), quote: z.string() })) }))
 });
 
-const Select = z.object({ servers: z.array(z.string()) });
+export const Select = z.object({ servers: z.array(z.string()) });
 
 const SELECT_SYSTEM = `You choose which knowledge servers to search for a question. You are given a shortlist: each server's name and what it knows about. The shortlist was made by rough similarity, so many entries are near misses: a server about jobs or events in a place is not a source for that place's laws.
 
@@ -92,12 +92,20 @@ export function anthropicModel(opts: AnthropicModelOptions = {}): Model {
       // error depending on the version. With no key or token on the client, that is the only thing a
       // non-API error here can mean to the caller.
       if (client && client.apiKey == null && client.authToken == null && !(err instanceof Anthropic.APIError) && !signal?.aborted) {
-        throw new ModelSetupError('ragmap_ask runs on your own Anthropic credentials and found none. Run `ant auth login`, or set ANTHROPIC_API_KEY, then ask again.');
+        throw new ModelSetupError('ragmap_ask writes its answers with a model key of your own and found none. Set ANTHROPIC_API_KEY (or run `ant auth login`). To use another provider, set RAGMAP_PROVIDER to openai, gemini or openrouter, with its key (OPENAI_API_KEY, GEMINI_API_KEY or OPENROUTER_API_KEY) and RAGMAP_MODEL.');
       }
       throw err;
     }
   }
 
+  return modelFrom(ask);
+}
+
+/** One structured request to a model: these instructions, this input, an answer that fits the schema. */
+export type AskModel = <T>(schema: z.ZodType<T>, effort: 'low' | 'medium', system: string, content: string, signal?: AbortSignal) => Promise<T>;
+
+/** The three steps of ragmap_ask, the same for every provider: only how a request is sent differs. */
+export function modelFrom(ask: AskModel): Model {
   return {
     async select({ question, candidates, max }, signal) {
       const content = `Question: ${question}\n\nChoose at most ${max}.\n\nShortlist, one JSON object per line:\n${candidates.map((c) => JSON.stringify(c)).join('\n')}`;

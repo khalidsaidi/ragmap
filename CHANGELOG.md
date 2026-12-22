@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.1.0 - 2026-12-22
+- `ragmap_ask` runs on your choice of model provider: Anthropic (the default), OpenAI, Google Gemini or OpenRouter. Hosted: choose it on the account page with the key and model name. npm: `RAGMAP_PROVIDER`, the provider's key and `RAGMAP_MODEL`; `OPENAI_BASE_URL` points it at any server that speaks the same API. Confirmed end to end with Anthropic and OpenAI.
+- The home page and account page walk through getting an API key and where to paste it.
+
 ## v3.0.1 - 2026-12-22
 - The package, registry and site descriptions say what RAGMap does now: find a server, or ask and get a sourced answer. The registry entry lists `https://ragmap.xyz/ask` next to `https://ragmap.xyz/mcp`.
 

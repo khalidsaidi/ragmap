@@ -2,8 +2,8 @@
 // browser's own Firebase sign-in as a bearer token (not an assistant's token: an assistant can ask
 // questions as the account, it cannot read or change the account).
 //   GET    /api/account          {hasKey, keyEnding, sources: [{name, url, knowledge, headers: [names]}], assistants: [{id, name, connectedAt}]}
-//   PUT    /api/account          {anthropicKey} and/or {sources: "<the sources JSON text>"}
-//   DELETE /api/account          delete the account; ?key removes only the Anthropic key; ?assistant=<id> disconnects one assistant
+//   PUT    /api/account          {key, provider, model} and/or {sources: "<the sources JSON text>"}
+//   DELETE /api/account          delete the account; ?key removes only the model key; ?assistant=<id> disconnects one assistant
 // The key and header values are never returned.
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { hosted, signedInAs, SITE } from './_hosted.js';
@@ -41,8 +41,9 @@ export default async function handler(req: IncomingMessage & { body?: unknown },
       res.setHeader('Allow', 'GET, PUT, DELETE');
       return reply(res, 405, { error: 'Use GET, PUT or DELETE' });
     }
-    const body = (typeof req.body === 'string' ? JSON.parse(req.body) : req.body) as { anthropicKey?: unknown; sources?: unknown } | null;
-    if (typeof body?.anthropicKey === 'string') await h.accounts.setKey(tenant, body.anthropicKey.trim());
+    const body = (typeof req.body === 'string' ? JSON.parse(req.body) : req.body) as { key?: unknown; provider?: unknown; model?: unknown; anthropicKey?: unknown; sources?: unknown } | null;
+    const key = typeof body?.key === 'string' ? body.key : typeof body?.anthropicKey === 'string' ? body.anthropicKey : null;
+    if (key !== null) await h.accounts.setKey(tenant, key.trim(), typeof body?.provider === 'string' ? body.provider : 'anthropic', typeof body?.model === 'string' ? body.model.trim() : '');
     if (typeof body?.sources === 'string') {
       await h.accounts.setSources(tenant, body.sources);
       // Results fetched with the old sources or credentials are not reused.

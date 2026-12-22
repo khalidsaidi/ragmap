@@ -1,4 +1,4 @@
-// Account page: sign in, then save or remove your Anthropic key and your sources through /api/account.
+// Account page: sign in, then save or remove your model key and your sources through /api/account.
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var A = window.RagmapAuth;
@@ -18,7 +18,9 @@
     if (!account) return say('Signed out.');
     var user = A.user();
     say('Signed in' + (user && user.email ? ' as ' + user.email : '') + '.');
-    $('key-state').textContent = account.hasKey ? 'A key ending in ' + account.keyEnding + ' is saved.' : 'No key saved yet.';
+    $('key-state').textContent = account.hasKey ? 'Saved: a ' + (NAMES[account.provider] || account.provider) + ' key ending in ' + account.keyEnding + ', model ' + account.model + '.' : 'No key saved yet.';
+    if (account.hasKey) { $('provider').value = account.provider; $('model').value = account.model || ''; }
+    modelHelp();
     $('key-remove').hidden = !account.hasKey;
     var list = $('source-list');
     list.textContent = '';
@@ -52,13 +54,21 @@
       list.appendChild(li);
     });
   }
+  var NAMES = { anthropic: 'Anthropic', openai: 'OpenAI', gemini: 'Google Gemini', openrouter: 'OpenRouter' };
+  function modelHelp() {
+    var anthropic = $('provider').value === 'anthropic';
+    $('model').required = !anthropic;
+    $('model').placeholder = anthropic ? 'claude-opus-5-6' : 'the model name, as the provider writes it';
+    $('model-help').textContent = anthropic ? 'Leave empty for claude-opus-5-6.' : 'Required: the exact model name from ' + NAMES[$('provider').value] + ', one that supports structured output' + ($('provider').value === 'openai' ? ' (for example gpt-6.2-sol).' : '.');
+  }
+  $('provider').addEventListener('change', function () { $('model').value = ''; modelHelp(); });
   function load() { return api('GET').then(show); }
 
   $('sign-in').addEventListener('click', function () { A.signIn().then(load).catch(fail); });
   $('sign-out').addEventListener('click', function () { A.signOut().then(function () { show(null); }).catch(fail); });
   $('key-form').addEventListener('submit', function (e) {
     e.preventDefault();
-    api('PUT', '', { anthropicKey: $('key').value }).then(function (a) { $('key').value = ''; show(a); say('Key saved.'); }).catch(fail);
+    api('PUT', '', { key: $('key').value, provider: $('provider').value, model: $('model').value }).then(function (a) { $('key').value = ''; show(a); say('Key saved.'); }).catch(fail);
   });
   $('key-remove').addEventListener('click', function () { api('DELETE', '?key').then(function (a) { show(a); say('Key removed.'); }).catch(fail); });
   $('sources-form').addEventListener('submit', function (e) {

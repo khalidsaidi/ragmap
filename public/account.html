@@ -12,7 +12,7 @@
 <main>
 <header><img src="/icon.png" alt=""><a href="/">RAGMap</a></header>
 <h1>Your account</h1>
-<p class="lead">Only needed for <code>ragmap_ask</code> at <code>https://ragmap.xyz/ask</code>. The list at <code>https://ragmap.xyz/mcp</code> needs no account.</p>
+<p class="lead">Only needed for <code>ragmap_ask</code> at <code>https://ragmap.xyz/ask</code>: sign in, save a model key, then connect that address in your AI client. The list at <code>https://ragmap.xyz/mcp</code> needs no account.</p>
 <p id="status" class="meta">Loading…</p>
 
 <section id="signed-out" hidden>
@@ -20,10 +20,24 @@
 </section>
 
 <section id="signed-in" hidden>
-  <h2>Your Anthropic API key</h2>
-  <p><code>ragmap_ask</code> writes its answers with your key, on your Anthropic account. RAGMap stores it encrypted and never shows it again. <span id="key-state" class="meta"></span></p>
+  <h2>Your model key</h2>
+  <p><code>ragmap_ask</code> writes its answers with a model, using a key of your own, so the cost is on your account with that provider and RAGMap pays for nothing. <span id="key-state" class="meta"></span></p>
+  <ol>
+    <li>Pick the provider you have an account with.</li>
+    <li>Create an API key there: <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Anthropic</a>, <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI</a>, <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google Gemini</a> or <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter</a>. It is a long code the provider shows you once.</li>
+    <li>Paste it below and save. RAGMap stores it encrypted and never shows it again.</li>
+  </ol>
+  <p class="meta">Tested by RAGMap with Anthropic and OpenAI. Google Gemini and OpenRouter use the same interface but have not been confirmed end to end.</p>
   <form id="key-form">
-    <input id="key" type="password" autocomplete="off" placeholder="sk-ant-…" aria-label="Anthropic API key" required>
+    <p><label>Provider
+      <select id="provider">
+        <option value="anthropic">Anthropic</option>
+        <option value="openai">OpenAI</option>
+        <option value="gemini">Google Gemini</option>
+        <option value="openrouter">OpenRouter</option>
+      </select></label></p>
+    <p><label>Model <input id="model" type="text" autocomplete="off" spellcheck="false" aria-describedby="model-help"></label> <span id="model-help" class="meta"></span></p>
+    <p><label>API key <input id="key" type="password" autocomplete="off" required></label></p>
     <button type="submit">Save key</button>
     <button id="key-remove" type="button">Remove key</button>
   </form>

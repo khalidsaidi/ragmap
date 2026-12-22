@@ -22,7 +22,7 @@
 <main>
 <header><img src="/icon.png" alt=""><a href="/">RAGMap</a></header>
 <h1>Privacy</h1>
-<p class="lead">Short version: the list needs no account, and RAGMap never stores or sends what you search for. An account is optional and only for <code>ragmap_ask</code> on the hosted server; it holds your own Anthropic key and sources, encrypted, until you delete it. Google Analytics counts website visits and which MCP tools are called, without the words. If you turn on notifications, your browser's push address (in the iOS app, the app's Apple push token) is stored until you turn them off.</p>
+<p class="lead">Short version: the list needs no account, and RAGMap never stores or sends what you search for. An account is optional and only for <code>ragmap_ask</code> on the hosted server; it holds your own model key and sources, encrypted, until you delete it. Google Analytics counts website visits and which MCP tools are called, without the words. If you turn on notifications, your browser's push address (in the iOS app, the app's Apple push token) is stored until you turn them off.</p>
 
 <h2>Who runs RAGMap</h2>
 <p>RAGMap is an open-source project run by Khalid Saidi. Contact: <a href="mailto:khalidsaidi66@gmail.com">khalidsaidi66@gmail.com</a>, or open an issue at <a href="https://github.com/khalidsaidi/ragmap/issues">github.com/khalidsaidi/ragmap/issues</a>.</p>
@@ -32,11 +32,11 @@
 <p>An account exists only if you choose to use <code>ragmap_ask</code> on the hosted server (<code>ragmap.xyz/ask</code>). You create it by signing in with Google at <a href="/account">ragmap.xyz/account</a>. Then RAGMap holds:</p>
 <ul>
   <li>your sign-in, kept by Google's Firebase Authentication: the email address, name and picture of the Google account you used, and an account id;</li>
-  <li>your Anthropic API key, if you save one, encrypted. It is used only to answer your own questions and is never shown again, to you or anyone;</li>
+  <li>your model API key, if you save one (from Anthropic, OpenAI, Google or OpenRouter, whichever you choose), encrypted, with the provider and model name. It is used only to answer your own questions and is never shown again, to you or anyone;</li>
   <li>your own sources, if you add any: their addresses, descriptions and the credentials you gave for them, encrypted. A source's credentials are sent to that source's own address only;</li>
   <li>a record of each assistant you allowed to use your account, so you can be asked once and so access can be removed.</li>
 </ul>
-<p>When an assistant asks a question through your account, the server sends a search based on it to the servers it picks (up to four: third-party servers from the list under their own privacy terms, and your own sources), and sends the question and what they returned to Anthropic with your key, under your Anthropic account and its terms. RAGMap does not write questions or answers to a database, a file or its logs; what a server returned may be kept in the server's memory for up to ten minutes to answer a repeated question.</p>
+<p>When an assistant asks a question through your account, the server sends a search based on it to the servers it picks (up to four: third-party servers from the list under their own privacy terms, and your own sources), and sends the question and what they returned to the model provider you chose, with your key, under your account with that provider and its terms. RAGMap does not write questions or answers to a database, a file or its logs; what a server returned may be kept in the server's memory for up to ten minutes to answer a repeated question.</p>
 <p>"Delete my account" on the account page deletes your key, your sources and every assistant connection at once. To remove the sign-in record too, write to the address above.</p>
 
 <h2>The MCP server (ragmap.xyz/mcp)</h2>
@@ -48,7 +48,7 @@
 <p>The npm package runs on your own machine. Its list tools download RAGMap's public list from GitHub and send nothing else anywhere. <code>ragmap_ask</code>, which only the npm package has, answers a question, and to do that your machine sends, directly and not through RAGMap:</p>
 <ul>
   <li>a search based on your question to the servers it picks, up to four per question. Servers from the list are run by third parties under their own privacy terms; servers you added yourself receive the credentials you gave for them, and only at their own address;</li>
-  <li>your question and what those servers returned to Anthropic, under your own Anthropic account and its terms, to write the answer. RAGMap has no key in this and pays for nothing;</li>
+  <li>your question and what those servers returned to the model provider you set up (Anthropic by default; OpenAI, Google Gemini or OpenRouter if you choose), under your own account with it and its terms, to write the answer. RAGMap has no key in this and pays for nothing;</li>
   <li>if you installed the optional embedding package, one download of a model file from huggingface.co. Your question is then compared with the list on your machine.</li>
 </ul>
 <p>RAGMap's servers receive none of this. Your own sources and their credentials stay in a file on your machine.</p>
@@ -72,7 +72,7 @@
   <li>Google: Google Analytics (above), Firebase Authentication (sign-in, only if you make an account), Google Cloud Firestore (notification records and account data) and, for Chrome, Firebase Cloud Messaging, which delivers the notifications. Other browsers use their own push service.</li>
   <li>Apple: the Apple Push Notification service delivers notifications to the iOS app. It receives the device token and the notification text.</li>
   <li>GitHub hosts the code and the public server list.</li>
-  <li>Anthropic, only for <code>ragmap_ask</code> and only with your own key: it receives your question and the passages retrieved for it, under your own Anthropic account.</li>
+  <li>The model provider you choose (Anthropic, OpenAI, Google or OpenRouter), only for <code>ragmap_ask</code> and only with your own key: it receives your question and the passages retrieved for it, under your own account with that provider.</li>
 </ul>
 <p>RAGMap does not sell or share data with anyone else.</p>
 

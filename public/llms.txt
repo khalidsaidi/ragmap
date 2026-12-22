@@ -1,6 +1,6 @@
 # RAGMap
 
-> RAGMap does two things for AI agents: it finds the MCP server that knows about a subject, and it answers a question from those servers with a quote and a named server behind every statement (on the user's own Anthropic key). The list: remote MCP servers that search a body of knowledge (docs, papers, laws, the web, a product or a topic). Each listed server is in the official MCP Registry, answered an MCP connection with no API key, has a search tool, and Claude confirmed its main job is free retrieval.
+> RAGMap does two things for AI agents: it finds the MCP server that knows about a subject, and it answers a question from those servers with a quote and a named server behind every statement (on the user's own model key). The list: remote MCP servers that search a body of knowledge (docs, papers, laws, the web, a product or a topic). Each listed server is in the official MCP Registry, answered an MCP connection with no API key, has a search tool, and Claude confirmed its main job is free retrieval.
 
 - [Home: search the list](https://ragmap.xyz/): find an MCP server for a topic and get the config to connect it.
 - [Support](https://ragmap.xyz/support): connect RAGMap, fix an HTTP 406 (send Accept: application/json, text/event-stream), report a listing.
@@ -11,9 +11,9 @@
 ## Use it from an agent
 
 - MCP endpoint: https://ragmap.xyz/mcp (streamable HTTP, no sign-in). Tools: ragmap_find, ragmap_get, ragmap_install, all read-only.
-- MCP endpoint with answers: https://ragmap.xyz/ask (streamable HTTP, OAuth sign-in, account at https://ragmap.xyz/account). Adds ragmap_ask: answers a question from the listed servers with a quote and a named server behind every statement, on the user's own Anthropic API key.
+- MCP endpoint with answers: https://ragmap.xyz/ask (streamable HTTP, OAuth sign-in, account at https://ragmap.xyz/account). Adds ragmap_ask: answers a question from the listed servers with a quote and a named server behind every statement, on the user's own model API key (Anthropic, OpenAI, Google Gemini or OpenRouter).
 - WebMCP tools (in-browser agents, Chrome): ragmap_find, ragmap_get, ragmap_install, on https://ragmap.xyz/
 - Claude connector: https://claude.ai/directory/connectors/ragmap
-- npm package: https://www.npmjs.com/package/@khalidsaidi/ragmap-mcp (the same four tools run locally; ragmap_ask uses your own Anthropic credentials)
+- npm package: https://www.npmjs.com/package/@khalidsaidi/ragmap-mcp (the same four tools run locally; ragmap_ask uses your own model key)
 - Official MCP Registry: io.github.khalidsaidi/ragmap (https://registry.modelcontextprotocol.io/v0/servers?search=io.github.khalidsaidi/ragmap)
 - Source: https://github.com/khalidsaidi/ragmap

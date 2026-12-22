@@ -1,9 +1,10 @@
-// ragmap_ask on the hosted endpoint: a signed-in account's own Anthropic key and own sources, kept
+// ragmap_ask on the hosted endpoint: a signed-in account's own model key and own sources, kept
 // encrypted, and the tool that uses them. Signing in is src/oidc.ts.
 import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
 import type { Principal, Source } from './access.js';
 import { ask, ResultCache, type Ranker } from './ask.js';
-import { anthropicModel, type Model } from './model.js';
+import type { Model } from './model.js';
+import { isProvider, modelFor, PROVIDERS, type Provider } from './providers.js';
 import { httpConnect, type Connect } from './remote.js';
 import { parseSources, SourcesError } from './sources.js';
 import type { AskTool } from './tools.js';
@@ -16,7 +17,7 @@ export const challenge = (metadataUrl: string) => `Bearer resource_metadata="${m
 
 // ---------- accounts ----------
 
-export type AccountRecord = { key?: string; sources?: string; updatedAt: number };
+export type AccountRecord = { key?: string; provider?: string; model?: string; sources?: string; updatedAt: number };
 export interface AccountStore {
   get(id: string): Promise<AccountRecord | null>;
   set(id: string, record: AccountRecord): Promise<void>;
@@ -34,7 +35,7 @@ export class AccountError extends Error {
 const MAX_SOURCES = 20;
 
 /**
- * An account's Anthropic key and sources, encrypted before they are stored. Each value is bound to the
+ * An account's model key and sources, encrypted before they are stored. Each value is bound to the
  * account it was saved for, so a stored value copied onto another account does not decrypt.
  */
 export class Accounts {
@@ -72,10 +73,24 @@ export class Accounts {
     return text ? parseSources(text, tenant, null) : [];
   }
 
-  async setKey(tenant: string, key: string): Promise<void> {
-    if (!/^sk-ant-[A-Za-z0-9_-]{20,300}$/.test(key)) throw new AccountError('That does not look like an Anthropic API key (it starts with sk-ant-).');
+  /** The key with the provider and model it is for, or null when none is saved. */
+  async model(tenant: string): Promise<{ provider: Provider; apiKey: string; model?: string } | null> {
+    const record = await this.store.get(tenant);
+    const apiKey = this.open(tenant, 'key', record?.key);
+    if (!apiKey) return null;
+    return { provider: isProvider(record?.provider) ? record.provider : 'anthropic', apiKey, model: record?.model || undefined };
+  }
+
+  async setKey(tenant: string, key: string, provider: string = 'anthropic', model: string = ''): Promise<void> {
+    if (!isProvider(provider)) throw new AccountError(`Choose one of: ${Object.values(PROVIDERS).map((p) => p.name).join(', ')}.`);
+    const name = PROVIDERS[provider].name;
+    if (provider === 'anthropic' ? !/^sk-ant-[A-Za-z0-9_-]{20,300}$/.test(key) : !/^[\x21-\x7e]{20,400}$/.test(key)) {
+      throw new AccountError(provider === 'anthropic' ? 'That does not look like an Anthropic API key (it starts with sk-ant-).' : `That does not look like a ${name} API key.`);
+    }
+    if (model && !/^[A-Za-z0-9][A-Za-z0-9._:\/-]{1,99}$/.test(model)) throw new AccountError('That does not look like a model name.');
+    if (!model && !PROVIDERS[provider].defaultModel) throw new AccountError(`Say which ${name} model to use.`);
     const record = (await this.store.get(tenant)) ?? { updatedAt: 0 };
-    await this.store.set(tenant, { ...record, key: this.seal(tenant, 'key', key), updatedAt: this.now() });
+    await this.store.set(tenant, { ...record, key: this.seal(tenant, 'key', key), provider, model: model || undefined, updatedAt: this.now() });
   }
 
   async setSources(tenant: string, text: string): Promise<void> {
@@ -105,10 +120,12 @@ export class Accounts {
 
   /** What the account page shows. Never the key, never header values. */
   async status(tenant: string) {
-    const key = await this.key(tenant);
+    const saved = await this.model(tenant);
     return {
-      hasKey: !!key,
-      keyEnding: key ? key.slice(-4) : null,
+      hasKey: !!saved,
+      keyEnding: saved ? saved.apiKey.slice(-4) : null,
+      provider: saved ? saved.provider : null,
+      model: saved ? saved.model ?? PROVIDERS[saved.provider].defaultModel : null,
       sources: (await this.sources(tenant)).map((s) => ({ name: s.name, url: s.url, knowledge: s.knowledge, headers: Object.keys(s.headers ?? {}) }))
     };
   }
@@ -155,10 +172,10 @@ export function hostedAsk(opts: { accounts: Accounts; principal: Principal; cach
   return async (input, catalog, signal) => {
     const { tenant } = opts.principal;
     if (opts.count && (await overLimit(opts.count, `ask:${tenant}`, ASKS_PER_HOUR, HOUR))) throw new LimitError(`This account has asked ${ASKS_PER_HOUR} questions in the last hour, which is the limit. Try again later.`);
-    const apiKey = await opts.accounts.key(tenant);
-    if (!apiKey) throw new AccountError(`ragmap_ask runs on your own Anthropic key and this account has none. Add it at ${opts.accountUrl}`);
+    const saved = await opts.accounts.model(tenant);
+    if (!saved) throw new AccountError(`ragmap_ask writes its answers with your own model key and this account has none. Add it at ${opts.accountUrl}`);
     const privateSources = await opts.accounts.sources(tenant);
-    const model = opts.model ? opts.model(apiKey) : anthropicModel({ apiKey });
+    const model = opts.model ? opts.model(saved.apiKey) : modelFor(saved);
     return ask({ ...input, principal: opts.principal, catalog, privateSources, model, connect, cache: opts.cache, rank: opts.rank, signal });
   };
 }
