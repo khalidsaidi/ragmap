@@ -47,7 +47,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/') || url.pathname === '/mcp') return;
   // Sign-in and accounts are never cached or answered offline.
-  if (url.pathname === '/ask' || url.pathname === '/account' || /^\/(oauth|connect|\.well-known)\//.test(url.pathname)) return;
+  if (url.pathname === '/ask' || url.pathname === '/account' || /^\/(oauth|connect|\.well-known|__)\//.test(url.pathname)) return;
 
   if (request.mode === 'navigate') {
     event.respondWith(

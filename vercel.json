@@ -40,6 +40,14 @@
     {
       "source": "/connect/:uid",
       "destination": "/connect"
+    },
+    {
+      "source": "/__/auth/:path*",
+      "destination": "https://ragmap-app-261204.firebaseapp.com/__/auth/:path*"
+    },
+    {
+      "source": "/__/firebase/:path*",
+      "destination": "https://ragmap-app-261204.firebaseapp.com/__/firebase/:path*"
     }
   ],
   "functions": {

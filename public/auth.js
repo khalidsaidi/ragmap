@@ -28,8 +28,9 @@
   window.RagmapAuth = {
     ready: ready,
     user: function () { return auth && auth.currentUser; },
-    // Must be called from a click, or the browser blocks the window.
-    signIn: function () { return auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(function (r) { return r.user; }); },
+    // Leaves for Google and comes back to this same page, signed in. The sign-in handler is served on
+    // this site's own domain (vercel.json), so this works where pop-ups and third-party storage don't.
+    signIn: function () { return auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider()).then(function () { return new Promise(function () {}); }); },
     signOut: function () { return auth.signOut(); },
     idToken: function () { return auth.currentUser ? auth.currentUser.getIdToken(true) : Promise.resolve(null); }
   };
