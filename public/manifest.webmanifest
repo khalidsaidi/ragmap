@@ -2,7 +2,7 @@
   "id": "/",
   "name": "RAGMap: find a knowledge MCP server",
   "short_name": "RAGMap",
-  "description": "A daily-checked list of remote MCP servers that search docs, papers, laws and the web, with no API key.",
+  "description": "Find the MCP server that knows, or ask and get an answer with a quote behind every statement. A daily-checked list of servers that search docs, papers, laws and the web.",
   "start_url": "/?source=app",
   "scope": "/",
   "display": "standalone",

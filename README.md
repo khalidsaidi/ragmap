@@ -1,6 +1,8 @@
 # RAGMap
 
-Find a retrieval MCP server that works today.
+Find the knowledge server that knows, or ask and get an answer you can check.
+
+RAGMap does two things for AI agents. **Find:** a daily-checked list of remote MCP servers that search a body of knowledge, free, no sign-in. **Ask:** put a question to those servers and get an answer with a quote and a named server behind every statement, written with your own Anthropic key.
 
 RAGMap is a list of remote MCP servers that search a body of knowledge: the web, documentation, papers, laws, a domain. Every day it takes the [official MCP Registry](https://registry.modelcontextprotocol.io), connects to each candidate server with no API key, lists its tools, and keeps only the ones that answer and really do retrieval.
 
