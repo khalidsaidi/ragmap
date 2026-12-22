@@ -1,5 +1,8 @@
 # Changelog
 
+## v3.0.1 - 2026-12-22
+- The package, registry and site descriptions say what RAGMap does now: find a server, or ask and get a sourced answer. The registry entry lists `https://ragmap.xyz/ask` next to `https://ragmap.xyz/mcp`.
+
 ## v3.0.0 - 2026-12-22
 - npm package: new tool `ragmap_ask`. It picks the servers that know about a question, calls their read-only search tools, and answers with a quote and a named server behind every statement; statements whose quote is not in what a server returned are dropped. Runs on your own Anthropic credentials. The hosted endpoint is unchanged and still has three tools.
 - npm package: your own sources (servers that need a key or are on your network) in `~/.config/ragmap/sources.json`. Every source and passage carries its owner, checked again at each step; credentials go to their own source only.
