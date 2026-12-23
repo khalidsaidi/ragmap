@@ -23,6 +23,7 @@
   <div class="panel" id="ask-panel">
   <h2>Ask a question</h2>
   <form id="ask-form">
+    <p id="asking-only" hidden><span>Asking only <strong id="asking-name"></strong></span> <button type="button" id="asking-clear">Ask all servers</button></p>
     <p><label for="question">Your question</label><input id="question" type="text" autocomplete="off" required minlength="3" maxlength="2000" placeholder="Which sunscreen ingredients are banned in the EU?"></p>
     <p class="actions"><button type="submit" id="ask-button">Ask</button> <span id="ask-state" class="meta" role="status"></span></p>
   </form>

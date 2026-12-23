@@ -96,7 +96,8 @@
 (() => {
   const q = document.getElementById('q'), meta = document.getElementById('meta'), out = document.getElementById('results');
   let servers = [], checked = '';
-  const words = (s) => s.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 1);
+  // The same words as the MCP server's search: accents folded, other scripts kept.
+  const words = (s) => (String(s).normalize('NFKD').replace(/\p{M}+/gu, '').toLowerCase().match(/[a-z0-9]+|(?:(?![a-z0-9])[\p{L}\p{N}])+/gu) ?? []).filter((w) => w.length > 1 || w > '\u2e7f');
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   function score(s, query) {
     const fields = [[s.topics.join(' '), 3], [s.knowledge, 2], [`${s.name} ${s.title ?? ''} ${s.description ?? ''}`, 1]].map(([t, w]) => [words(t), w]);
@@ -120,15 +121,27 @@
       : query.length
         ? `${list.length} of ${servers.length} servers match. Checked ${checked}.`
         : `${servers.length} servers, checked ${checked}. Showing the first 50.`;
-    out.innerHTML = list.slice(0, 50).map((s) => `<div class="result">
-      <div class="name">${esc(s.title || s.name)}</div>
-      <div class="knows">${esc(s.knowledge)}</div>
-      <div>${s.topics.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
-      <div class="url">${esc(s.name)} · ${esc(s.url)}${onlyNew ? ` · listed ${esc(s.added)}` : ''}</div></div>`).join('');
+    out.innerHTML = list.slice(0, 50).map((s) => `<article class="result">
+      <h3 class="knows">${esc(s.knowledge)}</h3>
+      <p class="from">${esc(s.title || s.name)}${onlyNew ? `, listed ${esc(s.added)}` : ''}</p>
+      <p class="tags">${s.topics.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</p>
+      <p class="actions">
+        <a class="btn small primary" href="/account?server=${encodeURIComponent(s.name)}">Ask it a question</a>
+        <button type="button" class="small" data-copy="claude mcp add --transport http ${esc(s.name.split('/').pop().replace(/[^a-zA-Z0-9_.-]/g, '_'))} ${esc(s.url)}" data-done="Command copied. Paste it in your terminal.">Connect in Claude Code</button>
+        <button type="button" class="small" data-copy="${esc(s.url)}" data-done="Address copied. Add it as a connector or MCP server in your AI client.">Copy its address</button>
+        <span class="meta copied" role="status"></span>
+      </p></article>`).join('');
   }
   fetch('/servers.json').then((r) => r.json()).then((d) => {
     servers = d.servers; checked = d.generatedAt.slice(0, 10); render();
   }).catch(() => { meta.textContent = 'Could not load the list. It is also on GitHub: github.com/khalidsaidi/ragmap'; });
+  // The copy buttons on each result.
+  out.addEventListener('click', (e) => {
+    const button = e.target.closest('button[data-copy]');
+    if (!button) return;
+    const note = button.parentElement.querySelector('.copied');
+    navigator.clipboard.writeText(button.dataset.copy).then(() => { note.textContent = button.dataset.done; }, () => { note.textContent = button.dataset.copy; });
+  });
   let timer;
   q.addEventListener('input', () => {
     render();

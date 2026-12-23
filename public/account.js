@@ -136,6 +136,11 @@
       (a.unsupportedClaimsDropped ? ' ' + a.unsupportedClaimsDropped + ' statement' + (a.unsupportedClaimsDropped === 1 ? ' was' : 's were') + ' left out for lack of a matching quote.' : '');
     $('ask-answer').hidden = false;
   }
+  // Arriving from "Ask it a question" on a search result: ask that one server.
+  var only = new URLSearchParams(location.search).get('server');
+  function showOnly() { $('asking-only').hidden = !only; $('asking-name').textContent = only || ''; }
+  showOnly();
+  $('asking-clear').addEventListener('click', function () { only = null; history.replaceState(null, '', '/account'); showOnly(); });
   $('ask-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var button = $('ask-button');
@@ -143,7 +148,7 @@
     $('ask-answer').hidden = true;
     $('ask-state').textContent = 'Searching the servers and writing the answer. This takes about 20 seconds.';
     A.idToken().then(function (token) {
-      return fetch('/api/ask', { method: 'POST', headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' }, body: JSON.stringify({ question: $('question').value }) });
+      return fetch('/api/ask', { method: 'POST', headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' }, body: JSON.stringify(only ? { question: $('question').value, servers: [only] } : { question: $('question').value }) });
     }).then(function (r) {
       return r.json().then(function (data) { if (!r.ok) throw new Error(data.error || ('RAGMap answered ' + r.status)); return data; });
     }).then(function (a) { $('ask-state').textContent = ''; showAnswer(a); })

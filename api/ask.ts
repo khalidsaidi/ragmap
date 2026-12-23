@@ -1,4 +1,4 @@
-// POST /api/ask {question, scope?}: ask a question from the account page and get the answer to show.
+// POST /api/ask {question, scope?, servers?}: ask a question from the account page and get the answer to show.
 // The same ragmap_ask an assistant calls through /ask, for a person in a browser. The caller is the
 // signed-in account (the browser's own sign-in), the model key and sources are that account's, and the
 // hourly limit is shared with the account's assistants.
@@ -22,14 +22,15 @@ export default async function handler(req: IncomingMessage & { body?: unknown },
   }
   const tenant = await signedInAs(/^Bearer\s+(\S+)$/i.exec(req.headers.authorization ?? '')?.[1]);
   if (!tenant) return reply(401, { error: 'Sign in first.' });
-  const body = (typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body ?? {}) as { question?: unknown; scope?: unknown };
+  const body = (typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body ?? {}) as { question?: unknown; scope?: unknown; servers?: unknown };
   const question = typeof body.question === 'string' ? body.question.trim() : '';
   if (question.length < 3 || question.length > 2000) return reply(400, { error: 'Type a question, up to 2,000 characters.' });
   const scope = body.scope === 'own' || body.scope === 'public' ? body.scope : undefined;
   try {
     const ask = hostedAsk({ accounts: h.accounts, principal: { tenant }, cache: h.cache, rank: h.rank, count, accountUrl: `${SITE}/account` });
     const list = await catalog();
-    const answer = await ask({ question, scope }, list);
+    const servers = Array.isArray(body.servers) ? body.servers.filter((x): x is string => typeof x === 'string' && x.length <= 200).slice(0, 8) : undefined;
+    const answer = await ask({ question, scope, servers: servers?.length ? servers : undefined }, list);
     // For a person reading: what each cited server is, in words, next to its registry name.
     const about = new Map(list.servers.map((x) => [x.name, x.knowledge]));
     return reply(200, { ...answer, sources: answer.sources.map((x) => ({ ...x, knowledge: x.private ? null : about.get(x.server) ?? null })) });
