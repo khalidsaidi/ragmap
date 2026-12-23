@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '17 6 * * *'
   workflow_dispatch:
+    inputs:
+      notify:
+        description: Send the "new servers" notification (no for a test run)
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -51,6 +56,7 @@ jobs:
           git diff --cached --quiet || git commit -m "data: daily check $(date -u +%F)"
           git push
       - name: Notify subscribers about new servers
+        if: github.event_name != 'workflow_dispatch' || inputs.notify
         env:
           PUSH_NOTIFY_SECRET: ${{ secrets.PUSH_NOTIFY_SECRET }}
         run: |
