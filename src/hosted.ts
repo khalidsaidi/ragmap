@@ -142,7 +142,7 @@ export class Accounts {
     const current = await this.model(tenant);
     if (!record || !current) throw new AccountError('Save a key first.');
     const target = provider && isProvider(provider) ? provider : current.provider;
-    if (!keys[target]) throw new AccountError(`Add a ${PROVIDERS[target].name} key to use its models.`);
+    if (!keys[target]) throw new AccountError(`Add a key from ${PROVIDERS[target].name} to use its models.`);
     if (!/^[A-Za-z0-9][A-Za-z0-9._:\/-]{1,99}$/.test(model)) throw new AccountError('That does not look like a model name.');
     await this.store.set(tenant, { ...record, provider: target, model, picked: { ...record.picked, [target]: model }, updatedAt: this.now() });
   }

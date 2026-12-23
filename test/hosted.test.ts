@@ -209,7 +209,7 @@ test('accounts: one key per provider, and any of their models can be chosen', as
   assert.deepEqual(await accounts.model('alice'), { provider: 'openai', apiKey: openai, model: 'gpt-b' });
   await accounts.setModel('alice', 'claude-opus-5-6', 'anthropic');
   assert.equal((await accounts.model('alice'))!.apiKey, KEY);
-  await assert.rejects(accounts.setModel('alice', 'some-model', 'openrouter'), /Add a OpenRouter key/);
+  await assert.rejects(accounts.setModel('alice', 'some-model', 'openrouter'), /Add a key from OpenRouter/);
   // Remove the key in use: another saved key takes over, with the model last chosen for it.
   await accounts.removeKey('alice');
   const after = await accounts.status('alice');

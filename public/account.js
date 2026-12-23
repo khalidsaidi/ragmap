@@ -91,6 +91,7 @@
     });
   }
   var NAMES = { anthropic: 'Anthropic', openai: 'OpenAI', gemini: 'Google Gemini', openrouter: 'OpenRouter' };
+  var AN = { anthropic: 'an Anthropic', openai: 'an OpenAI', gemini: 'a Google Gemini', openrouter: 'an OpenRouter' };
   var MODELS_OF = { anthropic: 'Claude models', openai: 'GPT models', gemini: 'Gemini models', openrouter: 'Models from many providers' };
   var KEY_PAGES = { anthropic: 'https://console.anthropic.com/settings/keys', openai: 'https://platform.openai.com/api-keys', gemini: 'https://aistudio.google.com/apikey', openrouter: 'https://openrouter.ai/keys' };
   function fillModels(groups, account) {
@@ -114,7 +115,7 @@
     missing.forEach(function (p) {
       var group = document.createElement('optgroup');
       group.label = NAMES[p];
-      var o = document.createElement('option'); o.value = 'add|' + p; o.textContent = MODELS_OF[p] + ': add a ' + NAMES[p] + ' key to choose';
+      var o = document.createElement('option'); o.value = 'add|' + p; o.textContent = MODELS_OF[p] + ': add ' + AN[p] + ' key to choose';
       group.appendChild(o);
       pick.appendChild(group);
     });
@@ -144,7 +145,7 @@
       $('key-label').textContent = 'Paste your ' + NAMES[parts[1]] + ' key to use ' + MODELS_OF[parts[1]];
       $('key').placeholder = 'Your ' + NAMES[parts[1]] + ' API key';
       $('key-progress').textContent = '';
-      var link = $('key-get'); link.hidden = false; link.querySelector('a').href = KEY_PAGES[parts[1]]; link.querySelector('a').textContent = 'Create a ' + NAMES[parts[1]] + ' key';
+      var link = $('key-get'); link.hidden = false; link.querySelector('a').href = KEY_PAGES[parts[1]]; link.querySelector('a').textContent = 'Create ' + AN[parts[1]] + ' key';
       $('key').focus();
       return;
     }
