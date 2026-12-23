@@ -22,12 +22,24 @@
 </head>
 <body>
 <main>
-<header><img src="/icon.png" alt=""><a href="/">RAGMap</a></header>
-<h1>Ask the knowledge servers. Get an answer you can check.</h1>
-<p class="lead">RAGMap does two things for AI agents. <strong>Find:</strong> a list of 4,000+ remote MCP servers that search a body of knowledge (docs, papers, laws, the web, a product or a topic), checked every day, free, no sign-in. <strong>Ask:</strong> put a question to those servers and get <a href="#ask">an answer with a quote and a named server behind every statement</a>, written with a model key of your own (Anthropic, OpenAI, Gemini or OpenRouter).</p>
-<p>How the list is made: Every day it checks the keyless remote servers in the official MCP Registry that describe search or knowledge, and keeps the ones that answer, offer a search tool and really do retrieval.</p>
+<header><img src="/icon.png" alt=""><a href="/">RAGMap</a><nav><a href="#search">Find a server</a><a href="#ask">Get answers</a><a href="/account">Your account</a></nav></header>
+<h1>Ask the knowledge servers.<br>Get an answer you can check.</h1>
+<p class="lead">RAGMap sends a question to the knowledge servers that cover it and returns an answer where every statement carries a quote and the server it came from.</p>
 
-<h2 id="search">Search the list</h2>
+<figure class="answer" aria-label="An example answer">
+  <p class="question">Which earthquakes of magnitude 6 or more happened in the last week?</p>
+  <p class="reply"><mark>One earthquake of magnitude 6 or more is listed for the week: a magnitude 7.1 east of Hokkaido, Japan, on 18 December 2026, at a depth of about 80 km</mark><sup>1</sup>.</p>
+  <ol class="sources">
+    <li><span class="n">1</span><span class="server">io.github.cyanheads/earthquake-mcp-server</span><q>M 7.1 - East of Hokkaido, Japan … Magnitude: 7.1 (mww) | Depth: 79.744 km</q></li>
+  </ol>
+  <figcaption>From a real answer on 22 December 2026, cut to its first statement. A statement with no matching quote is left out, and RAGMap says so when the servers have no answer.</figcaption>
+</figure>
+
+<p class="actions"><a class="btn primary" href="#ask">Set up answers</a> <a class="btn" href="#search">Search 4,000+ servers</a></p>
+
+<h2 id="search">Find the server that knows</h2>
+<p>A list of 4,000+ remote MCP servers that search a body of knowledge: docs, papers, laws, the web, a product or a topic. Checked every day, free, no sign-in.</p>
+<p class="meta">How the list is made: every day RAGMap checks the keyless remote servers in the official MCP Registry that describe search or knowledge, and keeps the ones that answer, offer a search tool and really do retrieval.</p>
 <input type="search" id="q" placeholder="What do you need to know about? e.g. EU regulation, PubMed, Kubernetes docs" autocomplete="off">
 <p class="views"><a href="/" id="view-all">All servers</a> · <a href="/?view=new" id="view-new">New servers</a></p>
 <label class="notify" id="notify" hidden><input type="checkbox"> Notify me when new servers are listed<span class="meta"></span></label>

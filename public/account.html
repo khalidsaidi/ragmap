@@ -10,16 +10,17 @@
 </head>
 <body>
 <main>
-<header><img src="/icon.png" alt=""><a href="/">RAGMap</a></header>
+<header><img src="/icon.png" alt=""><a href="/">RAGMap</a><nav><a href="/#ask">How it works</a><a href="/support">Support</a></nav></header>
 <h1>Your account</h1>
 <p class="lead">Only needed for <code>ragmap_ask</code> at <code>https://ragmap.xyz/ask</code>: sign in, save a model key, then connect that address in your AI client. The list at <code>https://ragmap.xyz/mcp</code> needs no account.</p>
 <p id="status" class="meta">Loading…</p>
 
 <section id="signed-out" hidden>
-  <p><button id="sign-in" type="button">Sign in with Google</button></p>
+  <p><button id="sign-in" type="button" class="primary">Sign in with Google</button></p>
 </section>
 
 <section id="signed-in" hidden>
+  <div class="panel">
   <h2>Your model key</h2>
   <p><code>ragmap_ask</code> writes its answers with a model, using a key of your own, so the cost is on your account with that provider and RAGMap pays for nothing. <span id="key-state" class="meta"></span></p>
   <ol>
@@ -38,24 +39,30 @@
       </select></label></p>
     <p><label>Model <input id="model" type="text" autocomplete="off" spellcheck="false" aria-describedby="model-help"></label> <span id="model-help" class="meta"></span></p>
     <p><label>API key <input id="key" type="password" autocomplete="off" required></label></p>
-    <button type="submit">Save key</button>
-    <button id="key-remove" type="button">Remove key</button>
+    <p class="actions"><button type="submit">Save key</button> <button id="key-remove" type="button">Remove key</button></p>
   </form>
 
+  </div>
+  <div class="panel">
   <h2>Your own sources</h2>
   <p>MCP servers only you may search, such as ones that need a key. They must be reachable at an <code>https://</code> address on the internet. Header values are stored encrypted and sent to that source's own address only. Saving replaces the whole list, so include the header values each time.</p>
   <form id="sources-form">
     <textarea id="sources" rows="10" spellcheck="false" aria-label="Sources, as JSON">{ "sources": [] }</textarea>
-    <button type="submit">Save sources</button>
+    <p class="actions"><button type="submit">Save sources</button></p>
   </form>
   <ul id="source-list"></ul>
 
+  </div>
+  <div class="panel">
   <h2>Connected assistants</h2>
   <p>Assistants you allowed to ask questions through this account. Disconnecting one stops it at once; the others keep working.</p>
   <ul id="assistant-list"></ul>
 
+  </div>
+  <div class="panel quiet">
   <h2>Leave</h2>
-  <p><button id="sign-out" type="button">Sign out</button> <button id="delete" type="button">Delete my account and everything stored for it</button></p>
+  <p class="actions"><button id="sign-out" type="button">Sign out</button> <button id="delete" type="button" class="danger">Delete my account and everything stored for it</button></p>
+  </div>
 </section>
 </main>
 <script src="/auth.js"></script>
