@@ -26,7 +26,7 @@ test('accounts: keys and sources are stored encrypted and bound to their account
   const [source] = await accounts.sources('alice');
   assert.equal(source.tenant, 'alice');
   assert.equal(source.headers!.Authorization, 'Bearer ${HOME} acme-token', 'the server never fills ${NAME} from its own environment');
-  assert.deepEqual(await accounts.status('alice'), { hasKey: true, keyEnding: 'WXYZ', provider: 'anthropic', model: 'claude-opus-5-6', sources: [{ name: 'acme/wiki', url: 'https://wiki.acme.example/mcp', knowledge: 'Acme wiki: vacation policy', headers: ['Authorization'] }] });
+  assert.deepEqual(await accounts.status('alice'), { hasKey: true, keyEnding: 'WXYZ', provider: 'anthropic', model: 'claude-opus-5-6', keys: [{ provider: 'anthropic', name: 'Anthropic', ending: 'WXYZ' }], sources: [{ name: 'acme/wiki', url: 'https://wiki.acme.example/mcp', knowledge: 'Acme wiki: vacation policy', headers: ['Authorization'] }] });
   assert.ok(!JSON.stringify(await accounts.status('alice')).includes('acme-token'));
 
   // Alice's stored record copied onto Bob's account gives Bob nothing.
@@ -36,7 +36,7 @@ test('accounts: keys and sources are stored encrypted and bound to their account
   // Nor does a record read with another server secret, or a key stored in the sources slot.
   assert.equal(await new Accounts(store, Buffer.alloc(32, 8)).key('alice'), null);
   const r = store.records.get('alice')!;
-  store.records.set('alice', { ...r, sources: r.key });
+  store.records.set('alice', { ...r, sources: r.keys!.anthropic });
   assert.deepEqual(await accounts.sources('alice'), []);
   store.records.set('alice', r);
 
@@ -44,7 +44,7 @@ test('accounts: keys and sources are stored encrypted and bound to their account
   assert.equal(await accounts.key('alice'), null);
   assert.equal((await accounts.sources('alice')).length, 1);
   await accounts.remove('alice');
-  assert.deepEqual(await accounts.status('alice'), { hasKey: false, keyEnding: null, provider: null, model: null, sources: [] });
+  assert.deepEqual(await accounts.status('alice'), { hasKey: false, keyEnding: null, provider: null, model: null, keys: [], sources: [] });
 
   await assert.rejects(accounts.setKey('alice', 'hunter2'), AccountError);
   await assert.rejects(accounts.setSources('alice', '{"sources":[{"name":"x","url":"http://x.example/mcp","knowledge":"k"}]}'), /https/);
@@ -183,4 +183,49 @@ test('adding a source takes only its address: the name and what it knows are wor
   await assert.rejects(discoverSource({ url: 'https://x.example/mcp' }, { connect: server({}, []) }), /no tools/);
   assert.deepEqual(Accounts.keyHeader('abc'), { Authorization: 'Bearer abc' });
   assert.deepEqual(Accounts.keyHeader('abc', 'X-API-Key'), { 'X-API-Key': 'abc' });
+});
+
+test('accounts: one key per provider, and any of their models can be chosen', async () => {
+  const store = memoryStore();
+  const accounts = new Accounts(store, SECRET);
+  const openai = 'sk-proj-' + 'b'.repeat(40) + 'OPEN';
+  const gemini = 'AIza' + 'c'.repeat(31) + 'GEMI';
+  // An account saved before several keys were possible keeps working, and its key joins the others.
+  const old = new Accounts(store, SECRET);
+  await old.setKey('alice', KEY);
+  const sealedOld = store.records.get('alice')!.keys!.anthropic;
+  assert.ok(sealedOld);
+  await accounts.setKey('alice', openai, 'openai', 'gpt-a');
+  await accounts.setKey('alice', gemini, 'gemini', 'gemini-a');
+  const st = await accounts.status('alice');
+  assert.deepEqual(st.keys.map((k) => [k.provider, k.ending]).sort(), [['anthropic', 'WXYZ'], ['gemini', 'GEMI'], ['openai', 'OPEN']]);
+  assert.deepEqual([st.provider, st.model], ['gemini', 'gemini-a'], 'the key just saved is the one in use');
+  // Every model of every saved key, in one list.
+  const fake = (async (url: string) => new Response(JSON.stringify({ data: /anthropic/.test(String(url)) ? [{ id: 'claude-opus-5-6' }] : /googleapis/.test(String(url)) ? [{ id: 'models/gemini-3.8-flash' }] : [{ id: 'gpt-a', created: 2 }, { id: 'gpt-b', created: 1 }], has_more: false }), { headers: { 'content-type': 'application/json' } })) as typeof fetch;
+  const groups = await accounts.models('alice', fake);
+  assert.deepEqual(groups.map((g) => [g.name, g.models]).sort(), [['Anthropic', ['claude-opus-5-6']], ['Google Gemini', ['gemini-3.8-flash']], ['OpenAI', ['gpt-a', 'gpt-b']]]);
+  // Switch to a model of another provider: its key is used.
+  await accounts.setModel('alice', 'gpt-b', 'openai');
+  assert.deepEqual(await accounts.model('alice'), { provider: 'openai', apiKey: openai, model: 'gpt-b' });
+  await accounts.setModel('alice', 'claude-opus-5-6', 'anthropic');
+  assert.equal((await accounts.model('alice'))!.apiKey, KEY);
+  await assert.rejects(accounts.setModel('alice', 'some-model', 'openrouter'), /Add a OpenRouter key/);
+  // Remove the key in use: another saved key takes over, with the model last chosen for it.
+  await accounts.removeKey('alice');
+  const after = await accounts.status('alice');
+  assert.deepEqual(after.keys.map((k) => k.provider).sort(), ['gemini', 'openai']);
+  assert.ok(after.hasKey && after.provider !== 'anthropic');
+  await accounts.removeKey('alice', 'openai');
+  assert.deepEqual([(await accounts.status('alice')).provider, (await accounts.status('alice')).model], ['gemini', 'gemini-a']);
+  await accounts.removeKey('alice', 'gemini');
+  assert.equal((await accounts.status('alice')).hasKey, false);
+  // A record written the old way (one key, no map) is still read.
+  const legacy = memoryStore();
+  const writer = new Accounts(legacy, SECRET);
+  await writer.setKey('bob', KEY);
+  const rec = legacy.records.get('bob')!;
+  legacy.records.set('bob', { key: (writer as any).seal('bob', 'key', KEY), provider: 'anthropic', updatedAt: rec.updatedAt });
+  assert.deepEqual(await writer.model('bob'), { provider: 'anthropic', apiKey: KEY, model: undefined });
+  await writer.setKey('bob', openai, 'openai', 'gpt-a');
+  assert.deepEqual((await writer.status('bob')).keys.map((k) => k.provider).sort(), ['anthropic', 'openai']);
 });

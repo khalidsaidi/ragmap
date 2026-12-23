@@ -114,7 +114,7 @@ test('accounts: a key is saved with its provider and model', async () => {
   assert.deepEqual(await accounts.model('alice'), { provider: 'anthropic', apiKey: anthropic, model: undefined });
   assert.equal((await accounts.status('alice')).model, 'claude-opus-5-6');
   await accounts.setKey('alice', 'sk-proj-' + 'b'.repeat(40) + 'ABCD', 'openai', 'some-model');
-  assert.deepEqual(await accounts.status('alice'), { hasKey: true, keyEnding: 'ABCD', provider: 'openai', model: 'some-model', sources: [] });
+  assert.deepEqual(await accounts.status('alice'), { hasKey: true, keyEnding: 'ABCD', provider: 'openai', model: 'some-model', keys: [{ provider: 'anthropic', name: 'Anthropic', ending: 'WXYZ' }, { provider: 'openai', name: 'OpenAI', ending: 'ABCD' }], sources: [] });
   await assert.rejects(accounts.setKey('alice', 'sk-proj-' + 'b'.repeat(40), 'openai'), /which OpenAI model/);
   await assert.rejects(accounts.setKey('alice', 'sk-proj-' + 'b'.repeat(40), 'mistral', 'm'), /Choose one of/);
   await assert.rejects(accounts.setKey('alice', 'short', 'gemini', 'm'), /Google Gemini API key/);
@@ -122,8 +122,9 @@ test('accounts: a key is saved with its provider and model', async () => {
   await assert.rejects(accounts.setKey('alice', anthropic, 'anthropic', 'bad model name!'), /model name/);
   await assert.rejects(accounts.setKey('alice', 'sk-proj-' + 'b'.repeat(40), 'anthropic'), /sk-ant-/);
   await accounts.removeKey('alice');
+  await accounts.removeKey('alice');
   assert.equal(await accounts.model('alice'), null);
-  assert.deepEqual(await accounts.status('alice'), { hasKey: false, keyEnding: null, provider: null, model: null, sources: [] });
+  assert.deepEqual(await accounts.status('alice'), { hasKey: false, keyEnding: null, provider: null, model: null, keys: [], sources: [] });
 });
 
 test('a pasted key is enough: the provider is read from it, it is checked, and a model is picked', async () => {
@@ -166,7 +167,7 @@ test('a pasted key is enough: the provider is read from it, it is checked, and a
   // Anthropic keeps its default; nothing is saved when the key is refused or its provider can't be told.
   const ant = 'sk-ant-api03-' + 'a'.repeat(40) + 'WXYZ';
   await accounts.saveKey('bob', ant, { fetch: api(200, [{ id: 'claude-opus-5-6' }]) });
-  assert.deepEqual(await accounts.status('bob'), { hasKey: true, keyEnding: 'WXYZ', provider: 'anthropic', model: 'claude-opus-5-6', sources: [] });
+  assert.deepEqual(await accounts.status('bob'), { hasKey: true, keyEnding: 'WXYZ', provider: 'anthropic', model: 'claude-opus-5-6', keys: [{ provider: 'anthropic', name: 'Anthropic', ending: 'WXYZ' }], sources: [] });
   await assert.rejects(accounts.saveKey('carol', key, { fetch: api(401, []) }), /refused that key/);
   await assert.rejects(accounts.saveKey('carol', 'mystery-key-' + 'z'.repeat(30)), /could not tell which provider/);
   assert.equal(await accounts.model('carol'), null);

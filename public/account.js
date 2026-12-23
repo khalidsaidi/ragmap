@@ -21,12 +21,18 @@
     if (!account) return say('Signed out.');
     var user = A.user();
     say('Signed in' + (user && user.email ? ' as ' + user.email : '') + '.');
-    $('key-state').textContent = account.hasKey ? 'Ready: ' + (NAMES[account.provider] || account.provider) + ' key ending in ' + account.keyEnding + ', using ' + account.model + '.' : '';
+    $('key-state').textContent = account.hasKey ? 'Ready: answers are written by ' + account.model + ' (' + (NAMES[account.provider] || account.provider) + ').' : '';
     $('key-state').hidden = !account.hasKey;
-    $('key-entry').hidden = account.hasKey;
-    $('key-actions').hidden = !account.hasKey;
     $('key-change').hidden = !account.hasKey;
-    if (account.hasKey) fillModels(account.models || [account.model], account.model);
+    $('key-why').hidden = account.hasKey;
+    $('key-label').textContent = account.hasKey ? 'Add a key from another provider' : 'Paste your API key';
+    $('key').placeholder = account.hasKey ? 'Paste it to choose from that provider\'s models too' : 'From Anthropic, OpenAI, Google Gemini or OpenRouter';
+    if (account.hasKey) {
+      showKeys(account);
+      fillModels([{ provider: account.provider, name: NAMES[account.provider] || account.provider, models: [account.model] }], account);
+      // Then the full list: every model of every key saved.
+      api('GET', '?models').then(function (r) { fillModels(r.groups, account); }).catch(function () {});
+    }
     showAssistants(account);
     var list = $('source-list');
     list.textContent = '';
@@ -85,26 +91,44 @@
     });
   }
   var NAMES = { anthropic: 'Anthropic', openai: 'OpenAI', gemini: 'Google Gemini', openrouter: 'OpenRouter' };
-  function fillModels(models, current) {
+  function fillModels(groups, account) {
     var pick = $('model-pick');
     pick.textContent = '';
-    (models.indexOf(current) < 0 ? [current].concat(models) : models).forEach(function (m) {
-      var o = document.createElement('option'); o.value = m; o.textContent = m; o.selected = m === current;
-      pick.appendChild(o);
+    var listed = false;
+    groups.forEach(function (g) {
+      var group = document.createElement('optgroup');
+      group.label = g.name;
+      var models = g.provider === account.provider && g.models.indexOf(account.model) < 0 ? [account.model].concat(g.models) : g.models;
+      models.forEach(function (m) {
+        var o = document.createElement('option'); o.value = g.provider + '|' + m; o.textContent = m;
+        o.selected = g.provider === account.provider && m === account.model;
+        listed = listed || o.selected;
+        group.appendChild(o);
+      });
+      pick.appendChild(group);
     });
-    pick.dataset.full = models.length > 1 ? 'yes' : '';
+    var missing = ['anthropic', 'openai', 'gemini', 'openrouter'].filter(function (p) { return !(account.keys || []).some(function (k) { return k.provider === p; }); });
+    $('model-note').textContent = missing.length ? 'These are the models your saved key' + ((account.keys || []).length > 1 ? 's' : '') + ' can use. To choose from ' + missing.map(function (p) { return NAMES[p]; }).join(', ').replace(/, ([^,]*)$/, ' or $1') + ' models too, add a key from them below.' : '';
   }
-  // The full list of models is fetched the first time the list is opened.
-  $('model-pick').addEventListener('focus', function () {
-    var pick = $('model-pick');
-    if (pick.dataset.full) return;
-    pick.dataset.full = 'yes';
-    api('GET', '?models').then(function (r) { fillModels(r.models, pick.value); }).catch(function () { pick.dataset.full = ''; });
-  });
+  function showKeys(account) {
+    var list = $('key-list');
+    list.textContent = '';
+    (account.keys || []).forEach(function (k) {
+      var li = document.createElement('li');
+      var text = document.createElement('span'); text.textContent = k.name + ' key ending in ' + k.ending + (k.provider === account.provider ? ' (in use)' : '');
+      var remove = document.createElement('button'); remove.type = 'button'; remove.textContent = 'Remove';
+      remove.addEventListener('click', function () {
+        remove.disabled = true;
+        api('DELETE', '?key=' + encodeURIComponent(k.provider)).then(function (a) { show(a); say(k.name + ' key removed.'); }).catch(function (err) { remove.disabled = false; fail(err); });
+      });
+      li.appendChild(text); li.appendChild(remove);
+      list.appendChild(li);
+    });
+  }
   $('model-pick').addEventListener('change', function () {
-    api('PUT', '', { model: $('model-pick').value }).then(function (a) { a.models = [].map.call($('model-pick').options, function (o) { return o.value; }); show(a); say('Now using ' + a.model + '.'); }).catch(fail);
+    var parts = $('model-pick').value.split('|');
+    api('PUT', '', { provider: parts[0], model: parts.slice(1).join('|') }).then(function (a) { show(a); say('Answers are now written by ' + a.model + '.'); }).catch(fail);
   });
-  $('key-replace').addEventListener('click', function () { $('key-entry').hidden = false; $('key').focus(); });
   function load() { return api('GET').then(show); }
 
   $('sign-in').addEventListener('click', function () { A.signIn().then(load).catch(fail); });
@@ -115,7 +139,7 @@
     button.disabled = true;
     $('key-progress').textContent = 'Checking the key and choosing a model…';
     api('PUT', '', chosenProvider ? { key: $('key').value, provider: chosenProvider } : { key: $('key').value })
-      .then(function (a) { $('key').value = ''; chosenProvider = null; $('provider-pick').hidden = true; $('key-progress').textContent = ''; show(a); say('Key saved. You can ask now.'); $('question').focus(); })
+      .then(function (a) { $('key').value = ''; chosenProvider = null; $('provider-pick').hidden = true; $('key-progress').textContent = ''; show(a); say((NAMES[a.provider] || 'Key') + ' key saved. Answers are now written by ' + a.model + '.'); })
       .catch(function (err) {
         var message = err && err.message ? err.message : 'That did not work. Try again.';
         // The key's own shape did not say whose it is: ask, with buttons.
@@ -131,7 +155,6 @@
     chosenProvider = b.dataset.provider;
     saveKey();
   });
-  $('key-remove').addEventListener('click', function () { api('DELETE', '?key').then(function (a) { show(a); say('Key removed.'); }).catch(fail); });
   $('source-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var button = $('source-add');

@@ -43,15 +43,17 @@
   </div>
 
   <div class="panel" id="key-panel">
-  <h2>Your model key</h2>
+  <h2>The AI model that writes your answers</h2>
   <p id="key-state" class="saved"></p>
   <div id="key-change" hidden>
-    <p><label for="model-pick">Model</label><select id="model-pick"></select></p>
+    <p><label for="model-pick">Model</label><select id="model-pick"></select> <span class="meta" id="model-note"></span></p>
+    <h3>Your keys</h3>
+    <ul id="key-list"></ul>
   </div>
   <div id="key-entry">
-    <p>Answers are written by an AI model, on a key of your own, so the cost is on your account with that provider and RAGMap pays for nothing.</p>
+    <p id="key-why">Answers are written by an AI model, on a key of your own, so the cost is on your account with that provider and RAGMap pays for nothing.</p>
     <form id="key-form">
-      <p><label for="key">Paste your API key</label><input id="key" type="password" autocomplete="off" required placeholder="From Anthropic, OpenAI, Google Gemini or OpenRouter"></p>
+      <p><label for="key" id="key-label">Paste your API key</label><input id="key" type="password" autocomplete="off" required placeholder="From Anthropic, OpenAI, Google Gemini or OpenRouter"></p>
       <p class="chips" id="provider-pick" hidden><span class="meta">Which provider is it from?</span>
         <button type="button" class="chip" data-provider="anthropic">Anthropic</button>
         <button type="button" class="chip" data-provider="openai">OpenAI</button>
@@ -60,9 +62,8 @@
       </p>
       <p class="actions"><button type="submit" id="key-save">Save key</button> <span id="key-progress" class="meta" role="status"></span></p>
     </form>
-    <p class="meta">No key yet? Create one at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Anthropic</a>, <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI</a>, <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google Gemini</a> or <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter</a>, then paste it here. RAGMap works out which one it is, checks it, and picks a model. It is stored encrypted and never shown again.</p>
+    <p class="meta">Create a key at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Anthropic</a> (Claude), <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI</a> (GPT), <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google</a> (Gemini) or <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter</a> (many providers with one key), then paste it here. RAGMap works out which one it is, checks it, and picks a model. Keys are stored encrypted and never shown again.</p>
   </div>
-  <p class="actions" id="key-actions" hidden><button type="button" id="key-replace">Use a different key</button> <button id="key-remove" type="button">Remove key</button></p>
   </div>
   <div class="panel">
   <h2>Services that need a key</h2>

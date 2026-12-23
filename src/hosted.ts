@@ -17,7 +17,11 @@ export const challenge = (metadataUrl: string) => `Bearer resource_metadata="${m
 
 // ---------- accounts ----------
 
-export type AccountRecord = { key?: string; provider?: string; model?: string; sources?: string; updatedAt: number };
+/**
+ * `keys` holds one sealed key per provider; `provider` and `model` say which one answers questions now.
+ * `key` is the single key of an account saved before several were possible: it belongs to `provider`.
+ */
+export type AccountRecord = { key?: string; keys?: Record<string, string>; picked?: Record<string, string>; provider?: string; model?: string; sources?: string; updatedAt: number };
 export interface AccountStore {
   get(id: string): Promise<AccountRecord | null>;
   set(id: string, record: AccountRecord): Promise<void>;
@@ -64,8 +68,21 @@ export class Accounts {
     }
   }
 
+  /** Every key the account has saved, by provider. */
+  private keysOf(tenant: string, record: AccountRecord | null): Partial<Record<Provider, string>> {
+    const out: Partial<Record<Provider, string>> = {};
+    const legacy = this.open(tenant, 'key', record?.key);
+    if (legacy) out[isProvider(record?.provider) ? record.provider : 'anthropic'] = legacy;
+    for (const [provider, sealed] of Object.entries(record?.keys ?? {})) {
+      const key = isProvider(provider) ? this.open(tenant, `key:${provider}`, sealed) : null;
+      if (key && isProvider(provider)) out[provider] = key;
+    }
+    return out;
+  }
+
+  /** The key that answers questions now. */
   async key(tenant: string): Promise<string | null> {
-    return this.open(tenant, 'key', (await this.store.get(tenant))?.key);
+    return (await this.model(tenant))?.apiKey ?? null;
   }
 
   async sources(tenant: string): Promise<Source[]> {
@@ -73,17 +90,20 @@ export class Accounts {
     return text ? parseSources(text, tenant, null) : [];
   }
 
-  /** The key with the provider and model it is for, or null when none is saved. */
+  /** The key, provider and model that answer questions now, or null when no key is saved. */
   async model(tenant: string): Promise<{ provider: Provider; apiKey: string; model?: string } | null> {
     const record = await this.store.get(tenant);
-    const apiKey = this.open(tenant, 'key', record?.key);
-    if (!apiKey) return null;
-    return { provider: isProvider(record?.provider) ? record.provider : 'anthropic', apiKey, model: record?.model || undefined };
+    const keys = this.keysOf(tenant, record);
+    const provider = isProvider(record?.provider) && keys[record.provider] ? record.provider : (Object.keys(keys)[0] as Provider | undefined);
+    if (!provider) return null;
+    const model = provider === record?.provider ? record?.model : record?.picked?.[provider];
+    return { provider, apiKey: keys[provider]!, model: model || undefined };
   }
 
   /**
    * Saves a key given nothing but the key: works out whose it is from how it starts, checks it with
-   * that provider, and picks a model. Returns the models the key can use, for a "change model" list.
+   * that provider, and picks a model. An account keeps one key per provider; the one just saved
+   * becomes the one in use. Returns the models the key can use.
    */
   async saveKey(tenant: string, key: string, opts: { provider?: string; model?: string; fetch?: typeof fetch } = {}): Promise<string[]> {
     const provider = opts.provider && isProvider(opts.provider) ? opts.provider : detectProvider(key);
@@ -100,22 +120,31 @@ export class Accounts {
     return models;
   }
 
-  /** The models the saved key can use. */
-  async models(tenant: string, fetchFn?: typeof fetch): Promise<string[]> {
-    const saved = await this.model(tenant);
-    if (!saved) return [];
-    try {
-      return await listModels(saved.provider, saved.apiKey, fetchFn);
-    } catch (err) {
-      throw new AccountError((err as Error).message);
-    }
+  /** Every model the account can use, grouped by the provider whose key gives it. A provider that can't be reached is left out. */
+  async models(tenant: string, fetchFn?: typeof fetch): Promise<Array<{ provider: Provider; name: string; models: string[] }>> {
+    const keys = this.keysOf(tenant, await this.store.get(tenant));
+    const groups = await Promise.all(
+      (Object.keys(keys) as Provider[]).map(async (provider) => {
+        try {
+          return { provider, name: PROVIDERS[provider].name, models: (await listModels(provider, keys[provider]!, fetchFn)).slice(0, 60) };
+        } catch {
+          return null;
+        }
+      })
+    );
+    return groups.filter((g): g is NonNullable<typeof g> => !!g);
   }
 
-  async setModel(tenant: string, model: string): Promise<void> {
+  /** Switches the model in use, to any model of any provider the account has a key for. */
+  async setModel(tenant: string, model: string, provider?: string): Promise<void> {
     const record = await this.store.get(tenant);
-    if (!record?.key) throw new AccountError('Save a key first.');
+    const keys = this.keysOf(tenant, record);
+    const current = await this.model(tenant);
+    if (!record || !current) throw new AccountError('Save a key first.');
+    const target = provider && isProvider(provider) ? provider : current.provider;
+    if (!keys[target]) throw new AccountError(`Add a ${PROVIDERS[target].name} key to use its models.`);
     if (!/^[A-Za-z0-9][A-Za-z0-9._:\/-]{1,99}$/.test(model)) throw new AccountError('That does not look like a model name.');
-    await this.store.set(tenant, { ...record, model, updatedAt: this.now() });
+    await this.store.set(tenant, { ...record, provider: target, model, picked: { ...record.picked, [target]: model }, updatedAt: this.now() });
   }
 
   async setKey(tenant: string, key: string, provider: string = 'anthropic', model: string = ''): Promise<void> {
@@ -127,7 +156,15 @@ export class Accounts {
     if (model && !/^[A-Za-z0-9][A-Za-z0-9._:\/-]{1,99}$/.test(model)) throw new AccountError('That does not look like a model name.');
     if (!model && !PROVIDERS[provider].defaultModel) throw new AccountError(`Say which ${name} model to use.`);
     const record = (await this.store.get(tenant)) ?? { updatedAt: 0 };
-    await this.store.set(tenant, { ...record, key: this.seal(tenant, 'key', key), provider, model: model || undefined, updatedAt: this.now() });
+    // An older single key is moved in with the others, so every key is stored the same way.
+    const keys: Record<string, string> = { ...record.keys };
+    const legacy = this.open(tenant, 'key', record.key);
+    const legacyProvider = isProvider(record.provider) ? record.provider : 'anthropic';
+    if (legacy && !keys[legacyProvider]) keys[legacyProvider] = this.seal(tenant, `key:${legacyProvider}`, legacy);
+    keys[provider] = this.seal(tenant, `key:${provider}`, key);
+    const picked = { ...record.picked, ...(legacy && record.model ? { [legacyProvider]: record.model } : {}), ...(model ? { [provider]: model } : {}) };
+    if (!model) delete picked[provider];
+    await this.store.set(tenant, { sources: record.sources, keys, picked, provider, model: model || undefined, updatedAt: this.now() });
   }
 
   async setSources(tenant: string, text: string): Promise<void> {
@@ -181,9 +218,20 @@ export class Accounts {
     return true;
   }
 
-  async removeKey(tenant: string): Promise<void> {
+  /** Removes one provider's key (the one in use when none is named). Another saved key, if any, takes over. */
+  async removeKey(tenant: string, provider?: string): Promise<void> {
     const record = await this.store.get(tenant);
-    if (record) await this.store.set(tenant, { sources: record.sources, updatedAt: this.now() });
+    const current = await this.model(tenant);
+    if (!record || !current) return;
+    const target = provider && isProvider(provider) ? provider : current.provider;
+    const keys = this.keysOf(tenant, record);
+    delete keys[target];
+    const sealed: Record<string, string> = {};
+    for (const [p, key] of Object.entries(keys)) sealed[p] = this.seal(tenant, `key:${p}`, key!);
+    const picked = { ...record.picked, ...(record.provider && record.model ? { [record.provider]: record.model } : {}) };
+    delete picked[target];
+    const next = target === current.provider ? (Object.keys(sealed)[0] as Provider | undefined) : current.provider;
+    await this.store.set(tenant, { sources: record.sources, ...(next ? { keys: sealed, picked, provider: next, model: picked[next] || undefined } : {}), updatedAt: this.now() });
   }
 
   remove(tenant: string): Promise<void> {
@@ -192,12 +240,15 @@ export class Accounts {
 
   /** What the account page shows. Never the key, never header values. */
   async status(tenant: string) {
+    const record = await this.store.get(tenant);
     const saved = await this.model(tenant);
+    const keys = this.keysOf(tenant, record);
     return {
       hasKey: !!saved,
       keyEnding: saved ? saved.apiKey.slice(-4) : null,
       provider: saved ? saved.provider : null,
       model: saved ? saved.model ?? PROVIDERS[saved.provider].defaultModel : null,
+      keys: (Object.keys(keys) as Provider[]).map((p) => ({ provider: p, name: PROVIDERS[p].name, ending: keys[p]!.slice(-4) })),
       sources: (await this.sources(tenant)).map((s) => ({ name: s.name, url: s.url, knowledge: s.knowledge, headers: Object.keys(s.headers ?? {}) }))
     };
   }
