@@ -337,6 +337,26 @@ test('retrieval: when the first searches miss, it looks once more before giving 
   assert.equal(w3.log.length, 1, 'no second round once half the time is gone');
 });
 
+test('progress is reported as it happens, and a broken listener never breaks the answer', async () => {
+  const catalog = catalogOf(listed('com.rates/mortgage', 'US mortgage rates', ['mortgage']));
+  const tools = [SEARCH, { name: 'get_current_rates', description: 'Current average rates', inputSchema: {}, readOnly: true }];
+  const w = world({ 'com.rates/mortgage': { tools, reply: (tool) => (tool === 'search' ? 'No articles matched this query at all.' : 'Average 30-year fixed mortgage rate today: 6.4 percent.') } });
+  const m = fakeModel({
+    plan: (servers, seen) => [{ server: servers[0], tool: seen ? 'get_current_rates' : 'search', arguments: {} }],
+    answer: (passages) => {
+      const hit = passages.find((p) => p.text.includes('6.4 percent'));
+      return hit ? { insufficient: false, claims: [{ text: 'It is 6.4 percent.', citations: [{ passage: hit.id, quote: '30-year fixed mortgage rate today: 6.4 percent' }] }] } : { insufficient: true, claims: [] };
+    }
+  });
+  const events: any[] = [];
+  const r = await ask(base({ question: 'mortgage rates', catalog, connect: w.connect, model: m.model, onProgress: (e) => { events.push(e); if (e.stage === 'writing') throw new Error('listener bug'); } }));
+  assert.equal(r.insufficient, false);
+  assert.deepEqual(events.map((e) => e.stage), ['servers', 'searching', 'found', 'writing', 'looking-again', 'found', 'writing']);
+  assert.deepEqual(events[0].servers, [{ name: 'com.rates/mortgage', knowledge: 'US mortgage rates', own: false }]);
+  assert.deepEqual(events[1], { stage: 'searching', reachable: 1, of: 1 });
+  assert.deepEqual(events[5], { stage: 'found', results: 2, again: true });
+});
+
 test('citations: quote matching ignores case and spacing, nothing else', () => {
   const passage = 'The  Holidays Act\ngrants thirty working days of paid leave.';
   assert.equal(supported('holidays act grants thirty working days', passage), true);

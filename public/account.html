@@ -60,6 +60,7 @@
         <button type="button" class="chip" data-provider="gemini">Google Gemini</button>
         <button type="button" class="chip" data-provider="openrouter">OpenRouter</button>
       </p>
+      <p id="key-get" class="meta" hidden>No key yet? <a href="#" target="_blank" rel="noopener"></a>, then paste it here.</p>
       <p class="actions"><button type="submit" id="key-save">Save key</button> <span id="key-progress" class="meta" role="status"></span></p>
     </form>
     <p class="meta">Create a key at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Anthropic</a> (Claude), <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI</a> (GPT), <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google</a> (Gemini) or <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter</a> (many providers with one key), then paste it here. RAGMap works out which one it is, checks it, and picks a model. Keys are stored encrypted and never shown again.</p>

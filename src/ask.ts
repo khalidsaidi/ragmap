@@ -111,9 +111,18 @@ export type AskInput = {
   /** One more round: after the first results, fetch what they point to (a full document, a second page). */
   expand?: boolean;
   limits?: Partial<Limits>;
+  /** Told what is happening as it happens, for a person watching. */
+  onProgress?: (event: Progress) => void;
   signal?: AbortSignal;
   now?: () => number;
 };
+
+export type Progress =
+  | { stage: 'servers'; servers: Array<{ name: string; knowledge: string; own: boolean }> }
+  | { stage: 'searching'; reachable: number; of: number }
+  | { stage: 'found'; results: number; again: boolean }
+  | { stage: 'looking-again' }
+  | { stage: 'writing' };
 
 export type AskResult = {
   answer: string;
@@ -209,8 +218,11 @@ export async function ask(input: AskInput): Promise<AskResult> {
       const chosen = names.map((n) => shortlist.find((s) => s.name === n)).filter((s): s is Source => !!s);
       return pick([...chosen, ...shortlist]);
     });
+    const tell = (event: Progress) => { try { input.onProgress?.(event); } catch { /* a listener must never break the answer */ } };
     if (!chosen.length && input.scope === 'own') return nothing('none of your own sources matches the question');
     if (!chosen.length) return nothing(input.servers?.length ? 'none of the named servers is in the list or among your own sources' : 'no server in the list matches the question');
+
+    tell({ stage: 'servers', servers: chosen.map((c) => ({ name: c.name, knowledge: c.knowledge, own: c.tenant !== PUBLIC })) });
 
     // 2. Connect and read each server's tools now. For a listed server this is also today's check
     //    that it still answers with no key.
@@ -238,6 +250,7 @@ export async function ask(input: AskInput): Promise<AskResult> {
       )
     );
     signal.throwIfAborted();
+    tell({ stage: 'searching', reachable: opened.length, of: chosen.length });
     if (!opened.length) return nothing('none of the matching servers could be reached');
 
     const open = new Map(opened.map((o) => [o.source.name, o]));
@@ -297,16 +310,19 @@ export async function ask(input: AskInput): Promise<AskResult> {
     const first = await timed('planMs', () => input.model.plan({ question: input.question, servers: planServers, maxCalls: limits.maxCalls }, signal));
     await timed('searchMs', () => search(first));
     signal.throwIfAborted();
+    tell({ stage: 'found', results: passages.length, again: false });
 
     // What a passage points to, or what the first searches missed, fetched under the same checks.
     let followedUp = false;
     async function followUp(): Promise<number> {
       followedUp = true;
+      tell({ stage: 'looking-again' });
       const before = passages.length;
       const seen = passages.map((p) => ({ id: p.id, server: p.server, excerpt: p.text.slice(0, 1500) }));
       const more = await timed('planMs', () => input.model.plan({ question: input.question, servers: planServers, maxCalls: limits.maxCalls, seen }, signal));
       await timed('searchMs', () => search(more));
       signal.throwIfAborted();
+      tell({ stage: 'found', results: passages.length, again: true });
       return passages.length - before;
     }
 
@@ -336,6 +352,7 @@ export async function ask(input: AskInput): Promise<AskResult> {
       if (!prompt.length) return nothing('the servers returned nothing for this question');
 
       // 6. Answer, then keep only what the passages back.
+      tell({ stage: 'writing' });
       draft = await timed('answerMs', () => input.model.answer({ question: input.question, passages: prompt.map((p) => ({ id: p.id, server: p.server, text: p.text })) }, signal));
       const byId = new Map(prompt.map((p) => [p.id, p]));
       const numbered = new Map<string, number>();

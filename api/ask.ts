@@ -26,17 +26,32 @@ export default async function handler(req: IncomingMessage & { body?: unknown },
   const question = typeof body.question === 'string' ? body.question.trim() : '';
   if (question.length < 3 || question.length > 2000) return reply(400, { error: 'Type a question, up to 2,000 characters.' });
   const scope = body.scope === 'own' || body.scope === 'public' ? body.scope : undefined;
+  // The reply is a stream of lines, one JSON object each: what is happening as it happens, then the
+  // answer. A person watching sees real progress, and a slow model is waited for instead of cut off.
+  res.statusCode = 200;
+  res.setHeader('Content-Type', 'application/x-ndjson; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Accel-Buffering', 'no');
+  const send = (line: unknown) => res.write(JSON.stringify(line) + '\n');
+  const gone = new AbortController();
+  res.on('close', () => gone.abort());
   try {
     const ask = hostedAsk({ accounts: h.accounts, principal: { tenant }, cache: h.cache, rank: h.rank, count, accountUrl: `${SITE}/account` });
     const list = await catalog();
     const servers = Array.isArray(body.servers) ? body.servers.filter((x): x is string => typeof x === 'string' && x.length <= 200).slice(0, 8) : undefined;
-    const answer = await ask({ question, scope, servers: servers?.length ? servers : undefined }, list);
+    const answer = await ask(
+      // AI clients give up after about a minute, so the tool they call keeps to 45 seconds. Nobody is
+      // waiting on a timer here: the page shows what is happening, so the answer gets the time it needs.
+      { question, scope, servers: servers?.length ? servers : undefined, limits: { deadlineMs: 240000, serverTimeoutMs: 20000 }, onProgress: (event) => send({ type: 'progress', ...event }) },
+      list,
+      gone.signal
+    );
     // For a person reading: what each cited server is, in words, next to its registry name.
     const about = new Map(list.servers.map((x) => [x.name, x.knowledge]));
-    return reply(200, { ...answer, sources: answer.sources.map((x) => ({ ...x, knowledge: x.private ? null : about.get(x.server) ?? null })) });
+    send({ type: 'answer', ...answer, sources: answer.sources.map((x) => ({ ...x, knowledge: x.private ? null : about.get(x.server) ?? null })) });
   } catch (err) {
-    if ((err as { userFacing?: boolean }).userFacing) return reply(400, { error: (err as Error).message });
-    console.error('ask', (err as Error).message);
-    return reply(500, { error: 'Something went wrong answering that. Try again.' });
+    if (!(err as { userFacing?: boolean }).userFacing) console.error('ask', (err as Error).message);
+    send({ type: 'error', error: (err as { userFacing?: boolean }).userFacing ? (err as Error).message : 'Something went wrong answering that. Try again.' });
   }
+  res.end();
 }

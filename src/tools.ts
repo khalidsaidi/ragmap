@@ -1,7 +1,7 @@
 // RAGMap MCP tools. The same server is served over stdio (npx) and over streamable HTTP (ragmap.xyz/mcp).
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
-import type { AskResult } from './ask.js';
+import type { AskResult, Limits, Progress } from './ask.js';
 import { findServers, getServer, installConfig, loadCatalog, staleness, type Catalog } from './data.js';
 
 export const VERSION = '3.1.1';
@@ -49,7 +49,7 @@ function counted<A>(report: Report | undefined, tool: string, run: (args: A, sig
  * their own sources and their own model credentials; without it the server has the three list tools only.
  * An error with `userFacing` set is shown to the caller as it is (missing credentials, a broken sources file).
  */
-export type AskTool = (input: { question: string; servers?: string[]; scope?: 'all' | 'own' | 'public'; expand?: boolean }, catalog: Catalog, signal?: AbortSignal) => Promise<AskResult>;
+export type AskTool = (input: { question: string; servers?: string[]; scope?: 'all' | 'own' | 'public'; expand?: boolean; limits?: Partial<Limits>; onProgress?: (event: Progress) => void }, catalog: Catalog, signal?: AbortSignal) => Promise<AskResult>;
 
 // The tools only read RAGMap's own list.
 function readOnly(title: string) {

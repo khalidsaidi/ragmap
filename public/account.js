@@ -91,6 +91,8 @@
     });
   }
   var NAMES = { anthropic: 'Anthropic', openai: 'OpenAI', gemini: 'Google Gemini', openrouter: 'OpenRouter' };
+  var MODELS_OF = { anthropic: 'Claude models', openai: 'GPT models', gemini: 'Gemini models', openrouter: 'Models from many providers' };
+  var KEY_PAGES = { anthropic: 'https://console.anthropic.com/settings/keys', openai: 'https://platform.openai.com/api-keys', gemini: 'https://aistudio.google.com/apikey', openrouter: 'https://openrouter.ai/keys' };
   function fillModels(groups, account) {
     var pick = $('model-pick');
     pick.textContent = '';
@@ -101,14 +103,22 @@
       var models = g.provider === account.provider && g.models.indexOf(account.model) < 0 ? [account.model].concat(g.models) : g.models;
       models.forEach(function (m) {
         var o = document.createElement('option'); o.value = g.provider + '|' + m; o.textContent = m;
-        o.selected = g.provider === account.provider && m === account.model;
+        o.selected = o.defaultSelected = g.provider === account.provider && m === account.model;
         listed = listed || o.selected;
         group.appendChild(o);
       });
       pick.appendChild(group);
     });
+    // Providers with no key yet are in the list too: picking one asks for its key.
     var missing = ['anthropic', 'openai', 'gemini', 'openrouter'].filter(function (p) { return !(account.keys || []).some(function (k) { return k.provider === p; }); });
-    $('model-note').textContent = missing.length ? 'These are the models your saved key' + ((account.keys || []).length > 1 ? 's' : '') + ' can use. To choose from ' + missing.map(function (p) { return NAMES[p]; }).join(', ').replace(/, ([^,]*)$/, ' or $1') + ' models too, add a key from them below.' : '';
+    missing.forEach(function (p) {
+      var group = document.createElement('optgroup');
+      group.label = NAMES[p];
+      var o = document.createElement('option'); o.value = 'add|' + p; o.textContent = MODELS_OF[p] + ': add a ' + NAMES[p] + ' key to choose';
+      group.appendChild(o);
+      pick.appendChild(group);
+    });
+    $('model-note').textContent = '';
   }
   function showKeys(account) {
     var list = $('key-list');
@@ -127,6 +137,17 @@
   }
   $('model-pick').addEventListener('change', function () {
     var parts = $('model-pick').value.split('|');
+    if (parts[0] === 'add') {
+      // Back to the model in use, and straight to the box for that provider's key.
+      [].forEach.call($('model-pick').options, function (o) { o.selected = o.defaultSelected; });
+      chosenProvider = parts[1];
+      $('key-label').textContent = 'Paste your ' + NAMES[parts[1]] + ' key to use ' + MODELS_OF[parts[1]];
+      $('key').placeholder = 'Your ' + NAMES[parts[1]] + ' API key';
+      $('key-progress').textContent = '';
+      var link = $('key-get'); link.hidden = false; link.querySelector('a').href = KEY_PAGES[parts[1]]; link.querySelector('a').textContent = 'Create a ' + NAMES[parts[1]] + ' key';
+      $('key').focus();
+      return;
+    }
     api('PUT', '', { provider: parts[0], model: parts.slice(1).join('|') }).then(function (a) { show(a); say('Answers are now written by ' + a.model + '.'); }).catch(fail);
   });
   function load() { return api('GET').then(show); }
@@ -139,7 +160,7 @@
     button.disabled = true;
     $('key-progress').textContent = 'Checking the key and choosing a model…';
     api('PUT', '', chosenProvider ? { key: $('key').value, provider: chosenProvider } : { key: $('key').value })
-      .then(function (a) { $('key').value = ''; chosenProvider = null; $('provider-pick').hidden = true; $('key-progress').textContent = ''; show(a); say((NAMES[a.provider] || 'Key') + ' key saved. Answers are now written by ' + a.model + '.'); })
+      .then(function (a) { $('key').value = ''; chosenProvider = null; $('provider-pick').hidden = true; $('key-get').hidden = true; $('key-progress').textContent = ''; show(a); say((NAMES[a.provider] || 'Key') + ' key saved. Answers are now written by ' + a.model + '.'); })
       .catch(function (err) {
         var message = err && err.message ? err.message : 'That did not work. Try again.';
         // The key's own shape did not say whose it is: ask, with buttons.
@@ -314,18 +335,47 @@
     var button = $('ask-button');
     button.disabled = true;
     $('ask-answer').hidden = true;
-    // Say what is happening while it works; the stages are timed, the result is real.
-    var stages = ['Choosing the servers that know about this…', 'Searching them…', 'Reading what they returned…', 'Writing the answer and checking every quote…'];
-    var stage = 0;
-    $('ask-state').textContent = stages[0];
-    var ticker = setInterval(function () { stage = Math.min(stage + 1, stages.length - 1); $('ask-state').textContent = stages[stage]; }, 4500);
+    // Real progress, as the server reports it, with a running clock.
+    var started = Date.now(), doing = 'Choosing the servers that know about this…';
+    function paint() { $('ask-state').textContent = doing + ' ' + Math.round((Date.now() - started) / 1000) + ' s'; }
+    paint();
+    var ticker = setInterval(paint, 1000);
+    function progress(e) {
+      if (e.stage === 'servers') doing = 'Asking ' + e.servers.length + ' server' + (e.servers.length === 1 ? '' : 's') + ': ' + e.servers.map(function (x) { return x.own ? x.name : x.knowledge; }).join('; ') + '.';
+      else if (e.stage === 'searching') doing = e.reachable + ' of ' + e.of + ' answered. Searching them…';
+      else if (e.stage === 'found') doing = 'Got ' + e.results + ' result' + (e.results === 1 ? '' : 's') + (e.again ? ' after a second look' : '') + '. Reading them…';
+      else if (e.stage === 'looking-again') doing = 'That did not answer it. Looking again, differently…';
+      else if (e.stage === 'writing') doing = 'Writing the answer and checking every quote…';
+      paint();
+    }
     A.idToken().then(function (token) {
       return fetch('/api/ask', { method: 'POST', headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' }, body: JSON.stringify(only ? { question: $('question').value, servers: [only] } : { question: $('question').value }) });
     }).then(function (r) {
-      return r.json().then(function (data) { if (!r.ok) throw new Error(data.error || ('RAGMap answered ' + r.status)); return data; });
-    }).then(function (a) { $('ask-state').textContent = ''; showAnswer(a); })
-      .catch(function (err) { $('ask-state').textContent = err && err.message ? err.message : 'Something went wrong. Try again.'; })
-      .then(function () { clearInterval(ticker); button.disabled = false; });
+      if (!r.ok) return r.json().then(function (data) { throw new Error(data.error || ('RAGMap answered ' + r.status)); });
+      // One JSON object per line: progress as it happens, then the answer.
+      var reader = r.body.getReader(), decoder = new TextDecoder(), buffer = '', answer = null;
+      function handle(line) {
+        if (!line.trim()) return;
+        var event = JSON.parse(line);
+        if (event.type === 'progress') progress(event);
+        else if (event.type === 'error') throw new Error(event.error);
+        else if (event.type === 'answer') answer = event;
+      }
+      function pump() {
+        return reader.read().then(function (chunk) {
+          buffer += decoder.decode(chunk.value || new Uint8Array(), { stream: !chunk.done });
+          var lines = buffer.split('\n');
+          buffer = chunk.done ? '' : lines.pop();
+          lines.forEach(handle);
+          if (!chunk.done) return pump();
+          if (!answer) throw new Error('The connection ended before the answer arrived. Try again.');
+          return answer;
+        });
+      }
+      return pump();
+    }).then(function (a) { clearInterval(ticker); $('ask-state').textContent = ''; showAnswer(a); })
+      .catch(function (err) { clearInterval(ticker); $('ask-state').textContent = err && err.message ? err.message : 'Something went wrong. Try again.'; })
+      .then(function () { button.disabled = false; });
   });
 
   $('delete').addEventListener('click', function () {
