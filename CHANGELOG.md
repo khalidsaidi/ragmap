@@ -1,7 +1,10 @@
 # Changelog
 
+## v3.4.0 - 2026-12-23
+- Three tools to change what writes the answers, from an assistant: `ragmap_set_model`, `ragmap_add_key` and `ragmap_remove_key`. On the hosted endpoint they change the signed-in account; in the npm package they last until the server stops. A key is checked with its provider before it is saved and is never returned by any tool.
+
 ## v3.3.0 - 2026-12-23
-- `ragmap_ask` takes `provider` and `model`, to write one answer with a different model. New tool `ragmap_models` lists the models you can use (the providers you have a key for, the one in use) and searches the catalogue of over 200 providers. Keys are still only added on the account page or in the environment, never through a tool.
+- `ragmap_ask` takes `provider` and `model`, to write one answer with a different model. New tool `ragmap_models` lists the models you can use (the providers you have a key for, the one in use) and searches the catalogue of over 200 providers.
 
 ## v3.2.0 - 2026-12-23
 - Model providers come from a catalogue: every provider reachable with one API key, and its models that support structured output, rebuilt daily from models.dev (`data/providers.json`, 235 providers today). On the account page you browse or search models, pick one and paste your key for its provider; an account keeps a key per provider. In the npm package `RAGMAP_PROVIDER` takes any provider id, and `RAGMAP_MODEL` is optional.

@@ -11,7 +11,7 @@
 ## Use it from an agent
 
 - MCP endpoint: https://ragmap.xyz/mcp (streamable HTTP, no sign-in). Tools: ragmap_find, ragmap_get, ragmap_install, all read-only.
-- MCP endpoint with answers: https://ragmap.xyz/ask (streamable HTTP, OAuth sign-in, account at https://ragmap.xyz/account). Adds ragmap_models (lists the AI models available, searchable) and ragmap_ask (optional provider and model per question): answers a question from the listed servers with a quote and a named server behind every statement, on the user's own key for the AI model they choose (Claude, GPT, Gemini and models from over 200 other providers).
+- MCP endpoint with answers: https://ragmap.xyz/ask (streamable HTTP, OAuth sign-in, account at https://ragmap.xyz/account). Adds ragmap_models (lists the AI models available, searchable), ragmap_set_model, ragmap_add_key, ragmap_remove_key, and ragmap_ask (optional provider and model per question): answers a question from the listed servers with a quote and a named server behind every statement, on the user's own key for the AI model they choose (Claude, GPT, Gemini and models from over 200 other providers).
 - WebMCP tools (in-browser agents, Chrome): ragmap_find, ragmap_get, ragmap_install, on https://ragmap.xyz/
 - Claude connector: https://claude.ai/directory/connectors/ragmap
 - npm package: https://www.npmjs.com/package/@khalidsaidi/ragmap-mcp (the same four tools run locally; ragmap_ask uses your own model key)

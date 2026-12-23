@@ -3,7 +3,7 @@
   "name": "io.github.khalidsaidi/ragmap",
   "title": "RAGMap",
   "description": "Find the MCP server that knows a subject, or ask and get an answer quoted from those servers.",
-  "version": "3.3.0",
+  "version": "3.4.0",
   "repository": {
     "id": "1153981814",
     "url": "https://github.com/khalidsaidi/ragmap",
@@ -14,7 +14,7 @@
     {
       "registryType": "npm",
       "identifier": "@khalidsaidi/ragmap-mcp",
-      "version": "3.3.0",
+      "version": "3.4.0",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ResultCache } from '../src/ask.ts';
 import type { Catalog, Server } from '../src/data.ts';
-import { AccountError, Accounts, ASKS_PER_HOUR, challenge, discoverSource, hostedAsk, hostedModels, LimitError, memoryCounter, memoryStore, overLimit, resourceMetadata } from '../src/hosted.ts';
+import { AccountError, Accounts, ASKS_PER_HOUR, challenge, discoverSource, hostedAsk, hostedManage, hostedModels, LimitError, memoryCounter, memoryStore, overLimit, resourceMetadata } from '../src/hosted.ts';
 import type { Model } from '../src/model.ts';
 import type { Connect } from '../src/remote.ts';
 
@@ -260,4 +260,38 @@ test('an assistant can list the models and choose one per question, only among t
   assert.ok(all.models.length > 0 && all.models.every((m) => /gemini/i.test(m.name + m.model)));
   assert.ok(all.models.some((m) => !m.hasKey), 'a search covers every provider, and says which ones need a key');
   assert.ok(!JSON.stringify([mine, all]).includes('sk-'), 'no key is ever in the answer');
+});
+
+test('an assistant can change the model and add or remove a key, and never gets a key back', async () => {
+  const store = memoryStore();
+  const accounts = new Accounts(store, SECRET);
+  const ok = (async () => new Response('{"data":[],"has_more":false}', { headers: { 'content-type': 'application/json' } })) as typeof fetch;
+  const refuse = (async () => new Response('{}', { status: 401 })) as typeof fetch;
+  const manage = hostedManage({ accounts, principal: { tenant: 'alice' }, fetch: ok });
+  const openai = 'sk-proj-' + 'b'.repeat(40) + 'OPEN';
+  // A key alone: recognised, checked, saved, and in use.
+  const one = await manage.addKey({ key: `  ${openai} ` });
+  assert.equal(one.inUse!.provider, 'openai');
+  assert.deepEqual(one.providersWithAKey, ['openai']);
+  const two = await manage.addKey({ key: KEY, provider: 'anthropic' });
+  assert.deepEqual(two.inUse, { provider: 'anthropic', model: 'claude-opus-5-6' });
+  assert.deepEqual(two.providersWithAKey.sort(), ['anthropic', 'openai']);
+  // Change the model, within and across providers.
+  assert.deepEqual((await manage.setModel({ model: 'claude-sonnet-5-6' })).inUse, { provider: 'anthropic', model: 'claude-sonnet-5-6' });
+  assert.deepEqual((await manage.setModel({ provider: 'openai', model: 'gpt-x' })).inUse, { provider: 'openai', model: 'gpt-x' });
+  assert.equal((await accounts.model('alice'))!.apiKey, openai);
+  await assert.rejects(manage.setModel({ provider: 'groq', model: 'llama' }), /Add a key from Groq/);
+  await assert.rejects(manage.setModel({ provider: 'nope', model: 'm' }), /does not know a provider/);
+  // A refused key changes nothing.
+  await assert.rejects(hostedManage({ accounts, principal: { tenant: 'alice' }, fetch: refuse }).addKey({ key: 'gsk_' + 'x'.repeat(40) }), /Groq refused that key/);
+  await assert.rejects(manage.addKey({ key: 'mystery-key-' + 'z'.repeat(30) }), /could not tell which provider/);
+  assert.deepEqual((await accounts.status('alice')).keys.map((k) => k.provider).sort(), ['anthropic', 'openai']);
+  // Remove one: the other takes over.
+  const after = await manage.removeKey({ provider: 'openai' });
+  assert.deepEqual(after.providersWithAKey, ['anthropic']);
+  assert.equal(after.inUse!.provider, 'anthropic');
+  await assert.rejects(manage.removeKey({ provider: 'openai' }), /no OpenAI key/);
+  // Another account is untouched, and no result ever carries a key.
+  assert.equal(await accounts.model('bob'), null);
+  assert.ok(!JSON.stringify([one, two, after]).includes('sk-'));
 });

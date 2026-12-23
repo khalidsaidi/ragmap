@@ -7,7 +7,7 @@ import type { Model } from './model.js';
 import { checkKey, defaultModel, detectProvider, findModels, isProvider, modelFor, provider as providerInfo, providerId, providerName, type Provider } from './providers.js';
 import { httpConnect, type Connect } from './remote.js';
 import { parseSources, SourcesError } from './sources.js';
-import type { AskTool, ModelsTool } from './tools.js';
+import type { AskTool, ManageTools, ModelsTool, Settings } from './tools.js';
 
 // ---------- pointing MCP clients at sign-in ----------
 
@@ -367,7 +367,34 @@ export function hostedModels(opts: { accounts: Accounts; principal: Principal; a
       inUse: current ? { provider: current.provider, model: current.model ?? defaultModel(current.provider) ?? '' } : null,
       providersWithAKey: withKey,
       models: models.map((m) => ({ ...m, hasKey: withKey.includes(m.provider) })),
-      note: `To use a model, pass its provider and model to ragmap_ask. Keys are added by the account's owner at ${opts.accountUrl}, never through a tool.`
+      note: `To use a model for one answer, pass its provider and model to ragmap_ask; ragmap_set_model changes it for good. A provider needs a key first: ragmap_add_key saves one the user gives you, or they add it at ${opts.accountUrl}.`
     };
+  };
+}
+
+/** Changing the model and keys from an assistant the account's owner connected. A key saved here is never returned. */
+export function hostedManage(opts: { accounts: Accounts; principal: Principal; fetch?: typeof fetch }): ManageTools {
+  const { tenant } = opts.principal;
+  const settings = async (): Promise<Settings> => {
+    const current = await opts.accounts.model(tenant);
+    return { inUse: current ? { provider: current.provider, model: current.model ?? defaultModel(current.provider) ?? '' } : null, providersWithAKey: await opts.accounts.providersWithKeys(tenant) };
+  };
+  return {
+    async setModel({ provider, model }) {
+      if (provider && !isProvider(provider)) throw new AccountError(`RAGMap does not know a provider called ${provider}. ragmap_models lists them.`);
+      await opts.accounts.setModel(tenant, model, provider);
+      return settings();
+    },
+    async addKey({ key, provider, model }) {
+      if (provider && !isProvider(provider)) throw new AccountError(`RAGMap does not know a provider called ${provider}. ragmap_models lists them.`);
+      await opts.accounts.saveKey(tenant, key.trim(), { provider, model, fetch: opts.fetch });
+      return settings();
+    },
+    async removeKey({ provider }) {
+      if (!isProvider(provider)) throw new AccountError(`RAGMap does not know a provider called ${provider}.`);
+      if (!(await opts.accounts.providersWithKeys(tenant)).includes(providerId(provider))) throw new AccountError(`This account has no ${providerName(provider)} key.`);
+      await opts.accounts.removeKey(tenant, provider);
+      return settings();
+    }
   };
 }

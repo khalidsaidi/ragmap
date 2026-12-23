@@ -5,6 +5,7 @@ import { ModelError, ModelSetupError } from '../src/model.ts';
 import { openAiCompatibleModel } from '../src/openai.ts';
 import { checkKey, defaultModel, detectProvider, modelFor, modelFromEnv, provider as providerInfo, providers, useProviders, type ProviderInfo } from '../src/providers.ts';
 import { trim } from '../scripts/build-providers.ts';
+import { localManage, localModels, type Session } from '../src/local.ts';
 
 // A stand-in for an OpenAI-compatible API: records what it was sent and replies as told.
 function provider(reply: (body: any) => { status?: number; message?: unknown; text?: string }) {
@@ -210,5 +211,42 @@ test('the shipped catalogue has the providers people expect', () => {
   for (const p of providers()) {
     assert.ok(p.models.length > 0 && (p.id === 'anthropic' || /^https:\/\//.test(p.baseUrl ?? '')), p.id);
     assert.ok(defaultModel(p.id), p.id);
+  }
+});
+
+test('on your own machine, tools change the model and keys for the session, on top of the environment', async () => {
+  useProviders(CATALOGUE);
+  const saved = { ...process.env };
+  for (const name of ['ANTHROPIC_API_KEY', 'OPENAI_API_KEY', 'GOOGLE_API_KEY', 'GEMINI_API_KEY', 'GROQ_API_KEY', 'SMALLCO_KEY', 'RAGMAP_PROVIDER', 'RAGMAP_MODEL', 'RAGMAP_API_KEY']) delete process.env[name];
+  try {
+    process.env.OPENAI_API_KEY = 'sk-proj-' + 'e'.repeat(40);
+    const session: Session = {};
+    const checked: string[] = [];
+    const manage = localManage(session, async (id, key) => { checked.push(id); if (key.includes('bad')) throw new Error('Groq refused that key.'); });
+    const models = localModels(session);
+    assert.deepEqual((await models({})).inUse, { provider: 'openai', model: 'gpt-6.3-astra' });
+    // Add a key for another provider: it is checked, used from now on, and nothing is written to the environment.
+    const added = await manage.addKey({ key: 'gsk_' + 'g'.repeat(40) });
+    assert.deepEqual(checked, ['groq']);
+    assert.deepEqual(added.inUse, { provider: 'groq', model: 'llama-5-70b' });
+    assert.deepEqual(added.providersWithAKey.sort(), ['groq', 'openai']);
+    assert.equal(process.env.GROQ_API_KEY, undefined);
+    assert.match(added.note!, /until the RAGMap server stops/);
+    await assert.rejects(manage.addKey({ key: 'gsk_bad' + 'g'.repeat(40) }), (e: Error & { userFacing?: boolean }) => e.userFacing === true && /refused/.test(e.message));
+    // Change the model; a provider with no key is refused.
+    assert.deepEqual((await manage.setModel({ provider: 'openai', model: 'gpt-6.2-sol' })).inUse, { provider: 'openai', model: 'gpt-6.2-sol' });
+    await assert.rejects(manage.setModel({ provider: 'google', model: 'gemini-3.8-flash' }), /no Google key/);
+    await assert.rejects(manage.setModel({ provider: 'nope', model: 'm' }), /does not know a provider/);
+    // Remove a key, even one that came from the environment: hidden for the session.
+    const removed = await manage.removeKey({ provider: 'openai' });
+    assert.deepEqual(removed.providersWithAKey, ['groq']);
+    assert.equal(removed.inUse!.provider, 'groq');
+    assert.ok(process.env.OPENAI_API_KEY, 'the environment itself is not changed');
+    await assert.rejects(manage.removeKey({ provider: 'openai' }), /no OpenAI key to remove/);
+    assert.ok(!JSON.stringify([added, removed]).includes('gsk_'));
+  } finally {
+    for (const name of Object.keys(process.env)) if (!(name in saved)) delete process.env[name];
+    Object.assign(process.env, saved);
+    useProviders(undefined);
   }
 });

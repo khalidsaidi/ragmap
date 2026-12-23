@@ -5,7 +5,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { randomUUID } from 'node:crypto';
-import { createServer, type AskTool, type ModelsTool, type ToolCall } from '../dist/tools.js';
+import { createServer, type AskTool, type ManageTools, type ModelsTool, type ToolCall } from '../dist/tools.js';
 
 const SITE = 'https://ragmap.xyz';
 
@@ -55,9 +55,10 @@ export default async function handler(req: IncomingMessage & { body?: unknown },
   }
   let ask: AskTool | undefined;
   let models: ModelsTool | undefined;
+  let manage: ManageTools | undefined;
   if (new URL(req.url ?? '/', SITE).searchParams.get('auth') === 'required') {
     // Loaded only here, so the public endpoint starts exactly as before.
-    const [{ challenge, hostedAsk, hostedModels }, { hosted, count }] = await Promise.all([import('../dist/hosted.js'), import('./_hosted.js')]);
+    const [{ challenge, hostedAsk, hostedManage, hostedModels }, { hosted, count }] = await Promise.all([import('../dist/hosted.js'), import('./_hosted.js')]);
     const h = hosted();
     res.setHeader('Content-Type', 'application/json');
     if (!h) {
@@ -78,9 +79,10 @@ export default async function handler(req: IncomingMessage & { body?: unknown },
     }
     ask = hostedAsk({ accounts: h.accounts, principal: { tenant: principal.tenant }, cache: h.cache, rank: h.rank, count, accountUrl: `${SITE}/account` });
     models = hostedModels({ accounts: h.accounts, principal: { tenant: principal.tenant }, accountUrl: `${SITE}/account` });
+    manage = hostedManage({ accounts: h.accounts, principal: { tenant: principal.tenant } });
   }
   const calls: ToolCall[] = [];
-  const server = createServer({ onToolCall: (call) => calls.push(call), ask, models });
+  const server = createServer({ onToolCall: (call) => calls.push(call), ask, models, manage });
   const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
   res.on('close', () => {
     void transport.close();
