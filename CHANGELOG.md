@@ -1,7 +1,10 @@
 # Changelog
 
+## v3.1.1 - 2026-12-22
+- Google Gemini is confirmed end to end. It now runs at low reasoning effort: at its default it could use up the whole time a question has.
+
 ## v3.1.0 - 2026-12-22
-- `ragmap_ask` runs on your choice of model provider: Anthropic (the default), OpenAI, Google Gemini or OpenRouter. Hosted: choose it on the account page with the key and model name. npm: `RAGMAP_PROVIDER`, the provider's key and `RAGMAP_MODEL`; `OPENAI_BASE_URL` points it at any server that speaks the same API. Confirmed end to end with Anthropic and OpenAI.
+- `ragmap_ask` runs on your choice of model provider: Anthropic (the default), OpenAI, Google Gemini or OpenRouter. Hosted: choose it on the account page with the key and model name. npm: `RAGMAP_PROVIDER`, the provider's key and `RAGMAP_MODEL`; `OPENAI_BASE_URL` points it at any server that speaks the same API. Confirmed end to end with Anthropic and OpenAI (Gemini in 3.1.1).
 - The home page and account page walk through getting an API key and where to paste it.
 
 ## v3.0.1 - 2026-12-22

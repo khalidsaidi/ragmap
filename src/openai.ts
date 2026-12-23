@@ -12,7 +12,7 @@ const SCHEMAS = new Map<unknown, { name: string; schema: unknown }>([
   [Answer, { name: 'cited_answer', schema: object({ insufficient: { type: 'boolean' }, claims: { type: 'array', items: object({ text: { type: 'string' }, citations: { type: 'array', items: object({ passage: { type: 'string' }, quote: { type: 'string' } }) } }) } }) }]
 ]);
 
-export type OpenAiModelOptions = { apiKey: string; model: string; baseUrl: string; provider?: string; fetch?: typeof fetch; retryMs?: number };
+export type OpenAiModelOptions = { apiKey: string; model: string; baseUrl: string; provider?: string; fetch?: typeof fetch; retryMs?: number; /** Extra request fields a provider needs, such as its setting for how long to think. */ extra?: Record<string, unknown> };
 
 export function openAiCompatibleModel(opts: OpenAiModelOptions): Model {
   const who = opts.provider ?? 'The model provider';
@@ -30,7 +30,8 @@ export function openAiCompatibleModel(opts: OpenAiModelOptions): Model {
           body: JSON.stringify({
             model: opts.model,
             messages: [{ role: 'system', content: system }, { role: 'user', content }],
-            response_format: { type: 'json_schema', json_schema: { name: format.name, strict: true, schema: format.schema } }
+            response_format: { type: 'json_schema', json_schema: { name: format.name, strict: true, schema: format.schema } },
+            ...opts.extra
           }),
           signal
         });

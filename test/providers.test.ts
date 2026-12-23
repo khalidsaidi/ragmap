@@ -31,6 +31,7 @@ test('other providers: the three steps run over an OpenAI-compatible API with a 
   assert.deepEqual(await model.plan({ question: 'q', servers: [], maxCalls: 6 }), [{ server: 'org.law/at', tool: 'search', arguments: { q: 'annual leave' } }]);
   assert.equal((await model.answer({ question: 'q', passages: [{ id: 'p1', server: 'org.law/at', text: 'thirty working days' }] })).claims.length, 1);
   assert.equal(p.seen.length, 3);
+  assert.equal(p.seen[0].body.reasoning_effort, undefined, 'no provider-specific fields unless asked for');
   for (const call of p.seen) {
     assert.equal(call.url, 'https://api.example/v1/chat/completions');
     assert.equal(call.auth, 'Bearer sk-test-key');
@@ -72,6 +73,26 @@ test('other providers: problems on the caller\'s side are named, and bad output 
   await assert.rejects(ask(() => ({ message: { content: 'not json' } })), /no usable output/);
   await assert.rejects(ask(() => content({ insufficient: 'yes', claims: 'none' })), /wrong shape/);
   await assert.rejects(ask(() => content({ claims: [] })), /wrong shape/);
+});
+
+test('Gemini is asked for low reasoning effort', async () => {
+  const { modelFor } = await import('../src/providers.ts');
+  const seen: any[] = [];
+  const original = globalThis.fetch;
+  globalThis.fetch = (async (url: string, init: RequestInit) => {
+    seen.push({ url: String(url), body: JSON.parse(String(init.body)) });
+    return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ insufficient: true, claims: [] }) } }] }));
+  }) as typeof fetch;
+  try {
+    await modelFor({ provider: 'gemini', apiKey: 'x'.repeat(39), model: 'some-gemini-model' }).answer({ question: 'q', passages: [] });
+    await modelFor({ provider: 'openai', apiKey: 'x'.repeat(40), model: 'some-model' }).answer({ question: 'q', passages: [] });
+  } finally {
+    globalThis.fetch = original;
+  }
+  assert.match(seen[0].url, /generativelanguage\.googleapis\.com\/v1beta\/openai\/chat\/completions$/);
+  assert.equal(seen[0].body.reasoning_effort, 'low');
+  assert.equal(seen[1].url, 'https://api.openai.com/v1/chat/completions');
+  assert.equal(seen[1].body.reasoning_effort, undefined);
 });
 
 test('the npm package picks its provider from the environment', () => {

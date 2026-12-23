@@ -5,7 +5,8 @@ import { openAiCompatibleModel } from './openai.js';
 export const PROVIDERS = {
   anthropic: { name: 'Anthropic', baseUrl: null, defaultModel: DEFAULT_MODEL, keysUrl: 'https://console.anthropic.com/settings/keys' },
   openai: { name: 'OpenAI', baseUrl: 'https://api.openai.com/v1', defaultModel: null, keysUrl: 'https://platform.openai.com/api-keys' },
-  gemini: { name: 'Google Gemini', baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai', defaultModel: null, keysUrl: 'https://aistudio.google.com/apikey' },
+  // Low reasoning effort: at its default Gemini thinks long enough to run out the time a question has.
+  gemini: { name: 'Google Gemini', baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai', defaultModel: null, keysUrl: 'https://aistudio.google.com/apikey', extra: { reasoning_effort: 'low' } },
   openrouter: { name: 'OpenRouter', baseUrl: 'https://openrouter.ai/api/v1', defaultModel: null, keysUrl: 'https://openrouter.ai/keys' }
 } as const;
 export type Provider = keyof typeof PROVIDERS;
@@ -26,7 +27,7 @@ export function modelFor(choice: ModelChoice): Model {
   if (choice.provider === 'anthropic') return anthropicModel({ apiKey: choice.apiKey, model: choice.model || undefined });
   if (!choice.apiKey) throw new ModelSetupError(`ragmap_ask found no API key for ${p.name}.`);
   if (!choice.model) throw new ModelSetupError(`Say which ${p.name} model to use: RAGMap has no default for ${p.name}.`);
-  return openAiCompatibleModel({ apiKey: choice.apiKey, model: choice.model, baseUrl: choice.baseUrl || p.baseUrl!, provider: p.name });
+  return openAiCompatibleModel({ apiKey: choice.apiKey, model: choice.model, baseUrl: choice.baseUrl || p.baseUrl!, provider: p.name, extra: 'extra' in p ? p.extra : undefined });
 }
 
 /**

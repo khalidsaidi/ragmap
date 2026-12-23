@@ -59,7 +59,7 @@
     var anthropic = $('provider').value === 'anthropic';
     $('model').required = !anthropic;
     $('model').placeholder = anthropic ? 'claude-opus-5-6' : 'the model name, as the provider writes it';
-    $('model-help').textContent = anthropic ? 'Leave empty for claude-opus-5-6.' : 'Required: the exact model name from ' + NAMES[$('provider').value] + ', one that supports structured output' + ($('provider').value === 'openai' ? ' (for example gpt-6.2-sol).' : '.');
+    $('model-help').textContent = anthropic ? 'Leave empty for claude-opus-5-6.' : 'Required: the exact model name from ' + NAMES[$('provider').value] + ', one that supports structured output' + ({ openai: ' (for example gpt-6.2-sol).', gemini: ' (for example gemini-3.8-flash).' }[$('provider').value] || '.');
   }
   $('provider').addEventListener('change', function () { $('model').value = ''; modelHelp(); });
   function load() { return api('GET').then(show); }
