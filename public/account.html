@@ -12,7 +12,7 @@
 <main>
 <header><img src="/icon.png" alt=""><a href="/">RAGMap</a><nav><a href="/#ask">How it works</a><a href="/support">Support</a></nav></header>
 <h1>Your account</h1>
-<p class="lead">Only needed for <code>ragmap_ask</code> at <code>https://ragmap.xyz/ask</code>: sign in, save a model key, then connect that address in your AI client. The list at <code>https://ragmap.xyz/mcp</code> needs no account.</p>
+<p class="lead">Ask questions here, or connect your AI assistant to ask for you. Answers are written with a model key of your own.</p>
 <p id="status" class="meta">Loading…</p>
 
 <section id="signed-out" hidden>
@@ -70,8 +70,10 @@
   </form>
   </div>
   <div class="panel">
-  <h2>Connected assistants</h2>
-  <p>Assistants you allowed to ask questions through this account. Disconnecting one stops it at once; the others keep working.</p>
+  <h2>Connect your AI assistant</h2>
+  <p>Add this address in your AI client as an MCP server or connector: <code>https://ragmap.xyz/ask</code>. In Claude Code: <code>claude mcp add --transport http ragmap-ask https://ragmap.xyz/ask</code>. It sends you here once to allow it.</p>
+  <h3>Connected now</h3>
+  <p class="meta">Disconnecting one stops it at once; the others keep working.</p>
   <ul id="assistant-list"></ul>
 
   </div>

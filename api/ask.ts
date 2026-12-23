@@ -28,7 +28,11 @@ export default async function handler(req: IncomingMessage & { body?: unknown },
   const scope = body.scope === 'own' || body.scope === 'public' ? body.scope : undefined;
   try {
     const ask = hostedAsk({ accounts: h.accounts, principal: { tenant }, cache: h.cache, rank: h.rank, count, accountUrl: `${SITE}/account` });
-    return reply(200, await ask({ question, scope }, await catalog()));
+    const list = await catalog();
+    const answer = await ask({ question, scope }, list);
+    // For a person reading: what each cited server is, in words, next to its registry name.
+    const about = new Map(list.servers.map((x) => [x.name, x.knowledge]));
+    return reply(200, { ...answer, sources: answer.sources.map((x) => ({ ...x, knowledge: x.private ? null : about.get(x.server) ?? null })) });
   } catch (err) {
     if ((err as { userFacing?: boolean }).userFacing) return reply(400, { error: (err as Error).message });
     console.error('ask', (err as Error).message);

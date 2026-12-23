@@ -94,6 +94,13 @@
   });
 
   // Ask a question here and show the answer: each statement, its sources, and what was searched.
+  // Servers answer in JSON or Markdown. A quote is shown as plain words: the same text, without the punctuation of the format.
+  function tidy(quote) {
+    return String(quote).replace(/\\n|\\t/g, ' ').replace(/\\"/g, '"')
+      .replace(/"\s*:\s*"/g, ': ').replace(/"\s*,\s*"/g, ', ').replace(/"\s*:\s*/g, ': ').replace(/,\s*"/g, ', ')
+      .replace(/["{}\[\]]/g, ' ').replace(/(^|\s)[#*|>_`]+|[#*|_`]+(?=\s|$)/g, ' ').replace(/\*\*/g, '')
+      .replace(/\s+([,.;:])/g, '$1').replace(/\s+/g, ' ').trim();
+  }
   function showAnswer(a) {
     var reply = $('ask-reply'), sources = $('ask-sources');
     reply.textContent = '';
@@ -115,11 +122,12 @@
       a.sources.forEach(function (s) {
         var li = document.createElement('li');
         var n = document.createElement('span'); n.className = 'n'; n.textContent = s.n;
-        var server = document.createElement('span'); server.className = 'server'; server.textContent = s.server + (s.private ? ' (your source)' : '');
+        var server = document.createElement('span'); server.className = 'server'; server.textContent = s.private ? s.server + ' (your source)' : (s.knowledge || s.server);
+        if (!s.private && s.knowledge) { var id = document.createElement('span'); id.className = 'id'; id.textContent = s.server; server.appendChild(id); }
         li.appendChild(n); li.appendChild(server);
         var quote = null;
         a.claims.some(function (c) { return c.cites.some(function (x) { if (x.source === s.n) { quote = x.quote; return true; } return false; }); });
-        if (quote) { var q = document.createElement('q'); q.textContent = quote.length > 260 ? quote.slice(0, 260) + '…' : quote; li.appendChild(q); }
+        if (quote) { var q = document.createElement('q'); var words = tidy(quote); q.textContent = words.length > 260 ? words.slice(0, 260) + '…' : words; li.appendChild(q); }
         sources.appendChild(li);
       });
     }
