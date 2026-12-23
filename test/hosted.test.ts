@@ -284,7 +284,7 @@ test('an assistant can change the model and add or remove a key, and never gets 
   await assert.rejects(manage.setModel({ provider: 'nope', model: 'm' }), /does not know a provider/);
   // A refused key changes nothing.
   await assert.rejects(hostedManage({ accounts, principal: { tenant: 'alice' }, fetch: refuse }).addKey({ key: 'gsk_' + 'x'.repeat(40) }), /Groq refused that key/);
-  await assert.rejects(manage.addKey({ key: 'mystery-key-' + 'z'.repeat(30) }), /could not tell which provider/);
+  await assert.rejects(manage.addKey({ key: 'mystery-key-' + 'z'.repeat(30) }), /Pass the provider id as well/);
   assert.deepEqual((await accounts.status('alice')).keys.map((k) => k.provider).sort(), ['anthropic', 'openai']);
   // Remove one: the other takes over.
   const after = await manage.removeKey({ provider: 'openai' });

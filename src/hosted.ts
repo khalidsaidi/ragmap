@@ -387,6 +387,7 @@ export function hostedManage(opts: { accounts: Accounts; principal: Principal; f
     },
     async addKey({ key, provider, model }) {
       if (provider && !isProvider(provider)) throw new AccountError(`RAGMap does not know a provider called ${provider}. ragmap_models lists them.`);
+      if (!provider && !detectProvider(key.trim())) throw new AccountError('RAGMap could not tell which provider that key is from. Pass the provider id as well (ragmap_models lists them).');
       await opts.accounts.saveKey(tenant, key.trim(), { provider, model, fetch: opts.fetch });
       return settings();
     },
