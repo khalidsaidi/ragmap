@@ -121,7 +121,9 @@
           var hay = (m.name + ' ' + m.id).toLowerCase();
           var score = 1000 - i;
           for (var q = 0; q < query.length; q++) { if (hay.indexOf(query[q]) >= 0) score += 2000; else if (pHay.indexOf(query[q]) >= 0) score += 500; else return; }
-          if (p.popular) score += 300;
+          // Well-known providers first; narrow-purpose models (medical, audio, image…) after the general ones.
+          if (p.popular) score += 3000;
+          if (/healthcare|audio|image|tts|transcri|embed|guard|safety|live|realtime|vision|instruct/i.test(m.id + ' ' + m.name)) score -= 1500;
           found.push({ p: p, m: m, score: score });
         });
       });
