@@ -60,15 +60,23 @@
 
   </div>
   <div class="panel">
-  <h2>Your own sources</h2>
-  <p>Knowledge servers only you may search, such as ones that need a key: a company wiki, a paid database. Questions you ask can use them next to the public list.</p>
+  <h2>Services that need a key</h2>
+  <p>The public list is searched for every question already: there is nothing to add for it. Add a service here only when it needs a key of yours, such as a paid database or your company's wiki. Only you can search what you add.</p>
   <ul id="source-list"></ul>
-  <h3>Add a source</h3>
-  <form id="source-form">
-    <p><label>Its address <input id="source-url" type="text" inputmode="url" autocomplete="off" required placeholder="https://wiki.acme.example/mcp"></label> <span class="meta">Paste the server's MCP address. RAGMap connects to it and works out its name and what it knows.</span></p>
-    <p><label>Its key, if it needs one <input id="source-key" type="password" autocomplete="off"></label> <span class="meta">Stored encrypted, never shown again, and sent to this source's own address only.</span></p>
-    <p class="actions"><button type="submit" id="source-add">Add source</button> <span id="source-state" class="meta" role="status"></span></p>
-  </form>
+
+  <h3>Add one</h3>
+  <p><label for="keyed-q">Find the service</label><input id="keyed-q" type="search" autocomplete="off" placeholder="Search 1,300+ services, for example: patents, Notion, legal research"></p>
+  <p id="keyed-state" class="meta" role="status"></p>
+  <div id="keyed-results"></div>
+
+  <details id="by-address">
+    <summary>Not in the list? Add it by its address</summary>
+    <form id="source-form">
+      <p><label>Its address <input id="source-url" type="text" inputmode="url" autocomplete="off" required placeholder="https://wiki.acme.example/mcp"></label> <span class="meta">Paste the server's MCP address. RAGMap connects to it and works out its name and what it knows.</span></p>
+      <p><label>Its key, if it needs one <input id="source-key" type="password" autocomplete="off"></label> <span class="meta">Stored encrypted, never shown again, and sent to this service's own address only.</span></p>
+      <p class="actions"><button type="submit" id="source-add">Add it</button> <span id="source-state" class="meta" role="status"></span></p>
+    </form>
+  </details>
   </div>
   <div class="panel">
   <h2>Connect your AI assistant</h2>

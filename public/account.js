@@ -101,6 +101,59 @@
       .then(function () { button.disabled = false; });
   });
 
+  // Pick a service that needs a key from the registry's list, then give only the key.
+  var keyed = null;
+  function loadKeyed() {
+    keyed = keyed || fetch('/keyed.json').then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (d) { return d.servers; });
+    return keyed.catch(function () { keyed = null; throw new Error('The list of services could not be loaded. Add it by its address below.'); });
+  }
+  function terms(text) { return String(text || '').toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return w.length > 1; }); }
+  function renderKeyed() {
+    var query = terms($('keyed-q').value), box = $('keyed-results');
+    box.textContent = '';
+    if (!query.length) { $('keyed-state').textContent = ''; return; }
+    loadKeyed().then(function (all) {
+      var found = all.map(function (s) {
+        var hay = (s.name + ' ' + (s.title || '') + ' ' + (s.description || '')).toLowerCase();
+        var title = ((s.title || '') + ' ' + s.name).toLowerCase();
+        var score = 0;
+        query.forEach(function (w) { if (title.indexOf(w) >= 0) score += 3; else if (hay.indexOf(w) >= 0) score += 1; else score -= 100; });
+        return { s: s, score: score };
+      }).filter(function (x) { return x.score > 0; }).sort(function (a, b) { return b.score - a.score || a.s.name.localeCompare(b.s.name); });
+      $('keyed-state').textContent = found.length ? (found.length > 6 ? 'Showing 6 of ' + found.length + '. Type more to narrow it down.' : '') : 'Nothing by that name. You can add it by its address below.';
+      box.textContent = '';
+      found.slice(0, 6).forEach(function (x) { box.appendChild(keyedRow(x.s)); });
+    }).catch(function (err) { $('keyed-state').textContent = err.message; });
+  }
+  function keyedRow(s) {
+    var row = document.createElement('article'); row.className = 'result';
+    var h = document.createElement('h3'); h.className = 'knows'; h.textContent = s.title || s.name;
+    var d = document.createElement('p'); d.className = 'from'; d.textContent = s.description || s.name;
+    var form = document.createElement('form'); form.className = 'key-row';
+    var label = document.createElement('label'); label.textContent = 'Your key for it ';
+    var input = document.createElement('input'); input.type = 'password'; input.autocomplete = 'off'; input.required = true;
+    label.appendChild(input);
+    var hint = document.createElement('span'); hint.className = 'meta'; hint.textContent = s.hint || 'Get it from your account with this service.';
+    var actions = document.createElement('p'); actions.className = 'actions';
+    var add = document.createElement('button'); add.type = 'submit'; add.className = 'small'; add.textContent = 'Add';
+    var state = document.createElement('span'); state.className = 'meta'; state.setAttribute('role', 'status');
+    actions.appendChild(add); actions.appendChild(state);
+    form.appendChild(label); form.appendChild(hint); form.appendChild(actions);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      add.disabled = true;
+      state.textContent = 'Checking the key with the service…';
+      api('PUT', '', { addSource: { url: s.url, key: input.value, header: s.header, name: s.title || s.name } })
+        .then(function (a) { $('keyed-q').value = ''; renderKeyed(); show(a); say((s.title || s.name) + ' added.'); })
+        .catch(function (err) { add.disabled = false; state.textContent = err && err.message ? err.message : 'That did not work. Try again.'; });
+    });
+    row.appendChild(h); row.appendChild(d); row.appendChild(form);
+    return row;
+  }
+  var keyedTimer;
+  $('keyed-q').addEventListener('input', function () { clearTimeout(keyedTimer); keyedTimer = setTimeout(renderKeyed, 150); });
+  $('keyed-q').addEventListener('focus', function () { loadKeyed().catch(function () {}); });
+
   // Servers answer in JSON or Markdown. A quote is shown as plain words: the same text, without the punctuation of the format.
   function tidy(quote) {
     return String(quote).replace(/\\n|\\t/g, ' ').replace(/\\"/g, '"')

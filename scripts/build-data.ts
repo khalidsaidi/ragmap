@@ -11,6 +11,7 @@ const REGISTRY = 'https://registry.modelcontextprotocol.io';
 const ROOT = new URL('../', import.meta.url);
 const SERVERS_PATH = new URL('data/servers.json', ROOT);
 const LABELS_PATH = new URL('data/labels.json', ROOT);
+const KEYED_PATH = new URL('data/keyed.json', ROOT);
 const README_PATH = new URL('README.md', ROOT);
 const MODEL = 'claude-opus-5-5';
 const KEEP_FAILING_DAYS = 3;
@@ -52,6 +53,33 @@ function remoteUrl(server: any): string | null {
     return remote.url;
   }
   return null;
+}
+
+export type KeyedServer = { name: string; title: string | null; description: string | null; url: string; header: string; hint: string | null };
+
+// Servers the main list can't hold because they need a key, so they can't be checked: listed as the
+// registry describes them, for people to add to their own account with their own key.
+export function keyedServers(registry: any[]): KeyedServer[] {
+  const out: KeyedServer[] = [];
+  for (const server of registry) {
+    if (!CANDIDATE.test(`${server.name} ${server.title ?? ''} ${server.description ?? ''}`)) continue;
+    for (const remote of server.remotes ?? []) {
+      if (remote?.type !== 'streamable-http' || typeof remote.url !== 'string' || remote.url.includes('{') || !remote.url.startsWith('https://')) continue;
+      const required = (remote.headers ?? []).filter((h: any) => h?.isRequired);
+      // One key in one header is what the account page can ask for.
+      if (required.length !== 1 || !/^[A-Za-z0-9-]{1,60}$/.test(String(required[0].name ?? ''))) continue;
+      out.push({
+        name: server.name,
+        title: server.title ?? null,
+        description: server.description ? String(server.description).slice(0, 240) : null,
+        url: remote.url,
+        header: required[0].name,
+        hint: required[0].description ? String(required[0].description).slice(0, 160) : null
+      });
+      break;
+    }
+  }
+  return out.sort((a, b) => a.name.localeCompare(b.name));
 }
 
 function findReply(text: string, id: unknown): any {
@@ -248,6 +276,10 @@ async function main() {
   const pendingOut = process.argv.includes('--pending') ? process.argv[process.argv.indexOf('--pending') + 1] : null;
 
   const registry = await fetchRegistry();
+  const keyed = keyedServers(registry);
+  await fs.writeFile(KEYED_PATH, JSON.stringify({ generatedAt: today, source: REGISTRY, count: keyed.length, servers: keyed }, null, 1) + '\n');
+  console.log(`servers that need a key ${keyed.length}`);
+  if (process.argv.includes('--keyed-only')) return;
   const candidates = registry
     .map((server) => ({ server, url: remoteUrl(server) }))
     .filter((c): c is { server: any; url: string } => !!c.url)

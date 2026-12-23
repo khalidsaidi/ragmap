@@ -124,3 +124,9 @@ html.app-shell-ios [data-hide-in-ios-app] { display: none !important; }
 #ask-form { max-width: none; }
 .sources .server .id { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
 #need-key { padding: 16px 24px; border-color: var(--gold); font-weight: 600; }
+#keyed-results .result:last-child { border-bottom: 0; }
+.key-row { display: grid; gap: 8px; max-width: 520px; margin-top: 8px; }
+.key-row .actions { margin: 0; }
+details { margin-top: 20px; }
+summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 6px 0; }
+details[open] summary { margin-bottom: 12px; }
