@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-23T02:29:33.129Z",
+ "generatedAt": "2026-12-23T13:49:46.437Z",
  "source": "https://registry.modelcontextprotocol.io",
- "count": 1317,
+ "count": 1325,
  "servers": [
   {
    "name": "ae.waggle/fenlight",
@@ -1988,14 +1988,6 @@
    "hint": "Your DecideBuild API key. Make one in Settings, API keys."
   },
   {
-   "name": "com.descovo/descovo",
-   "title": "Descovo — B2B contact data",
-   "description": "B2B contact data for AI agents: search 700M+ people, reveal work emails. Pay per record.",
-   "url": "https://mcp.descovo.com/mcp",
-   "header": "x-api-key",
-   "hint": "Descovo API key from https://descovo.com/app/keys (free account includes 500 credits)"
-  },
-  {
    "name": "com.diagramreply/diagramreply",
    "title": "DiagramReply",
    "description": "Turn AI chat answers into interactive Bento cards, checklists, diagrams, charts, and calculators.",
@@ -3572,6 +3564,14 @@
    "hint": "Your The Jobs API key from https://thejobsapi.com"
   },
   {
+   "name": "com.thelawschoolhub.saulve/saulve-ai",
+   "title": "Saulve AI Legal Intelligence",
+   "description": "Legal drafting, contract redlining, 11.8M TLSH verified case-law research, and legal summaries.",
+   "url": "https://saulve.thelawschoolhub.com/api/mcp",
+   "header": "Authorization",
+   "hint": "Bearer sk_saulve_v1_... (Personal API key from https://saulve.thelawschoolhub.com/integrations)"
+  },
+  {
    "name": "com.thenextgennexus/academic-research-mcp-server",
    "title": null,
    "description": "arXiv and OpenAlex/Crossref paper search (an open Google Scholar alternative) as agent tools.",
@@ -3922,6 +3922,14 @@
    "url": "https://useorpheus.com/mcp",
    "header": "Authorization",
    "hint": "Bearer token from Orpheus (Account and security, AI apps): Bearer oc_mcp_..."
+  },
+  {
+   "name": "com.useseech/seech",
+   "title": "Seech Team Knowledge",
+   "description": "Search Seech team knowledge, confirmed decisions, and current organizational state.",
+   "url": "https://useseech.com/mcp",
+   "header": "Authorization",
+   "hint": "Read-only Seech agent token. Create one with /mcp connect in Discord."
   },
   {
    "name": "com.useskillpedia/skillpedia",
@@ -6524,6 +6532,22 @@
    "hint": "Apify API token formatted as: Bearer <APIFY_TOKEN>"
   },
   {
+   "name": "io.github.Devansh-365/google-lens-ocr",
+   "title": "Google Lens OCR and Reverse Image Search",
+   "description": "Google Lens OCR for images and PDFs, plus Google Lens and Yandex reverse image search",
+   "url": "https://mcp.apify.com?tools=getascraper/google-lens-ocr,getascraper/google-lens-visual-search,getascraper/yandex-reverse-image-scraper",
+   "header": "Authorization",
+   "hint": "Apify API token sent as: Bearer <your Apify token>. Needed because the actors run on your Apify account."
+  },
+  {
+   "name": "io.github.Devansh-365/kdp-niche-research",
+   "title": "Amazon KDP Book Niche Research",
+   "description": "Amazon KDP niche research: Best Sellers Rank, prices, ratings and competition per keyword",
+   "url": "https://mcp.apify.com?tools=getascraper/kdp-book-niche-analyzer",
+   "header": "Authorization",
+   "hint": "Apify API token sent as: Bearer <your Apify token>. Needed because the actors run on your Apify account."
+  },
+  {
    "name": "io.github.devladpopov/uk-company-data",
    "title": null,
    "description": "Every UK company plus 35M Companies House accounts since 2008: lookup, search, alerts.",
@@ -7316,6 +7340,14 @@
    "hint": "Bearer token from your DoableClaw account (Account -> API Access -> Keys). Format: 'Bearer <token>'."
   },
   {
+   "name": "io.github.ImagiflyAI/imagifly-mcp",
+   "title": "Imagifly",
+   "description": "Generate images and videos, compare models and retrieve results from Imagifly.",
+   "url": "https://imagifly.net/api/mcp",
+   "header": "X-API-Key",
+   "hint": "Imagifly API key from https://imagifly.net/developer"
+  },
+  {
    "name": "io.github.imbertjules/research-papers-mcp-server",
    "title": "Research MCP Server: PubMed, arXiv & ClinicalTrials",
    "description": "Search PubMed, arXiv, and ClinicalTrials.gov. Returns citations, abstracts, and trial records.",
@@ -7330,6 +7362,14 @@
    "url": "https://mcp.influship.com/mcp",
    "header": "X-API-Key",
    "hint": "Your Influship API key from https://developers.influship.com"
+  },
+  {
+   "name": "io.github.inkset-labs/company-registry-lookup",
+   "title": "Company Registry Lookup: UK, Colombia, Argentina",
+   "description": "Check a company by its official number in the UK, Colombia or Argentina, or by LEI (GLEIF).",
+   "url": "https://mcp.apify.com/?tools=inkset-labs/company-registry-lookup",
+   "header": "Authorization",
+   "hint": "Your Apify API token as a Bearer token (Apify Console > Settings > API & Integrations). Runs are billed to your Apify account, pay per company."
   },
   {
    "name": "io.github.ip930/patentmax",
@@ -7522,6 +7562,14 @@
    "url": "https://jusouai.cn/mcp",
    "header": "Authorization",
    "hint": "Bearer <你的聚搜GO API Key>（在 jusouai.cn 控制台获取，形如 Bearer jsk_...）"
+  },
+  {
+   "name": "io.github.launchtik/vaundro",
+   "title": "Vaundro",
+   "description": "Read-only access to your team's customer interviews: transcripts, highlights, tags and search.",
+   "url": "https://app.vaundro.com/mcp",
+   "header": "Authorization",
+   "hint": "Bearer followed by a read API token from Vaundro settings"
   },
   {
    "name": "io.github.laxiadi/academic-literature-monitor",
@@ -9364,6 +9412,14 @@
    "hint": "Your EveryInfra API key as a Bearer token. Create one under API Keys at https://everyinfra.com/app?ref=d1-mcp-reg-b1. Listing tools works without it; calling a "
   },
   {
+   "name": "io.github.XieWxx/maxhub-social-data",
+   "title": "MaxHub Social Data",
+   "description": "Search posts, videos, creators and trends across TikTok, Douyin, Xiaohongshu and 19 platforms.",
+   "url": "https://www.aconfig.cn/mcp",
+   "header": "x-api-key",
+   "hint": "MaxHub API key from https://www.aconfig.cn"
+  },
+  {
    "name": "io.github.xllinbupt/liepin-jobs",
    "title": "Liepin Jobs",
    "description": "Liepin job search and resume workflows backed by the official Liepin MCP server.",
@@ -9692,14 +9748,6 @@
    "hint": "Twelvelabs API key for authentication"
   },
   {
-   "name": "io.veriphone/mcp",
-   "title": "Veriphone",
-   "description": "Phone number validation and carrier lookup for 243 countries. 1,000 free lookups a month.",
-   "url": "https://mcp.veriphone.io",
-   "header": "Authorization",
-   "hint": "Bearer <your Veriphone API key> — get one free at https://veriphone.io/signup"
-  },
-  {
    "name": "io.vertiscale/phones",
    "title": "Vertiscale phones",
    "description": "Real iPhones your AI agent drives over MCP: post on TikTok, Instagram, YouTube, answer comments.",
@@ -9908,6 +9956,14 @@
    "hint": "Bearer token: 'Bearer sap_pat_...' from My Account → MCP Access"
   },
   {
+   "name": "net.sendsheep/sendsheep",
+   "title": "SendSheep",
+   "description": "One support inbox for all your products: read, search, draft; sends only with your approval.",
+   "url": "https://app.sendsheep.net/api/mcp",
+   "header": "Authorization",
+   "hint": "Bearer API key from SendSheep Settings → API keys"
+  },
+  {
    "name": "net.subimpact/subseo",
    "title": "subSEO",
    "description": "SEO and AI-answer (AEO) site audits: crawl issues, fix-first lists, E-E-A-T and Search Console data",
@@ -9946,6 +10002,14 @@
    "url": "https://api.wanmi.net/open/v1/mcp/transport",
    "header": "Authorization",
    "hint": "Bearer API key created in the Wanmi.AI console. Listing tools needs no key; calling tools does. Each API has a free daily quota, then per-call billing."
+  },
+  {
+   "name": "net.youtubetranscript/mcp",
+   "title": "YouTubeTranscript.net",
+   "description": "Search YouTube, get transcripts with timestamps, run playlist batches, read your library.",
+   "url": "https://mcp.youtubetranscript.net/mcp",
+   "header": "Authorization",
+   "hint": "Bearer followed by your YouTubeTranscript.net API key (ytt_...), created at https://youtubetranscript.net/account/api-keys"
   },
   {
    "name": "network.smartgate/smartgate",

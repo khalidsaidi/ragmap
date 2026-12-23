@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T03:26:02.204Z",
+ "generatedAt": "2026-12-23T14:21:19.562Z",
  "source": "https://models.dev/api.json",
  "count": 235,
  "providers": [
@@ -727,13 +727,13 @@
      "released": "2026-09-22"
     },
     {
-     "id": "fireworks/ember-1",
-     "name": "Ember-1",
+     "id": "openai/gpt-6-luna",
+     "name": "GPT-6 Luna",
      "released": "2026-09-22"
     },
     {
-     "id": "openai/gpt-6-luna",
-     "name": "GPT-6 Luna",
+     "id": "openai/gpt-6-luna-pro",
+     "name": "GPT-6 Luna Pro",
      "released": "2026-09-22"
     }
    ]
@@ -6084,11 +6084,6 @@
      "released": "2025-09-23"
     },
     {
-     "id": "hermes-4-405b",
-     "name": "Hermes 4 405B",
-     "released": "2025-08-26"
-    },
-    {
      "id": "gpt-oss-120b",
      "name": "GPT OSS 120B",
      "released": "2025-08-05"
@@ -6102,6 +6097,11 @@
      "id": "qwen3-coder-30b-a3b-instruct",
      "name": "Qwen3-Coder 30B-A3B Instruct",
      "released": "2025-07-31"
+    },
+    {
+     "id": "codestral-2508",
+     "name": "Codestral 25.08",
+     "released": "2025-07-30"
     }
    ]
   },
@@ -11299,22 +11299,22 @@
     },
     {
      "id": "anthropic/claude-sonnet-5.6",
-     "name": "Anthropic: Claude Sonnet 5.6",
+     "name": "Anthropic: Claude Sonnet 5.6 (new)",
      "released": "2026-12-21"
     },
     {
      "id": "deepseek/deepseek-v4.1-flash-1214-ultrafast",
-     "name": "DeepSeek: DeepSeek V4.1 Flash 1214 Ultrafast",
+     "name": "DeepSeek: DeepSeek V4.1 Flash 1214 Ultrafast (new)",
      "released": "2026-12-21"
     },
     {
      "id": "subquadratic/subq-savant-1.5",
-     "name": "Subquadratic: SubQ Savant 1.5",
+     "name": "Subquadratic: SubQ Savant 1.5 (new)",
      "released": "2026-12-21"
     },
     {
      "id": "prime-intellect/intellect-4",
-     "name": "Prime Intellect: INTELLECT-4",
+     "name": "Prime Intellect: INTELLECT-4 (new)",
      "released": "2026-12-19"
     },
     {
@@ -11324,7 +11324,7 @@
     },
     {
      "id": "google/gemini-helium",
-     "name": "Google: Gemini Helium",
+     "name": "Google: Gemini Helium (new)",
      "released": "2026-12-18"
     },
     {
@@ -11334,17 +11334,17 @@
     },
     {
      "id": "mistralai/mistral-5-flash",
-     "name": "Mistral: Mistral 5 Flash",
+     "name": "Mistral: Mistral 5 Flash (new)",
      "released": "2026-12-17"
     },
     {
      "id": "mistralai/mistral-5-nano",
-     "name": "Mistral: Mistral 5 Nano",
+     "name": "Mistral: Mistral 5 Nano (new)",
      "released": "2026-12-17"
     },
     {
      "id": "nex-agi/nex-ic",
-     "name": "Nex AGI: Nex-IC",
+     "name": "Nex AGI: Nex-IC (new)",
      "released": "2026-12-17"
     },
     {
@@ -12179,6 +12179,11 @@
      "released": "2026-11-20"
     },
     {
+     "id": "inference.net/inkling-2-mini",
+     "name": "Inkling 2 Mini (Inference.net)",
+     "released": "2026-11-20"
+    },
+    {
      "id": "prime-intellect/inkling-2-mini",
      "name": "Inkling 2 Mini (Prime Intellect)",
      "released": "2026-11-20"
@@ -12272,11 +12277,6 @@
      "id": "google-vertex/gemini-4-carbon",
      "name": "Gemini 4 Carbon (Google Vertex AI)",
      "released": "2026-11-10"
-    },
-    {
-     "id": "anthropic/claude-fable-5-2",
-     "name": "Claude Fable 5.2 (Anthropic)",
-     "released": "2026-11-09"
     }
    ]
   },
@@ -18018,6 +18018,16 @@
    ],
    "models": [
     {
+     "id": "claude-opus-5-6",
+     "name": "Claude Opus 5.6",
+     "released": "2026-12-21"
+    },
+    {
+     "id": "claude-sonnet-5-6",
+     "name": "Claude Sonnet 5.6",
+     "released": "2026-12-21"
+    },
+    {
      "id": "deepseek-v4.1-flash-1214",
      "name": "DeepSeek V4.1 Flash 1214",
      "released": "2026-12-14"
@@ -20521,11 +20531,6 @@
      "released": "2026-09-10"
     },
     {
-     "id": "inclusionai/ling-3.0-flash-sante",
-     "name": "Ling 3.0 Flash Sante",
-     "released": "2026-09-04"
-    },
-    {
      "id": "openai/gpt-6-astra",
      "name": "GPT-6 Astra",
      "released": "2026-09-04"
@@ -20639,6 +20644,11 @@
      "id": "google/gemini-3.6-flash",
      "name": "Gemini 3.6 Flash",
      "released": "2026-07-21"
+    },
+    {
+     "id": "moonshotai/kimi-k3",
+     "name": "Kimi K3",
+     "released": "2026-07-16"
     }
    ]
   },
