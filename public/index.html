@@ -69,12 +69,11 @@
 <h3>Set it up, hosted</h3>
 <ol>
   <li>Open <a href="/account">ragmap.xyz/account</a> and sign in with Google.</li>
-  <li>Get an API key from a model provider you have an account with: <a href="https://console.anthropic.com/settings/keys">Anthropic</a>, <a href="https://platform.openai.com/api-keys">OpenAI</a>, <a href="https://aistudio.google.com/apikey">Google Gemini</a> or <a href="https://openrouter.ai/keys">OpenRouter</a>.</li>
-  <li>On the account page choose that provider, paste the key under "Your model key" and save. It is stored encrypted and never shown again.</li>
+  <li>Choose the AI model that writes your answers, from 235 providers (Claude, GPT, Gemini, Grok, Mistral, Llama, DeepSeek and many more), and paste your own key for it. There is a link to where each provider gives you one.</li>
   <li>Ask right there on the account page, or connect <code>https://ragmap.xyz/ask</code> in your AI client, for example <code>claude mcp add --transport http ragmap-ask https://ragmap.xyz/ask</code>. It sends you to RAGMap once to allow it.</li>
 </ol>
 <h3>Or run it on your machine</h3>
-<p><code>ANTHROPIC_API_KEY=your-key npx -y @khalidsaidi/ragmap-mcp</code>. For another provider: <code>RAGMAP_PROVIDER=openai OPENAI_API_KEY=your-key RAGMAP_MODEL=model-name npx -y @khalidsaidi/ragmap-mcp</code> (also <code>gemini</code> with <code>GEMINI_API_KEY</code>, <code>openrouter</code> with <code>OPENROUTER_API_KEY</code>). The key stays on your machine.</p>
+<p><code>ANTHROPIC_API_KEY=your-key npx -y @khalidsaidi/ragmap-mcp</code>. For another provider, set its key and name it: <code>RAGMAP_PROVIDER=openai OPENAI_API_KEY=your-key npx -y @khalidsaidi/ragmap-mcp</code> (the same for <code>google</code>, <code>openrouter</code>, <code>groq</code>, <code>mistral</code>, <code>xai</code>, <code>deepseek</code> and the rest). The key stays on your machine.</p>
 <p>Answers are written with your key, on your account with that provider: RAGMap pays for nothing. Your question is sent to the servers it picks, which are run by third parties, and to the model provider you chose. You can also add servers that need a key as your own sources; only you can search them. See <a href="/privacy">privacy</a>.</p>
 
 <h2>Where RAGMap is listed</h2>

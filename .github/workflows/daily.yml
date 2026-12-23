@@ -38,6 +38,9 @@ jobs:
           key: embed-multilingual-e5-small-q8
       - name: Embed the new list
         run: npm run vectors
+      - name: Refresh the list of model providers
+        # A failed download keeps yesterday's list.
+        run: npm run providers || echo "::warning::model provider list not refreshed"
       - run: npm test
       - name: Gates (freshness, retrieval, latency)
         run: npm run gates

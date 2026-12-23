@@ -45,25 +45,22 @@
   <div class="panel" id="key-panel">
   <h2>The AI model that writes your answers</h2>
   <p id="key-state" class="saved"></p>
-  <div id="key-change" hidden>
-    <p><label for="model-pick">Model</label><select id="model-pick"></select> <span class="meta" id="model-note"></span></p>
-    <h3>Your keys</h3>
-    <ul id="key-list"></ul>
-  </div>
-  <div id="key-entry">
-    <p id="key-why">Answers are written by an AI model, on a key of your own, so the cost is on your account with that provider and RAGMap pays for nothing.</p>
+  <p id="key-why">Answers are written by an AI model of your choice, on a key of your own, so the cost is on your account with that provider and RAGMap pays for nothing.</p>
+  <h3 id="choose-title">Choose a model</h3>
+  <p class="chips" id="provider-chips"></p>
+  <p><label for="model-q">Or search every model and provider</label><input id="model-q" type="search" autocomplete="off" placeholder="For example: GPT, Gemini, Claude, Llama, Mistral, DeepSeek, Grok"></p>
+  <p id="model-state" class="meta" role="status"></p>
+  <div id="model-results"></div>
+  <details id="paste-first">
+    <summary>Already have a key? Paste it and RAGMap picks the model</summary>
     <form id="key-form">
-      <p><label for="key" id="key-label">Paste your API key</label><input id="key" type="password" autocomplete="off" required placeholder="From Anthropic, OpenAI, Google Gemini or OpenRouter"></p>
-      <p class="chips" id="provider-pick" hidden><span class="meta">Which provider is it from?</span>
-        <button type="button" class="chip" data-provider="anthropic">Anthropic</button>
-        <button type="button" class="chip" data-provider="openai">OpenAI</button>
-        <button type="button" class="chip" data-provider="gemini">Google Gemini</button>
-        <button type="button" class="chip" data-provider="openrouter">OpenRouter</button>
-      </p>
-      <p id="key-get" class="meta" hidden>No key yet? <a href="#" target="_blank" rel="noopener"></a>, then paste it here.</p>
+      <p><label for="key">Your API key</label><input id="key" type="password" autocomplete="off" required placeholder="From Anthropic, OpenAI, Google, OpenRouter, Groq or xAI"></p>
       <p class="actions"><button type="submit" id="key-save">Save key</button> <span id="key-progress" class="meta" role="status"></span></p>
     </form>
-    <p class="meta">Create a key at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Anthropic</a> (Claude), <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI</a> (GPT), <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google</a> (Gemini) or <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter</a> (many providers with one key), then paste it here. RAGMap works out which one it is, checks it, and picks a model. Keys are stored encrypted and never shown again.</p>
+  </details>
+  <div id="key-change" hidden>
+    <h3>Your keys</h3>
+    <ul id="key-list"></ul>
   </div>
   </div>
   <div class="panel">

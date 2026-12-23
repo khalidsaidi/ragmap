@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import { Accounts, memoryStore } from '../src/hosted.ts';
 import { ModelError, ModelSetupError } from '../src/model.ts';
 import { openAiCompatibleModel } from '../src/openai.ts';
-import { detectProvider, listModels, modelFromEnv, PROVIDERS } from '../src/providers.ts';
+import { checkKey, defaultModel, detectProvider, modelFor, modelFromEnv, provider as providerInfo, providers, useProviders, type ProviderInfo } from '../src/providers.ts';
+import { trim } from '../scripts/build-providers.ts';
 
 // A stand-in for an OpenAI-compatible API: records what it was sent and replies as told.
 function provider(reply: (body: any) => { status?: number; message?: unknown; text?: string }) {
@@ -75,103 +76,139 @@ test('other providers: problems on the caller\'s side are named, and bad output 
   await assert.rejects(ask(() => content({ claims: [] })), /wrong shape/);
 });
 
-test('Gemini is asked for low reasoning effort', async () => {
-  const { modelFor } = await import('../src/providers.ts');
-  const seen: any[] = [];
-  const original = globalThis.fetch;
-  globalThis.fetch = (async (url: string, init: RequestInit) => {
-    seen.push({ url: String(url), body: JSON.parse(String(init.body)) });
-    return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ insufficient: true, claims: [] }) } }] }));
-  }) as typeof fetch;
+// A small catalogue, so these tests don't depend on what models.dev lists today.
+const CATALOGUE: ProviderInfo[] = [
+  { id: 'anthropic', name: 'Anthropic', baseUrl: null, keysUrl: 'https://console.anthropic.com/settings/keys', env: ['ANTHROPIC_API_KEY'], popular: true, models: [{ id: 'claude-opus-5-6', name: 'Claude Opus 5.6', released: '2026-12-21' }, { id: 'claude-sonnet-5-6', name: 'Claude Sonnet 5.6', released: '2026-12-21' }] },
+  { id: 'openai', name: 'OpenAI', baseUrl: 'https://api.openai.com/v1', keysUrl: 'https://platform.openai.com/api-keys', env: ['OPENAI_API_KEY'], popular: true, models: [{ id: 'gpt-6-luna-healthcare', name: 'GPT-6 Luna Healthcare', released: '2026-12-01' }, { id: 'gpt-6.3-astra', name: 'GPT-6.3 Astra', released: '2026-11-01' }, { id: 'gpt-6.2-sol', name: 'GPT-6.2 Sol', released: '2026-09-01' }] },
+  { id: 'google', name: 'Google', baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai', keysUrl: 'https://aistudio.google.com/apikey', env: ['GOOGLE_API_KEY', 'GEMINI_API_KEY'], popular: true, models: [{ id: 'gemini-helium', name: 'Gemini Helium', released: '2026-12-10' }, { id: 'gemini-3.5-flash', name: 'Gemini 3.5 Flash', released: '2026-05-01' }, { id: 'gemini-3.8-flash', name: 'Gemini 3.8 Flash', released: '2026-10-01' }] },
+  { id: 'groq', name: 'Groq', baseUrl: 'https://api.groq.com/openai/v1', keysUrl: 'https://console.groq.com/keys', env: ['GROQ_API_KEY'], popular: true, models: [{ id: 'llama-5-70b', name: 'Llama 5 70B', released: '2026-08-01' }] },
+  { id: 'smallco', name: 'SmallCo', baseUrl: 'https://api.smallco.example/v1', keysUrl: null, env: ['SMALLCO_KEY'], models: [{ id: 'small-1', name: 'Small 1', released: null }] }
+];
+
+test('providers come from the catalogue: any of them works with its own key', async () => {
+  useProviders(CATALOGUE);
   try {
-    await modelFor({ provider: 'gemini', apiKey: 'x'.repeat(39), model: 'some-gemini-model' }).answer({ question: 'q', passages: [] });
-    await modelFor({ provider: 'openai', apiKey: 'x'.repeat(40), model: 'some-model' }).answer({ question: 'q', passages: [] });
+    assert.deepEqual(providers().map((p) => p.id), ['anthropic', 'openai', 'google', 'groq', 'smallco']);
+    assert.equal(providerInfo('gemini')!.id, 'google', 'the old name still works');
+    assert.equal(providerInfo('nope'), undefined);
+    // The default is the newest general model, never a specialty one; Gemini's is its newest numbered flash.
+    assert.equal(defaultModel('anthropic'), 'claude-opus-5-6');
+    assert.equal(defaultModel('openai'), 'gpt-6.3-astra');
+    assert.equal(defaultModel('google'), 'gemini-3.8-flash');
+    assert.equal(defaultModel('smallco'), 'small-1');
+
+    const seen: any[] = [];
+    const original = globalThis.fetch;
+    globalThis.fetch = (async (url: string, init: RequestInit) => {
+      seen.push({ url: String(url), auth: new Headers(init.headers).get('authorization'), body: JSON.parse(String(init.body)) });
+      return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ insufficient: true, claims: [] }) } }] }));
+    }) as typeof fetch;
+    try {
+      await modelFor({ provider: 'google', apiKey: 'g'.repeat(39) }).answer({ question: 'q', passages: [] });
+      await modelFor({ provider: 'groq', apiKey: 'gsk_' + 'x'.repeat(30), model: 'llama-5-70b' }).answer({ question: 'q', passages: [] });
+      await modelFor({ provider: 'smallco', apiKey: 's'.repeat(30) }).answer({ question: 'q', passages: [] });
+    } finally {
+      globalThis.fetch = original;
+    }
+    assert.deepEqual(seen.map((c) => [c.url, c.body.model, c.body.reasoning_effort ?? null]), [
+      ['https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', 'gemini-3.8-flash', 'low'],
+      ['https://api.groq.com/openai/v1/chat/completions', 'llama-5-70b', null],
+      ['https://api.smallco.example/v1/chat/completions', 'small-1', null]
+    ]);
+    assert.equal(seen[1].auth, 'Bearer gsk_' + 'x'.repeat(30));
+    assert.throws(() => modelFor({ provider: 'groq' }), /no API key for Groq/);
+    assert.throws(() => modelFor({ provider: 'nope', apiKey: 'k' }), /does not know a provider called nope/);
   } finally {
-    globalThis.fetch = original;
+    useProviders(undefined);
   }
-  assert.match(seen[0].url, /generativelanguage\.googleapis\.com\/v1beta\/openai\/chat\/completions$/);
-  assert.equal(seen[0].body.reasoning_effort, 'low');
-  assert.equal(seen[1].url, 'https://api.openai.com/v1/chat/completions');
-  assert.equal(seen[1].body.reasoning_effort, undefined);
 });
 
 test('the npm package picks its provider from the environment', () => {
-  const k = 'x'.repeat(40);
-  assert.ok(modelFromEnv({}), 'nothing set: Anthropic, which may be signed in on this machine');
-  assert.ok(modelFromEnv({ ANTHROPIC_API_KEY: k, OPENAI_API_KEY: k }), 'Anthropic first when both are set');
-  assert.ok(modelFromEnv({ OPENAI_API_KEY: k, RAGMAP_MODEL: 'some-model' }), 'the provider whose key is set');
-  assert.ok(modelFromEnv({ RAGMAP_PROVIDER: 'Gemini', GEMINI_API_KEY: k, RAGMAP_MODEL: 'some-model' }));
-  assert.throws(() => modelFromEnv({ OPENAI_API_KEY: k }), /Set RAGMAP_MODEL/);
-  assert.throws(() => modelFromEnv({ RAGMAP_PROVIDER: 'openrouter', RAGMAP_MODEL: 'm' }), /OPENROUTER_API_KEY is not set/);
-  assert.throws(() => modelFromEnv({ RAGMAP_PROVIDER: 'mistral' }), /Use one of: anthropic, openai, gemini, openrouter/);
-  for (const p of Object.values(PROVIDERS)) assert.match(p.keysUrl, /^https:\/\//);
+  useProviders(CATALOGUE);
+  try {
+    const k = 'x'.repeat(40);
+    assert.ok(modelFromEnv({}), 'nothing set: Anthropic, which may be signed in on this machine');
+    assert.ok(modelFromEnv({ ANTHROPIC_API_KEY: k, OPENAI_API_KEY: k }), 'Anthropic first when both are set');
+    assert.ok(modelFromEnv({ OPENAI_API_KEY: k }), 'the provider whose key is set, on its default model');
+    assert.ok(modelFromEnv({ RAGMAP_PROVIDER: 'Gemini', GEMINI_API_KEY: k }));
+    assert.ok(modelFromEnv({ RAGMAP_PROVIDER: 'smallco', RAGMAP_API_KEY: k }), 'any provider in the catalogue, with a generic key variable');
+    assert.throws(() => modelFromEnv({ RAGMAP_PROVIDER: 'groq' }), /GROQ_API_KEY is not set/);
+    assert.throws(() => modelFromEnv({ RAGMAP_PROVIDER: 'nope' }), /RAGMap does not know/);
+  } finally {
+    useProviders(undefined);
+  }
 });
 
-test('accounts: a key is saved with its provider and model', async () => {
-  const accounts = new Accounts(memoryStore(), Buffer.alloc(32, 7));
-  const anthropic = 'sk-ant-api03-' + 'a'.repeat(40) + 'WXYZ';
-  await accounts.setKey('alice', anthropic);
-  assert.deepEqual(await accounts.model('alice'), { provider: 'anthropic', apiKey: anthropic, model: undefined });
-  assert.equal((await accounts.status('alice')).model, 'claude-opus-5-6');
-  await accounts.setKey('alice', 'sk-proj-' + 'b'.repeat(40) + 'ABCD', 'openai', 'some-model');
-  assert.deepEqual(await accounts.status('alice'), { hasKey: true, keyEnding: 'ABCD', provider: 'openai', model: 'some-model', keys: [{ provider: 'anthropic', name: 'Anthropic', ending: 'WXYZ' }, { provider: 'openai', name: 'OpenAI', ending: 'ABCD' }], sources: [] });
-  await assert.rejects(accounts.setKey('alice', 'sk-proj-' + 'b'.repeat(40), 'openai'), /which OpenAI model/);
-  await assert.rejects(accounts.setKey('alice', 'sk-proj-' + 'b'.repeat(40), 'mistral', 'm'), /Choose one of/);
-  await assert.rejects(accounts.setKey('alice', 'short', 'gemini', 'm'), /Google Gemini API key/);
-  await assert.rejects(accounts.setKey('alice', 'has spaces ' + 'b'.repeat(30), 'openai', 'm'), /API key/);
-  await assert.rejects(accounts.setKey('alice', anthropic, 'anthropic', 'bad model name!'), /model name/);
-  await assert.rejects(accounts.setKey('alice', 'sk-proj-' + 'b'.repeat(40), 'anthropic'), /sk-ant-/);
-  await accounts.removeKey('alice');
-  await accounts.removeKey('alice');
-  assert.equal(await accounts.model('alice'), null);
-  assert.deepEqual(await accounts.status('alice'), { hasKey: false, keyEnding: null, provider: null, model: null, keys: [], sources: [] });
+test('a key is recognised by its shape and checked with its provider before it is saved', async () => {
+  useProviders(CATALOGUE);
+  try {
+    assert.equal(detectProvider('sk-ant-api03-abc'), 'anthropic');
+    assert.equal(detectProvider('AIzaSyabc'), 'google');
+    assert.equal(detectProvider('gsk_abc'), 'groq');
+    assert.equal(detectProvider('sk-proj-abc'), 'openai');
+    assert.equal(detectProvider('sk-or-v1-abc'), null, 'OpenRouter is not in this catalogue');
+    assert.equal(detectProvider('something-else'), null);
+
+    const calls: string[] = [];
+    const api = (status: number) => (async (url: string) => { calls.push(String(url)); return new Response('{"data":[],"has_more":false}', { status, headers: { 'content-type': 'application/json' } }); }) as typeof fetch;
+    await checkKey('openai', 'sk-x', api(200));
+    assert.equal(calls[0], 'https://api.openai.com/v1/models');
+    await assert.rejects(checkKey('openai', 'sk-bad', api(401)), /OpenAI refused that key/);
+    await assert.rejects(checkKey('groq', 'gsk_bad', api(403)), /Groq refused that key/);
+    await checkKey('smallco', 'whatever', api(404));
+    await checkKey('anthropic', 'sk-ant-x', api(200));
+    await assert.rejects(checkKey('anthropic', 'sk-ant-bad', (async () => new Response(JSON.stringify({ type: 'error', error: { type: 'authentication_error', message: 'invalid x-api-key' } }), { status: 401, headers: { 'content-type': 'application/json' } })) as typeof fetch), /Anthropic refused that key/);
+
+    const accounts = new Accounts(memoryStore(), Buffer.alloc(32, 7));
+    const openai = 'sk-proj-' + 'b'.repeat(40) + 'ABCD';
+    // A key alone: the provider is read from it and its default model is used.
+    await accounts.saveKey('alice', openai, { fetch: api(200) });
+    assert.deepEqual(await accounts.model('alice'), { provider: 'openai', apiKey: openai, model: 'gpt-6.3-astra' });
+    // A model chosen first, then the key for its provider.
+    await accounts.saveKey('alice', 'gsk_' + 'c'.repeat(40) + 'GROQ', { provider: 'groq', model: 'llama-5-70b', fetch: api(200) });
+    const st = await accounts.status('alice');
+    assert.deepEqual([st.provider, st.providerName, st.model, st.modelName], ['groq', 'Groq', 'llama-5-70b', 'Llama 5 70B']);
+    assert.deepEqual(st.keys.map((k) => [k.provider, k.name, k.ending]), [['openai', 'OpenAI', 'ABCD'], ['groq', 'Groq', 'GROQ']]);
+    // Nothing is saved when the key is refused or its provider can't be told.
+    await assert.rejects(accounts.saveKey('carol', openai, { fetch: api(401) }), /refused that key/);
+    await assert.rejects(accounts.saveKey('carol', 'mystery-key-' + 'z'.repeat(30)), /could not tell which provider/);
+    assert.equal(await accounts.model('carol'), null);
+    await assert.rejects(accounts.setModel('dave', 'x-model'), /Save a key first/);
+    await assert.rejects(accounts.setKey('dave', openai, 'nope', 'm'), /does not know that provider/);
+    await assert.rejects(accounts.setKey('dave', 'short', 'google', 'm'), /a Google API key/);
+    await assert.rejects(accounts.setKey('dave', 'sk-proj-' + 'b'.repeat(40), 'anthropic'), /sk-ant-/);
+    await assert.rejects(accounts.setKey('dave', openai, 'openai', 'bad model name!'), /model name/);
+  } finally {
+    useProviders(undefined);
+  }
 });
 
-test('a pasted key is enough: the provider is read from it, it is checked, and a model is picked', async () => {
-  assert.equal(detectProvider('sk-ant-api03-abc'), 'anthropic');
-  assert.equal(detectProvider('sk-or-v1-abc'), 'openrouter');
-  assert.equal(detectProvider('AIzaSyabc'), 'gemini');
-  assert.equal(detectProvider('sk-proj-abc'), 'openai');
-  assert.equal(detectProvider('something-else'), null);
+test('the catalogue is built from models.dev: one-key providers and their structured-output models', () => {
+  const built = trim({
+    anthropic: { id: 'anthropic', name: 'Anthropic', npm: '@ai-sdk/anthropic', env: ['ANTHROPIC_API_KEY'], doc: 'https://docs.example/a', models: { a: { id: 'claude-x', name: 'Claude X', structured_output: true, release_date: '2026-01-01' } } },
+    openai: { id: 'openai', name: 'OpenAI', npm: '@ai-sdk/openai', env: ['OPENAI_API_KEY'], models: { old: { id: 'gpt-old', name: 'Old', structured_output: true, release_date: '2025-01-01' }, nw: { id: 'gpt-new', name: 'New', structured_output: true, release_date: '2026-06-01' }, no: { id: 'gpt-plain', name: 'Plain', structured_output: false }, img: { id: 'gpt-img', name: 'Img', structured_output: true, modalities: { output: ['image'] } }, dep: { id: 'gpt-gone', name: 'Gone', structured_output: true, status: 'deprecated' } } },
+    zeta: { id: 'zeta', name: 'Zeta', npm: '@ai-sdk/openai-compatible', api: 'https://api.zeta.example/v1/', env: ['ZETA_KEY'], doc: 'https://zeta.example/docs', models: { z: { id: 'z-1', name: 'Z1', structured_output: true } } },
+    bedrock: { id: 'amazon-bedrock', name: 'Amazon Bedrock', npm: '@ai-sdk/amazon-bedrock', env: [], models: { b: { id: 'b-1', structured_output: true } } },
+    templated: { id: 'templated', name: 'Templated', npm: '@ai-sdk/openai-compatible', api: 'https://${ACCOUNT}.example/v1', models: { t: { id: 't-1', structured_output: true } } },
+    plainhttp: { id: 'plainhttp', name: 'Plain', npm: '@ai-sdk/openai-compatible', api: 'http://plain.example/v1', models: { t: { id: 't-1', structured_output: true } } },
+    nomodels: { id: 'nomodels', name: 'None', npm: '@ai-sdk/openai-compatible', api: 'https://none.example/v1', models: { t: { id: 't-1', structured_output: false } } }
+  });
+  assert.deepEqual(built.map((p) => p.id), ['anthropic', 'openai', 'zeta'], 'popular first; cloud accounts, templated or plain-http addresses and providers with no usable model are left out');
+  assert.deepEqual(built[1].models.map((m) => m.id), ['gpt-new', 'gpt-old'], 'newest first; no image-only, deprecated or unstructured models');
+  assert.equal(built[1].baseUrl, 'https://api.openai.com/v1');
+  assert.equal(built[2].baseUrl, 'https://api.zeta.example/v1');
+  assert.equal(built[2].keysUrl, 'https://zeta.example/docs');
+  assert.equal(built[0].baseUrl, null);
+  assert.equal(built[0].popular, true);
+  assert.equal(built[2].popular, undefined);
+});
 
-  const api = (status: number, data: unknown[]) => (async (url: string, init: RequestInit) => {
-    calls.push({ url: String(url), headers: Object.fromEntries(new Headers(init.headers)) });
-    return new Response(JSON.stringify({ data, has_more: false }), { status, headers: { 'content-type': 'application/json' } });
-  }) as typeof fetch;
-  const calls: Array<{ url: string; headers: Record<string, string> }> = [];
-  // OpenAI: the newest general model first; audio, image and other special models left out.
-  const openai = await listModels('openai', 'sk-proj-x', api(200, [{ id: 'gpt-6.1-terra', created: 100 }, { id: 'gpt-live-1.2', created: 400 }, { id: 'gpt-6.3-astra', created: 300 }, { id: 'gpt-6.2-sol-healthcare', created: 350 }, { id: 'text-embedding-9', created: 500 }, { id: 'gpt-6.2-sol', created: 200 }]));
-  assert.deepEqual(openai, ['gpt-6.3-astra', 'gpt-6.2-sol', 'gpt-6.1-terra']);
-  assert.equal(calls[0].url, 'https://api.openai.com/v1/models');
-  assert.equal(calls[0].headers.authorization, 'Bearer sk-proj-x');
-  // Gemini: the newest numbered flash model first.
-  const gemini = await listModels('gemini', 'AIzax', api(200, [{ id: 'models/gemini-pro-latest' }, { id: 'models/gemini-3.5-flash' }, { id: 'models/gemini-3.8-flash' }, { id: 'models/gemini-3.8-live' }, { id: 'models/gemini-3.8-flash-lite' }, { id: 'models/gemini-nano-banana-3' }]));
-  assert.equal(gemini[0], 'gemini-3.8-flash');
-  assert.equal(gemini[1], 'gemini-3.5-flash');
-  assert.ok(!gemini.some((m) => /live|banana/.test(m)));
-  // Anthropic: the default first, with its own header.
-  const anthropic = await listModels('anthropic', 'sk-ant-x', api(200, [{ id: 'claude-sonnet-5-6' }, { id: 'claude-opus-5-6' }]));
-  assert.deepEqual(anthropic, ['claude-opus-5-6', 'claude-sonnet-5-6']);
-  assert.match(calls.at(-1)!.url, /^https:\/\/api\.anthropic\.com\/v1\/models/);
-  // A refused key is said plainly.
-  await assert.rejects(listModels('openai', 'sk-bad', api(401, [])), /OpenAI refused that key/);
-  await assert.rejects(listModels('anthropic', 'sk-ant-bad', (async () => new Response(JSON.stringify({ type: 'error', error: { type: 'authentication_error', message: 'invalid x-api-key' } }), { status: 401, headers: { 'content-type': 'application/json' } })) as typeof fetch), /Anthropic refused that key/);
-
-  const accounts = new Accounts(memoryStore(), Buffer.alloc(32, 7));
-  const key = 'sk-proj-' + 'b'.repeat(40) + 'ABCD';
-  const models = await accounts.saveKey('alice', key, { fetch: api(200, [{ id: 'gpt-6.2-sol', created: 200 }, { id: 'gpt-6.3-astra', created: 300 }]) });
-  assert.deepEqual(models, ['gpt-6.3-astra', 'gpt-6.2-sol']);
-  assert.deepEqual(await accounts.model('alice'), { provider: 'openai', apiKey: key, model: 'gpt-6.3-astra' });
-  await accounts.setModel('alice', 'gpt-6.2-sol');
-  assert.equal((await accounts.status('alice')).model, 'gpt-6.2-sol');
-  // Anthropic keeps its default; nothing is saved when the key is refused or its provider can't be told.
-  const ant = 'sk-ant-api03-' + 'a'.repeat(40) + 'WXYZ';
-  await accounts.saveKey('bob', ant, { fetch: api(200, [{ id: 'claude-opus-5-6' }]) });
-  assert.deepEqual(await accounts.status('bob'), { hasKey: true, keyEnding: 'WXYZ', provider: 'anthropic', model: 'claude-opus-5-6', keys: [{ provider: 'anthropic', name: 'Anthropic', ending: 'WXYZ' }], sources: [] });
-  await assert.rejects(accounts.saveKey('carol', key, { fetch: api(401, []) }), /refused that key/);
-  await assert.rejects(accounts.saveKey('carol', 'mystery-key-' + 'z'.repeat(30)), /could not tell which provider/);
-  assert.equal(await accounts.model('carol'), null);
-  await accounts.saveKey('carol', 'mystery-key-' + 'z'.repeat(30), { provider: 'openrouter', fetch: api(200, [{ id: 'vendor/model-a' }]) });
-  assert.equal((await accounts.model('carol'))!.model, 'openrouter/auto');
-  await assert.rejects(accounts.setModel('dave', 'x-model'), /Save a key first/);
+test('the shipped catalogue has the providers people expect', () => {
+  const ids = new Set(providers().map((p) => p.id));
+  for (const id of ['anthropic', 'openai', 'google', 'openrouter']) assert.ok(ids.has(id), id);
+  assert.ok(providers().length >= 50);
+  for (const p of providers()) {
+    assert.ok(p.models.length > 0 && (p.id === 'anthropic' || /^https:\/\//.test(p.baseUrl ?? '')), p.id);
+    assert.ok(defaultModel(p.id), p.id);
+  }
 });

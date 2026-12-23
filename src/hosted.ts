@@ -4,7 +4,7 @@ import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
 import type { Principal, Source } from './access.js';
 import { ask, ResultCache, type Ranker } from './ask.js';
 import type { Model } from './model.js';
-import { detectProvider, isProvider, listModels, modelFor, PROVIDERS, type Provider } from './providers.js';
+import { checkKey, defaultModel, detectProvider, isProvider, modelFor, provider as providerInfo, providerId, providerName, type Provider } from './providers.js';
 import { httpConnect, type Connect } from './remote.js';
 import { parseSources, SourcesError } from './sources.js';
 import type { AskTool } from './tools.js';
@@ -69,13 +69,14 @@ export class Accounts {
   }
 
   /** Every key the account has saved, by provider. */
-  private keysOf(tenant: string, record: AccountRecord | null): Partial<Record<Provider, string>> {
-    const out: Partial<Record<Provider, string>> = {};
+  private keysOf(tenant: string, record: AccountRecord | null): Record<Provider, string> {
+    const out: Record<Provider, string> = {};
     const legacy = this.open(tenant, 'key', record?.key);
-    if (legacy) out[isProvider(record?.provider) ? record.provider : 'anthropic'] = legacy;
-    for (const [provider, sealed] of Object.entries(record?.keys ?? {})) {
-      const key = isProvider(provider) ? this.open(tenant, `key:${provider}`, sealed) : null;
-      if (key && isProvider(provider)) out[provider] = key;
+    if (legacy) out[isProvider(record?.provider) ? providerId(record.provider) : 'anthropic'] = legacy;
+    // A key is sealed under the name it was saved with; it is listed under the provider's current id.
+    for (const [saved, sealed] of Object.entries(record?.keys ?? {})) {
+      const key = isProvider(saved) ? this.open(tenant, `key:${saved}`, sealed) : null;
+      if (key) out[providerId(saved)] = key;
     }
     return out;
   }
@@ -94,45 +95,28 @@ export class Accounts {
   async model(tenant: string): Promise<{ provider: Provider; apiKey: string; model?: string } | null> {
     const record = await this.store.get(tenant);
     const keys = this.keysOf(tenant, record);
-    const provider = isProvider(record?.provider) && keys[record.provider] ? record.provider : (Object.keys(keys)[0] as Provider | undefined);
+    const active = isProvider(record?.provider) ? providerId(record.provider) : undefined;
+    const provider = active && keys[active] ? active : Object.keys(keys)[0];
     if (!provider) return null;
-    const model = provider === record?.provider ? record?.model : record?.picked?.[provider];
-    return { provider, apiKey: keys[provider]!, model: model || undefined };
+    const model = provider === active ? record?.model : record?.picked?.[provider];
+    return { provider, apiKey: keys[provider], model: model || undefined };
   }
 
   /**
-   * Saves a key given nothing but the key: works out whose it is from how it starts, checks it with
-   * that provider, and picks a model. An account keeps one key per provider; the one just saved
-   * becomes the one in use. Returns the models the key can use.
+   * Saves a key: for the provider named, or the one the key's own shape gives away. The key is checked
+   * with the provider first. An account keeps one key per provider; the one just saved becomes the one in use.
    */
-  async saveKey(tenant: string, key: string, opts: { provider?: string; model?: string; fetch?: typeof fetch } = {}): Promise<string[]> {
-    const provider = opts.provider && isProvider(opts.provider) ? opts.provider : detectProvider(key);
-    if (!provider) throw new AccountError('RAGMap could not tell which provider that key is from. Choose the provider and paste the key again.');
-    let models: string[];
+  async saveKey(tenant: string, key: string, opts: { provider?: string; model?: string; fetch?: typeof fetch } = {}): Promise<void> {
+    const provider = opts.provider && isProvider(opts.provider) ? providerId(opts.provider) : detectProvider(key);
+    if (!provider) throw new AccountError('RAGMap could not tell which provider that key is from. Choose the model you want first, then paste the key.');
     try {
-      models = await listModels(provider, key, opts.fetch);
+      await checkKey(provider, key, opts.fetch);
     } catch (err) {
       throw new AccountError((err as Error).message);
     }
-    const model = opts.model || models[0] || PROVIDERS[provider].defaultModel || '';
-    if (!model) throw new AccountError(`${PROVIDERS[provider].name} listed no model this key can use.`);
-    await this.setKey(tenant, key, provider, model === PROVIDERS[provider].defaultModel ? '' : model);
-    return models;
-  }
-
-  /** Every model the account can use, grouped by the provider whose key gives it. A provider that can't be reached is left out. */
-  async models(tenant: string, fetchFn?: typeof fetch): Promise<Array<{ provider: Provider; name: string; models: string[] }>> {
-    const keys = this.keysOf(tenant, await this.store.get(tenant));
-    const groups = await Promise.all(
-      (Object.keys(keys) as Provider[]).map(async (provider) => {
-        try {
-          return { provider, name: PROVIDERS[provider].name, models: (await listModels(provider, keys[provider]!, fetchFn)).slice(0, 60) };
-        } catch {
-          return null;
-        }
-      })
-    );
-    return groups.filter((g): g is NonNullable<typeof g> => !!g);
+    const model = opts.model || defaultModel(provider) || '';
+    if (!model) throw new AccountError(`${providerName(provider)} has no model RAGMap can use.`);
+    await this.setKey(tenant, key, provider, provider === 'anthropic' && model === defaultModel('anthropic') ? '' : model);
   }
 
   /** Switches the model in use, to any model of any provider the account has a key for. */
@@ -141,29 +125,31 @@ export class Accounts {
     const keys = this.keysOf(tenant, record);
     const current = await this.model(tenant);
     if (!record || !current) throw new AccountError('Save a key first.');
-    const target = provider && isProvider(provider) ? provider : current.provider;
-    if (!keys[target]) throw new AccountError(`Add a key from ${PROVIDERS[target].name} to use its models.`);
-    if (!/^[A-Za-z0-9][A-Za-z0-9._:\/-]{1,99}$/.test(model)) throw new AccountError('That does not look like a model name.');
+    const target = provider && isProvider(provider) ? providerId(provider) : current.provider;
+    if (!keys[target]) throw new AccountError(`Add a key from ${providerName(target)} to use its models.`);
+    if (!/^[A-Za-z0-9][A-Za-z0-9._:\/@-]{1,119}$/.test(model)) throw new AccountError('That does not look like a model name.');
     await this.store.set(tenant, { ...record, provider: target, model, picked: { ...record.picked, [target]: model }, updatedAt: this.now() });
   }
 
-  async setKey(tenant: string, key: string, provider: string = 'anthropic', model: string = ''): Promise<void> {
-    if (!isProvider(provider)) throw new AccountError(`Choose one of: ${Object.values(PROVIDERS).map((p) => p.name).join(', ')}.`);
-    const name = PROVIDERS[provider].name;
-    if (provider === 'anthropic' ? !/^sk-ant-[A-Za-z0-9_-]{20,300}$/.test(key) : !/^[\x21-\x7e]{20,400}$/.test(key)) {
-      throw new AccountError(provider === 'anthropic' ? 'That does not look like an Anthropic API key (it starts with sk-ant-).' : `That does not look like a ${name} API key.`);
+  async setKey(tenant: string, key: string, given: string = 'anthropic', model: string = ''): Promise<void> {
+    if (!isProvider(given)) throw new AccountError('RAGMap does not know that provider.');
+    const provider = providerId(given);
+    const name = providerName(provider);
+    if (provider === 'anthropic' ? !/^sk-ant-[A-Za-z0-9_-]{20,300}$/.test(key) : !/^[\x21-\x7e]{16,400}$/.test(key)) {
+      throw new AccountError(provider === 'anthropic' ? 'That does not look like an Anthropic API key (it starts with sk-ant-).' : `That does not look like ${/^[AEIOU]/.test(name) ? 'an' : 'a'} ${name} API key.`);
     }
-    if (model && !/^[A-Za-z0-9][A-Za-z0-9._:\/-]{1,99}$/.test(model)) throw new AccountError('That does not look like a model name.');
-    if (!model && !PROVIDERS[provider].defaultModel) throw new AccountError(`Say which ${name} model to use.`);
+    if (model && !/^[A-Za-z0-9][A-Za-z0-9._:\/@-]{1,119}$/.test(model)) throw new AccountError('That does not look like a model name.');
+    if (!model && !defaultModel(provider)) throw new AccountError(`Say which ${name} model to use.`);
     const record = (await this.store.get(tenant)) ?? { updatedAt: 0 };
-    // An older single key is moved in with the others, so every key is stored the same way.
-    const keys: Record<string, string> = { ...record.keys };
-    const legacy = this.open(tenant, 'key', record.key);
-    const legacyProvider = isProvider(record.provider) ? record.provider : 'anthropic';
-    if (legacy && !keys[legacyProvider]) keys[legacyProvider] = this.seal(tenant, `key:${legacyProvider}`, legacy);
+    // Every key is stored the same way, under its provider's id; an older single key is moved in with the others.
+    const keys: Record<string, string> = {};
+    for (const [p, k] of Object.entries(this.keysOf(tenant, record))) keys[p] = this.seal(tenant, `key:${p}`, k);
     keys[provider] = this.seal(tenant, `key:${provider}`, key);
-    const picked = { ...record.picked, ...(legacy && record.model ? { [legacyProvider]: record.model } : {}), ...(model ? { [provider]: model } : {}) };
-    if (!model) delete picked[provider];
+    const picked: Record<string, string> = {};
+    for (const [p, m] of Object.entries(record.picked ?? {})) if (isProvider(p)) picked[providerId(p)] = m;
+    if (isProvider(record.provider) && record.model) picked[providerId(record.provider)] = record.model;
+    if (model) picked[provider] = model;
+    else delete picked[provider];
     await this.store.set(tenant, { sources: record.sources, keys, picked, provider, model: model || undefined, updatedAt: this.now() });
   }
 
@@ -223,14 +209,16 @@ export class Accounts {
     const record = await this.store.get(tenant);
     const current = await this.model(tenant);
     if (!record || !current) return;
-    const target = provider && isProvider(provider) ? provider : current.provider;
+    const target = provider && isProvider(provider) ? providerId(provider) : current.provider;
     const keys = this.keysOf(tenant, record);
     delete keys[target];
     const sealed: Record<string, string> = {};
-    for (const [p, key] of Object.entries(keys)) sealed[p] = this.seal(tenant, `key:${p}`, key!);
-    const picked = { ...record.picked, ...(record.provider && record.model ? { [record.provider]: record.model } : {}) };
+    for (const [p, key] of Object.entries(keys)) sealed[p] = this.seal(tenant, `key:${p}`, key);
+    const picked: Record<string, string> = {};
+    for (const [p, m] of Object.entries(record.picked ?? {})) if (isProvider(p)) picked[providerId(p)] = m;
+    if (current.model) picked[current.provider] = current.model;
     delete picked[target];
-    const next = target === current.provider ? (Object.keys(sealed)[0] as Provider | undefined) : current.provider;
+    const next = target === current.provider ? Object.keys(sealed)[0] : current.provider;
     await this.store.set(tenant, { sources: record.sources, ...(next ? { keys: sealed, picked, provider: next, model: picked[next] || undefined } : {}), updatedAt: this.now() });
   }
 
@@ -243,12 +231,15 @@ export class Accounts {
     const record = await this.store.get(tenant);
     const saved = await this.model(tenant);
     const keys = this.keysOf(tenant, record);
+    const model = saved ? saved.model ?? defaultModel(saved.provider) : null;
     return {
       hasKey: !!saved,
       keyEnding: saved ? saved.apiKey.slice(-4) : null,
       provider: saved ? saved.provider : null,
-      model: saved ? saved.model ?? PROVIDERS[saved.provider].defaultModel : null,
-      keys: (Object.keys(keys) as Provider[]).map((p) => ({ provider: p, name: PROVIDERS[p].name, ending: keys[p]!.slice(-4) })),
+      providerName: saved ? providerName(saved.provider) : null,
+      model,
+      modelName: saved ? providerInfo(saved.provider)?.models.find((m) => m.id === model)?.name ?? model : null,
+      keys: Object.keys(keys).map((p) => ({ provider: p, name: providerName(p), ending: keys[p].slice(-4) })),
       sources: (await this.sources(tenant)).map((s) => ({ name: s.name, url: s.url, knowledge: s.knowledge, headers: Object.keys(s.headers ?? {}) }))
     };
   }

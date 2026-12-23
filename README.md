@@ -2,7 +2,7 @@
 
 Find the knowledge server that knows, or ask and get an answer you can check.
 
-RAGMap does two things for AI agents. **Find:** a daily-checked list of remote MCP servers that search a body of knowledge, free, no sign-in. **Ask:** put a question to those servers and get an answer with a quote and a named server behind every statement, written with a model key of your own (Anthropic, OpenAI, Gemini or OpenRouter).
+RAGMap does two things for AI agents. **Find:** a daily-checked list of remote MCP servers that search a body of knowledge, free, no sign-in. **Ask:** put a question to those servers and get an answer with a quote and a named server behind every statement, written by the AI model you choose, with a key of your own.
 
 RAGMap is a list of remote MCP servers that search a body of knowledge: the web, documentation, papers, laws, a domain. Every day it takes the [official MCP Registry](https://registry.modelcontextprotocol.io), connects to each candidate server with no API key, lists its tools, and keeps only the ones that answer and really do retrieval.
 
@@ -54,7 +54,7 @@ A fourth tool, `ragmap_ask`, is in the local package and on the hosted endpoint 
 { "question": "Which sunscreen ingredients are banned in the EU?" }
 ```
 
-- **Your own model key.** Answers are written with a key of yours, never RAGMap's. Anthropic is the default: set `ANTHROPIC_API_KEY`, or run `ant auth login` ([ant CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)); the model is `claude-opus-5-6` unless `RAGMAP_MODEL` says otherwise. For another provider set `RAGMAP_PROVIDER` to `openai`, `gemini` or `openrouter`, its key (`OPENAI_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`) and `RAGMAP_MODEL` (required: a model that supports structured output). `OPENAI_BASE_URL` points `openai` at any server that speaks the same API. Without a key the other three tools still work and `ragmap_ask` tells you what to set.
+- **Your own model key.** Answers are written with a key of yours, never RAGMap's, by the model you choose. Anthropic is the default: set `ANTHROPIC_API_KEY`, or run `ant auth login` ([ant CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)); the model is `claude-opus-5-6`. For any other provider set `RAGMAP_PROVIDER` to its id (`openai`, `google`, `openrouter`, `groq`, `mistral`, `xai`, `deepseek`, or any other in [`data/providers.json`](data/providers.json)) and its usual key variable (`OPENAI_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY` and so on, or `RAGMAP_API_KEY`). `RAGMAP_MODEL` chooses the model; left out, it is the provider's newest general model. `OPENAI_BASE_URL` points `openai` at any server that speaks the same API. The list of providers and models is rebuilt daily from [models.dev](https://models.dev). Without a key the other three tools still work and `ragmap_ask` tells you what to set.
 - **Quotes are checked.** A statement is kept only if its quote is found in the text the server returned. Statements that can't be backed are dropped and counted (`unsupportedClaimsDropped`), and when the servers have no answer it says so instead of guessing.
 - **Read-only.** It only calls a server's tools that read. Tools that refresh, submit, send or change anything are never called.
 - **Your own sources.** Servers that need a key, or sit on your network, go in `~/.config/ragmap/sources.json` (or the file named by `RAGMAP_SOURCES`). `${NAME}` in a header is read from the environment, so the file holds no secrets. A source's credentials are sent to that source's own address only.

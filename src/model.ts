@@ -98,7 +98,7 @@ export function anthropicModel(opts: AnthropicModelOptions = {}): Model {
       // error depending on the version. With no key or token on the client, that is the only thing a
       // non-API error here can mean to the caller.
       if (client && client.apiKey == null && client.authToken == null && !(err instanceof Anthropic.APIError) && !signal?.aborted) {
-        throw new ModelSetupError('ragmap_ask writes its answers with a model key of your own and found none. Set ANTHROPIC_API_KEY (or run `ant auth login`). To use another provider, set RAGMAP_PROVIDER to openai, gemini or openrouter, with its key (OPENAI_API_KEY, GEMINI_API_KEY or OPENROUTER_API_KEY) and RAGMAP_MODEL.');
+        throw new ModelSetupError('ragmap_ask writes its answers with a model key of your own and found none. Set ANTHROPIC_API_KEY (or run `ant auth login`). To use another provider, set RAGMAP_PROVIDER to its id (openai, google, openrouter, groq, mistral, xai, deepseek…) and its key variable, such as OPENAI_API_KEY.');
       }
       throw err;
     }

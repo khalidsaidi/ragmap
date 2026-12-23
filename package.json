@@ -1,6 +1,6 @@
 {
   "name": "@khalidsaidi/ragmap-mcp",
-  "version": "3.1.1",
+  "version": "3.2.0",
   "description": "Find the MCP server that knows a subject, or ask and get an answer with a quote behind every statement. A daily-checked list of remote MCP servers that search a body of knowledge, as a local stdio MCP server or hosted at ragmap.xyz.",
   "keywords": [
     "mcp",
@@ -41,6 +41,7 @@
     "data/servers.json",
     "data/vectors.json",
     "data/vectors.bin",
+    "data/providers.json",
     "README.md",
     "LICENSE",
     "server.json"
@@ -54,6 +55,7 @@
     "gates": "tsx scripts/gates.ts",
     "check-live": "tsx scripts/check-live.ts",
     "eval-live": "tsx scripts/eval-live.ts",
+    "providers": "tsx scripts/build-providers.ts",
     "prepublishOnly": "npm run build"
   },
   "dependencies": {

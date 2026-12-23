@@ -1,98 +1,143 @@
 // The model providers ragmap_ask can run on. The caller brings their own key for one of them.
+// The list is data/providers.json, rebuilt daily from models.dev (scripts/build-providers.ts): every
+// provider reachable with one API key, and its models that support structured output.
+import fs from 'node:fs';
 import Anthropic from '@anthropic-ai/sdk';
 import { anthropicModel, DEFAULT_MODEL, ModelSetupError, type Model } from './model.js';
 import { openAiCompatibleModel } from './openai.js';
 
-export const PROVIDERS = {
-  anthropic: { name: 'Anthropic', baseUrl: null, defaultModel: DEFAULT_MODEL, keysUrl: 'https://console.anthropic.com/settings/keys' },
-  openai: { name: 'OpenAI', baseUrl: 'https://api.openai.com/v1', defaultModel: null, keysUrl: 'https://platform.openai.com/api-keys' },
-  // Low reasoning effort: at its default Gemini thinks long enough to run out the time a question has.
-  gemini: { name: 'Google Gemini', baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai', defaultModel: null, keysUrl: 'https://aistudio.google.com/apikey', extra: { reasoning_effort: 'low' } },
-  openrouter: { name: 'OpenRouter', baseUrl: 'https://openrouter.ai/api/v1', defaultModel: null, keysUrl: 'https://openrouter.ai/keys' }
-} as const;
-export type Provider = keyof typeof PROVIDERS;
-export const isProvider = (v: unknown): v is Provider => typeof v === 'string' && Object.hasOwn(PROVIDERS, v);
+export type ProviderInfo = {
+  id: string;
+  name: string;
+  /** Its OpenAI-compatible address. Null for Anthropic, which is called through its own SDK. */
+  baseUrl: string | null;
+  /** Where a person creates a key. */
+  keysUrl: string | null;
+  /** The environment variables its key is usually kept in. */
+  env: string[];
+  popular?: true;
+  models: Array<{ id: string; name: string; released: string | null }>;
+};
+export type Provider = string;
+
+// Names used before the catalogue was adopted.
+const ALIAS: Record<string, string> = { gemini: 'google' };
+// Extra request fields a provider needs. Gemini at its default thinks long enough to run out a question's time.
+const EXTRA: Record<string, Record<string, unknown>> = { google: { reasoning_effort: 'low' } };
+// Not general-purpose text models: never chosen as a default.
+const SPECIAL = /audio|realtime|image|tts|transcri|embed|search|codex|live|moderation|whisper|dall|robot|computer|translate|decision|healthcare|banana|omni|vision|instruct|guard|nano/i;
+
+let loaded: Map<string, ProviderInfo> | undefined;
+let override: ProviderInfo[] | undefined;
+/** For tests: use this list instead of the file. */
+export function useProviders(list: ProviderInfo[] | undefined): void {
+  override = list;
+  loaded = undefined;
+}
+function catalogue(): Map<string, ProviderInfo> {
+  if (!loaded) {
+    let list = override;
+    if (!list) {
+      try {
+        list = (JSON.parse(fs.readFileSync(new URL('../data/providers.json', import.meta.url), 'utf8')) as { providers: ProviderInfo[] }).providers;
+      } catch {
+        list = [];
+      }
+    }
+    // Anthropic is always there: it is the default, and RAGMap calls it natively.
+    if (!list.some((p) => p.id === 'anthropic')) list = [{ id: 'anthropic', name: 'Anthropic', baseUrl: null, keysUrl: 'https://console.anthropic.com/settings/keys', env: ['ANTHROPIC_API_KEY'], popular: true, models: [{ id: DEFAULT_MODEL, name: DEFAULT_MODEL, released: null }] }, ...list];
+    loaded = new Map(list.map((p) => [p.id, p]));
+  }
+  return loaded;
+}
+
+export const providers = (): ProviderInfo[] => [...catalogue().values()];
+export const provider = (id: unknown): ProviderInfo | undefined => (typeof id === 'string' ? catalogue().get(ALIAS[id] ?? id) : undefined);
+export const isProvider = (id: unknown): id is Provider => !!provider(id);
+export const providerId = (id: string): string => provider(id)?.id ?? id;
+export const providerName = (id: string): string => provider(id)?.name ?? id;
+
+/** The model used when none is chosen: Anthropic's default, otherwise the provider's newest general model. */
+export function defaultModel(id: string): string | null {
+  const p = provider(id);
+  if (!p) return null;
+  if (p.id === 'anthropic') return DEFAULT_MODEL;
+  const general = p.models.filter((m) => !SPECIAL.test(m.id));
+  if (p.id === 'google') {
+    // The newest numbered flash model: quick, and tested with RAGMap.
+    const version = (m: string) => Number(/^gemini-(\d+(?:\.\d+)?)-flash$/.exec(m)?.[1] ?? -1);
+    const flash = general.map((m) => m.id).sort((a, b) => version(b) - version(a))[0];
+    if (flash && version(flash) >= 0) return flash;
+  }
+  return (general[0] ?? p.models[0])?.id ?? null;
+}
 
 export type ModelChoice = {
   provider: Provider;
   /** Omit only for Anthropic on a machine that is signed in (`ant auth login`). */
   apiKey?: string;
-  /** Required for every provider but Anthropic, which has a default. */
+  /** The provider's default when left out. */
   model?: string;
   /** For a compatible server of your own (the npm package only). */
   baseUrl?: string;
 };
 
 export function modelFor(choice: ModelChoice): Model {
-  const p = PROVIDERS[choice.provider];
-  if (choice.provider === 'anthropic') return anthropicModel({ apiKey: choice.apiKey, model: choice.model || undefined });
+  const p = provider(choice.provider);
+  if (!p) throw new ModelSetupError(`RAGMap does not know a provider called ${choice.provider}.`);
+  if (p.id === 'anthropic') return anthropicModel({ apiKey: choice.apiKey, model: choice.model || undefined });
+  const model = choice.model || defaultModel(p.id);
   if (!choice.apiKey) throw new ModelSetupError(`ragmap_ask found no API key for ${p.name}.`);
-  if (!choice.model) throw new ModelSetupError(`Say which ${p.name} model to use: RAGMap has no default for ${p.name}.`);
-  return openAiCompatibleModel({ apiKey: choice.apiKey, model: choice.model, baseUrl: choice.baseUrl || p.baseUrl!, provider: p.name, extra: 'extra' in p ? p.extra : undefined });
-}
-
-/**
- * The npm package's choice, from the environment:
- *   RAGMAP_PROVIDER  anthropic (default) | openai | gemini | openrouter
- *   RAGMAP_MODEL     the model name; required unless the provider is Anthropic
- *   the key          ANTHROPIC_API_KEY (or `ant auth login`), OPENAI_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY
- *   OPENAI_BASE_URL  with RAGMAP_PROVIDER=openai, any server that speaks the same API (a local model, a gateway)
- * With no RAGMAP_PROVIDER, the provider is the one whose key is set, Anthropic first.
- */
-export function modelFromEnv(env: Record<string, string | undefined> = process.env): Model {
-  const KEYS: Record<Provider, string> = { anthropic: 'ANTHROPIC_API_KEY', openai: 'OPENAI_API_KEY', gemini: 'GEMINI_API_KEY', openrouter: 'OPENROUTER_API_KEY' };
-  const named = env.RAGMAP_PROVIDER?.trim().toLowerCase();
-  if (named && !isProvider(named)) throw new ModelSetupError(`RAGMAP_PROVIDER is "${named}". Use one of: ${Object.keys(PROVIDERS).join(', ')}.`);
-  const provider: Provider = (named as Provider | undefined) ?? (env.ANTHROPIC_API_KEY ? 'anthropic' : (Object.keys(KEYS) as Provider[]).find((p) => env[KEYS[p]]) ?? 'anthropic');
-  const apiKey = env[KEYS[provider]] || undefined;
-  if (provider !== 'anthropic' && !apiKey) throw new ModelSetupError(`RAGMAP_PROVIDER is ${provider} but ${KEYS[provider]} is not set.`);
-  if (provider !== 'anthropic' && !env.RAGMAP_MODEL) throw new ModelSetupError(`Set RAGMAP_MODEL to the ${PROVIDERS[provider].name} model to use: RAGMap has no default for it.`);
-  return modelFor({ provider, apiKey, model: env.RAGMAP_MODEL || undefined, baseUrl: provider === 'openai' ? env.OPENAI_BASE_URL : undefined });
+  if (!model) throw new ModelSetupError(`Say which ${p.name} model to use.`);
+  return openAiCompatibleModel({ apiKey: choice.apiKey, model, baseUrl: choice.baseUrl || p.baseUrl!, provider: p.name, extra: EXTRA[p.id] });
 }
 
 /** Which provider a key is for, from how it starts. Null when it can't be told. */
 export function detectProvider(key: string): Provider | null {
-  if (/^sk-ant-/.test(key)) return 'anthropic';
-  if (/^sk-or-/.test(key)) return 'openrouter';
-  if (/^AIza/.test(key)) return 'gemini';
-  if (/^sk-/.test(key)) return 'openai';
-  return null;
+  const found = /^sk-ant-/.test(key) ? 'anthropic' : /^sk-or-/.test(key) ? 'openrouter' : /^AIza/.test(key) ? 'google' : /^gsk_/.test(key) ? 'groq' : /^xai-/.test(key) ? 'xai' : /^pplx-/.test(key) ? 'perplexity' : /^sk-/.test(key) ? 'openai' : null;
+  return found && isProvider(found) ? found : null;
 }
 
-const SPECIAL = /audio|realtime|image|tts|transcri|embed|search|codex|live|moderation|whisper|dall|robot|computer|translate|decision|healthcare|banana|omni|vision|instruct|guard/i;
-
-/** The general-purpose text models a key can use, best guess first. Throws ModelSetupError when the key is refused. */
-export async function listModels(provider: Provider, apiKey: string, fetchFn: typeof fetch = fetch): Promise<string[]> {
-  const p = PROVIDERS[provider];
-  if (provider === 'anthropic') {
+/** Asks the provider whether it accepts the key. Throws ModelSetupError when it is refused; says nothing when the provider can't tell us. */
+export async function checkKey(id: string, apiKey: string, fetchFn: typeof fetch = fetch): Promise<void> {
+  const p = provider(id);
+  if (!p) throw new ModelSetupError(`RAGMap does not know a provider called ${id}.`);
+  const refused = new ModelSetupError(`${p.name} refused that key. Copy it again from ${p.name} and paste the whole thing.`);
+  if (p.id === 'anthropic') {
     try {
       const client = new Anthropic({ apiKey, fetch: fetchFn, maxRetries: 0, timeout: 15000 });
-      const ids: string[] = [];
-      for await (const m of client.models.list({ limit: 100 })) ids.push(m.id);
-      return [DEFAULT_MODEL, ...ids.filter((id) => id !== DEFAULT_MODEL)];
+      await client.models.list({ limit: 1 });
     } catch (err) {
-      if (err instanceof Anthropic.AuthenticationError || err instanceof Anthropic.PermissionDeniedError) throw new ModelSetupError(`Anthropic refused that key. Copy it again from Anthropic and paste the whole thing.`);
+      if (err instanceof Anthropic.AuthenticationError || err instanceof Anthropic.PermissionDeniedError) throw refused;
       throw new ModelSetupError('Anthropic could not be reached to check the key. Try again.');
     }
+    return;
   }
-  const url = `${p.baseUrl}/models`;
-  const headers: Record<string, string> = { authorization: `Bearer ${apiKey}` };
   let resp: Response;
   try {
-    resp = await fetchFn(url, { headers, signal: AbortSignal.timeout(15000) });
+    resp = await fetchFn(`${p.baseUrl}/models`, { headers: { authorization: `Bearer ${apiKey}` }, signal: AbortSignal.timeout(15000) });
   } catch {
     throw new ModelSetupError(`${p.name} could not be reached to check the key. Try again.`);
   }
-  if (resp.status === 401 || resp.status === 403 || resp.status === 400) throw new ModelSetupError(`${p.name} refused that key. Copy it again from ${p.name} and paste the whole thing.`);
-  if (!resp.ok) throw new ModelSetupError(`${p.name} answered ${resp.status} when checking the key. Try again.`);
-  const data = ((await resp.json().catch(() => null)) as { data?: Array<{ id?: string; created?: number; created_at?: string }> } | null)?.data ?? [];
-  const models = data.filter((m) => typeof m.id === 'string').map((m) => ({ id: m.id!.replace(/^models\//, ''), at: typeof m.created === 'number' ? m.created : Date.parse(m.created_at ?? '') / 1000 || 0 }));
-  if (provider === 'openrouter') return ['openrouter/auto', ...models.map((m) => m.id).filter((id) => id !== 'openrouter/auto')].slice(0, 400);
-  const general = models.filter((m) => !SPECIAL.test(m.id));
-  if (provider === 'gemini') {
-    // Newest numbered flash model first: quick, and tested with RAGMap.
-    const version = (id: string) => Number(/^gemini-(\d+(?:\.\d+)?)-flash$/.exec(id)?.[1] ?? -1);
-    return general.filter((m) => /^gemini/.test(m.id)).map((m) => m.id).sort((a, b) => version(b) - version(a) || a.localeCompare(b));
-  }
-  return general.filter((m) => /^(gpt|o\d)/.test(m.id)).sort((a, b) => b.at - a.at || a.id.localeCompare(b.id)).map((m) => m.id);
+  await resp.body?.cancel().catch(() => {});
+  if (resp.status === 401 || resp.status === 403) throw refused;
+  // Anything else (some providers have no model list, or answer oddly): the first question will tell.
+}
+
+/**
+ * The npm package's choice, from the environment:
+ *   RAGMAP_PROVIDER  any provider id from data/providers.json: anthropic (default), openai, google, openrouter, groq, mistral, xai, deepseek…
+ *   RAGMAP_MODEL     the model name; the provider's newest general model when left out
+ *   the key          the provider's usual variable (ANTHROPIC_API_KEY, OPENAI_API_KEY, GEMINI_API_KEY, GROQ_API_KEY…) or RAGMAP_API_KEY
+ *   OPENAI_BASE_URL  with RAGMAP_PROVIDER=openai, any server that speaks the same API (a local model, a gateway)
+ * With no RAGMAP_PROVIDER, the provider is the first popular one whose key is set, Anthropic first.
+ */
+export function modelFromEnv(env: Record<string, string | undefined> = process.env): Model {
+  const keyOf = (p: ProviderInfo) => p.env.map((name) => env[name]).find(Boolean);
+  const named = env.RAGMAP_PROVIDER?.trim().toLowerCase();
+  if (named && !isProvider(named)) throw new ModelSetupError(`RAGMAP_PROVIDER is "${named}", which RAGMap does not know. Use a provider id such as anthropic, openai, google, openrouter, groq, mistral, xai or deepseek.`);
+  const chosen = named ? provider(named)! : providers().filter((p) => p.popular).find((p) => keyOf(p)) ?? provider('anthropic')!;
+  const apiKey = keyOf(chosen) ?? (named ? env.RAGMAP_API_KEY : undefined) ?? undefined;
+  if (chosen.id !== 'anthropic' && !apiKey) throw new ModelSetupError(`RAGMAP_PROVIDER is ${chosen.id} but ${chosen.env[0] ?? 'RAGMAP_API_KEY'} is not set.`);
+  return modelFor({ provider: chosen.id, apiKey, model: env.RAGMAP_MODEL || undefined, baseUrl: chosen.id === 'openai' ? env.OPENAI_BASE_URL : undefined });
 }
