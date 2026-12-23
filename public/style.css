@@ -123,3 +123,4 @@ html.app-shell-ios [data-hide-in-ios-app] { display: none !important; }
 #question { font-size: 18px; padding: 14px 16px; }
 #ask-form { max-width: none; }
 .sources .server .id { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
+#need-key { padding: 16px 24px; border-color: var(--gold); font-weight: 600; }

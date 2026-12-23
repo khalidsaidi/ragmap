@@ -2,6 +2,8 @@
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var A = window.RagmapAuth;
+  // Arriving from "Ask it a question" on a search result: the one server to ask.
+  var only = new URLSearchParams(location.search).get('server');
   function say(text) { $('status').textContent = text; }
   function fail(err) { say(err && err.message ? err.message : 'Something went wrong. Try again.'); }
   function api(method, path, body) {
@@ -45,6 +47,8 @@
       list.appendChild(li);
     });
     $('ask-panel').hidden = !account.hasKey;
+    $('need-key').hidden = account.hasKey;
+    $('need-key').textContent = 'One step left before you can ask' + (only ? ' ' + only : '') + ': save a model key below.';
   }
   function showAssistants(account) {
     var list = $('assistant-list');
@@ -136,9 +140,11 @@
       (a.unsupportedClaimsDropped ? ' ' + a.unsupportedClaimsDropped + ' statement' + (a.unsupportedClaimsDropped === 1 ? ' was' : 's were') + ' left out for lack of a matching quote.' : '');
     $('ask-answer').hidden = false;
   }
-  // Arriving from "Ask it a question" on a search result: ask that one server.
-  var only = new URLSearchParams(location.search).get('server');
-  function showOnly() { $('asking-only').hidden = !only; $('asking-name').textContent = only || ''; }
+  function showOnly() {
+    $('asking-only').hidden = !only;
+    $('asking-name').textContent = only || '';
+    if (only) $('why-sign-in').textContent = 'Sign in to ask ' + only + ' a question. It takes a Google account and a model key of your own.';
+  }
   showOnly();
   $('asking-clear').addEventListener('click', function () { only = null; history.replaceState(null, '', '/account'); showOnly(); });
   $('ask-form').addEventListener('submit', function (e) {
