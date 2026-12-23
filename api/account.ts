@@ -2,10 +2,13 @@
 // browser's own Firebase sign-in as a bearer token (not an assistant's token: an assistant can ask
 // questions as the account, it cannot read or change the account).
 //   GET    /api/account          {hasKey, keyEnding, sources: [{name, url, knowledge, headers: [names]}], assistants: [{id, name, connectedAt}]}
-//   PUT    /api/account          {key, provider, model} and/or {addSource: {name, url, knowledge, key?, header?}}
+//   PUT    /api/account          {key, provider, model} and/or {addSource: {url, key?, name?, knowledge?, header?}} (name and knowledge are worked out when left empty)
 //   DELETE /api/account          delete the account; ?key removes only the model key; ?assistant=<id> disconnects one assistant; ?source=<name> removes one source
 // The key and header values are never returned.
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { Accounts, discoverSource } from '../dist/hosted.js';
+import { modelFor } from '../dist/providers.js';
+import { httpConnect } from '../dist/remote.js';
 import { hosted, signedInAs, SITE } from './_hosted.js';
 
 function reply(res: ServerResponse, status: number, body: unknown) {
@@ -50,7 +53,19 @@ export default async function handler(req: IncomingMessage & { body?: unknown },
     const key = typeof body?.key === 'string' ? body.key : typeof body?.anthropicKey === 'string' ? body.anthropicKey : null;
     if (key !== null) await h.accounts.setKey(tenant, key.trim(), typeof body?.provider === 'string' ? body.provider : 'anthropic', typeof body?.model === 'string' ? body.model.trim() : '');
     if (body?.addSource && typeof body.addSource === 'object') {
-      await h.accounts.addSource(tenant, body.addSource);
+      const add = body.addSource;
+      const text = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
+      // Only the address is needed: RAGMap connects and works out the name and what it knows.
+      if (!text(add.name) || !text(add.knowledge)) {
+        const saved = await h.accounts.model(tenant);
+        const found = await discoverSource(
+          { url: text(add.url), headers: text(add.key) ? Accounts.keyHeader(text(add.key), text(add.header) || undefined) : undefined },
+          { connect: httpConnect(), model: saved ? modelFor(saved) : undefined }
+        );
+        add.name = text(add.name) || found.name;
+        add.knowledge = text(add.knowledge) || found.knowledge;
+      }
+      await h.accounts.addSource(tenant, add);
       h.cache.forget(tenant);
     }
     if (typeof body?.sources === 'string') {

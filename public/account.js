@@ -92,12 +92,15 @@
   $('key-remove').addEventListener('click', function () { api('DELETE', '?key').then(function (a) { show(a); say('Key removed.'); }).catch(fail); });
   $('source-form').addEventListener('submit', function (e) {
     e.preventDefault();
-    var name = $('source-name').value;
-    api('PUT', '', { addSource: { name: name, url: $('source-url').value, knowledge: $('source-knowledge').value, key: $('source-key').value } })
-      .then(function (a) { e.target.reset(); show(a); say(name + ' added.'); }).catch(fail);
+    var button = $('source-add');
+    button.disabled = true;
+    $('source-state').textContent = 'Connecting to it to see what it knows…';
+    api('PUT', '', { addSource: { url: $('source-url').value, key: $('source-key').value } })
+      .then(function (a) { e.target.reset(); $('source-state').textContent = ''; show(a); say('Source added.'); })
+      .catch(function (err) { $('source-state').textContent = err && err.message ? err.message : 'That did not work. Try again.'; })
+      .then(function () { button.disabled = false; });
   });
 
-  // Ask a question here and show the answer: each statement, its sources, and what was searched.
   // Servers answer in JSON or Markdown. A quote is shown as plain words: the same text, without the punctuation of the format.
   function tidy(quote) {
     return String(quote).replace(/\\n|\\t/g, ' ').replace(/\\"/g, '"')

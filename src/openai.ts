@@ -1,12 +1,13 @@
 // The model steps of ragmap_ask on any provider that speaks the OpenAI chat-completions API with
 // JSON-schema structured output: OpenAI, Google Gemini's compatible endpoint, OpenRouter, a local server.
 import type { z } from 'zod/v4';
-import { Answer, ModelError, ModelSetupError, modelFrom, Plan, Select, type Model } from './model.js';
+import { Answer, Describe, ModelError, ModelSetupError, modelFrom, Plan, Select, type Model } from './model.js';
 
 const strings = { type: 'array', items: { type: 'string' } } as const;
 const object = (properties: Record<string, unknown>) => ({ type: 'object', properties, required: Object.keys(properties), additionalProperties: false });
 // Written out by hand: strict mode wants every property required and nothing extra.
 const SCHEMAS = new Map<unknown, { name: string; schema: unknown }>([
+  [Describe, { name: 'what_it_knows', schema: object({ knowledge: { type: 'string' } }) }],
   [Select, { name: 'servers_to_search', schema: object({ servers: strings }) }],
   [Plan, { name: 'search_plan', schema: object({ calls: { type: 'array', items: object({ server: { type: 'string' }, tool: { type: 'string' }, arguments_json: { type: 'string' } }) } }) }],
   [Answer, { name: 'cited_answer', schema: object({ insufficient: { type: 'boolean' }, claims: { type: 'array', items: object({ text: { type: 'string' }, citations: { type: 'array', items: object({ passage: { type: 'string' }, quote: { type: 'string' } }) } }) } }) }]

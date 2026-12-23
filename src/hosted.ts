@@ -109,6 +109,11 @@ export class Accounts {
     await this.store.set(tenant, { ...record, sources: this.seal(tenant, 'sources', text), updatedAt: this.now() });
   }
 
+  /** The header a key travels in: a bearer token unless another header is named. */
+  static keyHeader(key: string, header = 'Authorization'): Record<string, string> {
+    return { [header]: header.toLowerCase() === 'authorization' && !/^(bearer|basic)\s/i.test(key) ? `Bearer ${key}` : key };
+  }
+
   /** Adds one source, or replaces the one with the same name. The key, if given, is sent as a bearer token or in the named header. */
   async addSource(tenant: string, input: { name?: unknown; url?: unknown; knowledge?: unknown; key?: unknown; header?: unknown }): Promise<void> {
     const text = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
@@ -158,6 +163,51 @@ export class Accounts {
       model: saved ? saved.model ?? PROVIDERS[saved.provider].defaultModel : null,
       sources: (await this.sources(tenant)).map((s) => ({ name: s.name, url: s.url, knowledge: s.knowledge, headers: Object.keys(s.headers ?? {}) }))
     };
+  }
+}
+
+// ---------- adding a source by its address ----------
+
+/**
+ * Connects to a server and works out what to call it and what it knows about, so a person adding a
+ * source only gives its address (and key). Uses the model for the description when there is one;
+ * otherwise the server's own words.
+ */
+export async function discoverSource(input: { url: string; headers?: Record<string, string> }, opts: { connect: Connect; model?: Model; timeoutMs?: number }): Promise<{ name: string; knowledge: string; tools: number }> {
+  let url: URL;
+  try {
+    url = new URL(input.url);
+  } catch {
+    throw new AccountError('That is not a web address. It should look like https://example.com/mcp');
+  }
+  if (url.protocol !== 'https:') throw new AccountError('The address must start with https://');
+  const host = url.hostname.replace(/^www\./, '');
+  const probe: Source = { name: host, title: null, description: null, url: url.href, knowledge: '', topics: [], tools: [], tenant: 'probe', ...(input.headers ? { headers: input.headers } : {}) };
+  let remote;
+  try {
+    remote = await opts.connect(probe, { timeoutMs: opts.timeoutMs ?? 10000 });
+  } catch (err) {
+    const why = String((err as Error).message ?? err);
+    if (/401|403|unauthori|forbidden|access token|sign in/i.test(why)) throw new AccountError(input.headers ? 'That server refused the key. Check the key and try again.' : 'That server needs a key. Add its key and try again.');
+    if (/internal address|does not resolve|not https/i.test(why)) throw new AccountError('That address is not reachable on the internet.');
+    throw new AccountError('RAGMap could not connect to that address as an MCP server. Check the address; it usually ends in /mcp.');
+  }
+  try {
+    const about = remote.about?.() ?? {};
+    const tools = await remote.tools().catch(() => []);
+    if (!tools.length) throw new AccountError('That server has no tools RAGMap can search with.');
+    const name = (about.title || about.name || host).trim().slice(0, 80);
+    const listed = tools.slice(0, 12).map((t) => ({ name: t.name, description: t.description.slice(0, 200) }));
+    let knowledge = '';
+    try {
+      knowledge = (await opts.model?.describe?.({ name, instructions: (about.instructions ?? '').slice(0, 1500), tools: listed })) ?? '';
+    } catch {
+      // No model, or it failed: the server's own words will do.
+    }
+    if (!knowledge) knowledge = ((about.instructions ?? '').split(/(?<=[.!?])\s/)[0] || `${name}: ${listed.map((t) => t.name.replace(/[_-]+/g, ' ')).join(', ')}`).trim();
+    return { name, knowledge: knowledge.slice(0, 200), tools: tools.length };
+  } finally {
+    await remote.close().catch(() => {});
   }
 }
 

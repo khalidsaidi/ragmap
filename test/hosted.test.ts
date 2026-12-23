@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ResultCache } from '../src/ask.ts';
 import type { Catalog, Server } from '../src/data.ts';
-import { AccountError, Accounts, ASKS_PER_HOUR, challenge, hostedAsk, LimitError, memoryCounter, memoryStore, overLimit, resourceMetadata } from '../src/hosted.ts';
+import { AccountError, Accounts, ASKS_PER_HOUR, challenge, discoverSource, hostedAsk, LimitError, memoryCounter, memoryStore, overLimit, resourceMetadata } from '../src/hosted.ts';
 import type { Model } from '../src/model.ts';
 import type { Connect } from '../src/remote.ts';
 
@@ -154,4 +154,33 @@ test('accounts: sources are added and removed one at a time, with no JSON to wri
   await assert.rejects(accounts.addSource('alice', { name: 'x', url: 'https://x.example/mcp', knowledge: 'k', key: 'v', header: 'bad header' }), /header name/);
   assert.equal((await accounts.sources('alice')).length, 2);
   assert.deepEqual(await accounts.sources('bob'), []);
+});
+
+test('adding a source takes only its address: the name and what it knows are worked out', async () => {
+  const seen: Array<Record<string, string> | undefined> = [];
+  const server = (about: object, tools: string[]): Connect => async (source) => {
+    seen.push(source.headers);
+    return { about: () => about, tools: async () => tools.map((name) => ({ name, description: `${name} tool`, inputSchema: {}, readOnly: true })), call: async () => '', close: async () => {} };
+  };
+  const wiki = server({ name: 'acme-wiki', title: 'Acme Wiki', instructions: 'Search the Acme engineering wiki. Covers runbooks and architecture.' }, ['search_wiki', 'get_page']);
+  // With a model, it writes the description.
+  const model = { describe: async (input: { name: string }) => `What ${input.name} covers: runbooks and architecture` } as unknown as Model;
+  assert.deepEqual(await discoverSource({ url: 'https://wiki.acme.example/mcp', headers: { Authorization: 'Bearer k' } }, { connect: wiki, model }), { name: 'Acme Wiki', knowledge: 'What Acme Wiki covers: runbooks and architecture', tools: 2 });
+  assert.deepEqual(seen[0], { Authorization: 'Bearer k' }, 'the key is used to connect');
+  // Without one, or if it fails, the server's own first sentence; failing that, its tools.
+  assert.equal((await discoverSource({ url: 'https://wiki.acme.example/mcp' }, { connect: wiki })).knowledge, 'Search the Acme engineering wiki.');
+  const failing = { describe: async () => { throw new Error('no credit'); } } as unknown as Model;
+  assert.equal((await discoverSource({ url: 'https://wiki.acme.example/mcp' }, { connect: wiki, model: failing })).knowledge, 'Search the Acme engineering wiki.');
+  assert.deepEqual(await discoverSource({ url: 'https://www.db.example/mcp' }, { connect: server({}, ['search_papers']) }), { name: 'db.example', knowledge: 'db.example: search papers', tools: 1 });
+  // Problems are said in plain words.
+  const refuses: Connect = async () => { throw new Error('Streamable HTTP error: 401 Unauthorized'); };
+  await assert.rejects(discoverSource({ url: 'https://x.example/mcp' }, { connect: refuses }), /needs a key/);
+  await assert.rejects(discoverSource({ url: 'https://x.example/mcp', headers: { Authorization: 'Bearer bad' } }, { connect: refuses }), /refused the key/);
+  await assert.rejects(discoverSource({ url: 'https://x.example/mcp' }, { connect: async () => { throw new Error('fetch failed'); } }), /could not connect/);
+  await assert.rejects(discoverSource({ url: 'https://x.example/mcp' }, { connect: async () => { throw new Error('internal address: x'); } }), /not reachable on the internet/);
+  await assert.rejects(discoverSource({ url: 'http://x.example/mcp' }, { connect: wiki }), /https/);
+  await assert.rejects(discoverSource({ url: 'wiki' }, { connect: wiki }), /not a web address/);
+  await assert.rejects(discoverSource({ url: 'https://x.example/mcp' }, { connect: server({}, []) }), /no tools/);
+  assert.deepEqual(Accounts.keyHeader('abc'), { Authorization: 'Bearer abc' });
+  assert.deepEqual(Accounts.keyHeader('abc', 'X-API-Key'), { 'X-API-Key': 'abc' });
 });

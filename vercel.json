@@ -63,6 +63,9 @@
       "maxDuration": 60,
       "includeFiles": "{data/servers.json,data/vectors.json,data/vectors.bin,models/**}",
       "excludeFiles": "node_modules/onnxruntime-node/bin/napi-v*/{darwin,win32}/**"
+    },
+    "api/account.ts": {
+      "maxDuration": 30
     }
   },
   "headers": [

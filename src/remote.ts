@@ -7,6 +7,8 @@ import type { Source } from './access.js';
 
 export type RemoteTool = { name: string; description: string; inputSchema: unknown; readOnly: boolean | null };
 export type Remote = {
+  /** What the server says about itself when connecting. */
+  about?(): { name?: string; title?: string; instructions?: string };
   tools(): Promise<RemoteTool[]>;
   call(tool: string, args: Record<string, unknown>): Promise<string>;
   close(): Promise<void>;
@@ -116,6 +118,10 @@ export function httpConnect(opts: HttpOptions = {}): Connect {
       throw err;
     }
     return {
+      about() {
+        const v = client.getServerVersion() as { name?: string; title?: string } | undefined;
+        return { name: v?.name, title: v?.title, instructions: client.getInstructions() };
+      },
       async tools() {
         const { tools } = await client.listTools(undefined, request);
         return tools.map((t) => ({

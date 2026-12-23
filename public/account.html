@@ -65,11 +65,9 @@
   <ul id="source-list"></ul>
   <h3>Add a source</h3>
   <form id="source-form">
-    <p><label>Name <input id="source-name" type="text" autocomplete="off" required maxlength="80" placeholder="acme/wiki"></label></p>
-    <p><label>Address <input id="source-url" type="text" inputmode="url" autocomplete="off" required placeholder="https://wiki.acme.example/mcp"></label> <span class="meta">Its MCP address. It must start with https:// and be reachable on the internet.</span></p>
-    <p><label>What it knows about <input id="source-knowledge" type="text" autocomplete="off" required maxlength="200" placeholder="Acme engineering wiki: runbooks, architecture, on-call"></label> <span class="meta">A few words. This is how questions are matched to it.</span></p>
+    <p><label>Its address <input id="source-url" type="text" inputmode="url" autocomplete="off" required placeholder="https://wiki.acme.example/mcp"></label> <span class="meta">Paste the server's MCP address. RAGMap connects to it and works out its name and what it knows.</span></p>
     <p><label>Its key, if it needs one <input id="source-key" type="password" autocomplete="off"></label> <span class="meta">Stored encrypted, never shown again, and sent to this source's own address only.</span></p>
-    <p class="actions"><button type="submit">Add source</button></p>
+    <p class="actions"><button type="submit" id="source-add">Add source</button> <span id="source-state" class="meta" role="status"></span></p>
   </form>
   </div>
   <div class="panel">
