@@ -147,7 +147,11 @@
         .then(function (a) { $('keyed-q').value = ''; renderKeyed(); show(a); say((s.title || s.name) + ' added.'); })
         .catch(function (err) { add.disabled = false; state.textContent = err && err.message ? err.message : 'That did not work. Try again.'; });
     });
-    row.appendChild(h); row.appendChild(d); row.appendChild(form);
+    // One button per result; the key field appears when you choose it.
+    var choose = document.createElement('button'); choose.type = 'button'; choose.className = 'small'; choose.textContent = 'Add with my key';
+    form.hidden = true;
+    choose.addEventListener('click', function () { choose.hidden = true; form.hidden = false; input.focus(); });
+    row.appendChild(h); row.appendChild(d); row.appendChild(choose); row.appendChild(form);
     return row;
   }
   var keyedTimer;
