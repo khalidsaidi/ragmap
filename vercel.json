@@ -58,6 +58,11 @@
     },
     "api/oidc.ts": {
       "maxDuration": 30
+    },
+    "api/ask.ts": {
+      "maxDuration": 60,
+      "includeFiles": "{data/servers.json,data/vectors.json,data/vectors.bin,models/**}",
+      "excludeFiles": "node_modules/onnxruntime-node/bin/napi-v*/{darwin,win32}/**"
     }
   },
   "headers": [

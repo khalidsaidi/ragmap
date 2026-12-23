@@ -11,7 +11,8 @@ const CACHE_MS = 10 * 60 * 1000;
 
 // Shared by every server instance in a process; the hosted endpoint makes one server per request.
 let cached: { at: number; value: Promise<Catalog> } | null = null;
-function catalog(): Promise<Catalog> {
+/** The current list: fresh from GitHub when reachable, cached for ten minutes. */
+export function catalog(): Promise<Catalog> {
   if (!cached || Date.now() - cached.at > CACHE_MS) {
     const value = loadCatalog({ url: process.env.RAGMAP_DATA_URL, bundledPath });
     value.catch(() => (cached = null));

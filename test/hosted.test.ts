@@ -131,3 +131,27 @@ test('limits: an account can ask only so many questions an hour, and a counting 
   await assert.rejects(tool('alice')({ question: 'one too many' }, catalog), LimitError);
   assert.equal((await tool('bob')({ question: 'anything at all' }, catalog)).insufficient, true, 'another account is not affected');
 });
+
+test('accounts: sources are added and removed one at a time, with no JSON to write', async () => {
+  const accounts = new Accounts(memoryStore(), SECRET);
+  await accounts.addSource('alice', { name: ' acme/wiki ', url: 'https://wiki.acme.example/mcp', knowledge: 'Acme wiki', key: 'tok-123' });
+  await accounts.addSource('alice', { name: 'paid/db', url: 'https://db.example/mcp', knowledge: 'Paid database', key: 'abc', header: 'X-API-Key' });
+  await accounts.addSource('alice', { name: 'open/notes', url: 'https://notes.example/mcp', knowledge: 'Notes' });
+  const sources = await accounts.sources('alice');
+  assert.deepEqual(sources.map((s) => [s.name, s.headers ?? null]), [['acme/wiki', { Authorization: 'Bearer tok-123' }], ['paid/db', { 'X-API-Key': 'abc' }], ['open/notes', null]]);
+  // The same name again replaces it; a key already written as "Bearer …" is kept as written.
+  await accounts.addSource('alice', { name: 'acme/wiki', url: 'https://wiki2.acme.example/mcp', knowledge: 'Acme wiki, new home', key: 'Bearer tok-456' });
+  const again = await accounts.sources('alice');
+  assert.equal(again.length, 3);
+  assert.deepEqual(again.find((s) => s.name === 'acme/wiki')!.headers, { Authorization: 'Bearer tok-456' });
+  assert.equal(await accounts.removeSource('alice', 'paid/db'), true);
+  assert.equal(await accounts.removeSource('alice', 'paid/db'), false);
+  assert.deepEqual((await accounts.sources('alice')).map((s) => s.name), ['open/notes', 'acme/wiki']);
+  // Mistakes are named in plain words and nothing is saved.
+  await assert.rejects(accounts.addSource('alice', { name: 'x', url: 'http://plain.example/mcp', knowledge: 'k' }), /https/);
+  await assert.rejects(accounts.addSource('alice', { name: '', url: 'https://x.example/mcp', knowledge: 'k' }), /"name" is required/);
+  await assert.rejects(accounts.addSource('alice', { name: 'x', url: 'https://x.example/mcp', knowledge: '' }), /knowledge/);
+  await assert.rejects(accounts.addSource('alice', { name: 'x', url: 'https://x.example/mcp', knowledge: 'k', key: 'v', header: 'bad header' }), /header name/);
+  assert.equal((await accounts.sources('alice')).length, 2);
+  assert.deepEqual(await accounts.sources('bob'), []);
+});

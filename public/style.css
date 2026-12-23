@@ -111,3 +111,9 @@ footer a { color: var(--muted); }
 @media (max-width: 560px) { header { margin-bottom: 36px; } h2 { margin-top: 48px; } .panel { padding: 2px 16px 18px; } }
 /* Inside the iOS app: hide what only applies to the Android app or a browser. */
 html.app-shell-ios [data-hide-in-ios-app] { display: none !important; }
+#source-list button { padding: 7px 12px; font-size: 14px; }
+#ask-panel { border-color: var(--accent); }
+#ask-panel .answer { margin-top: 20px; }
+#ask-panel .answer .reply { font-size: clamp(18px, 2.2vw, 21px); }
+#question { font-size: 18px; padding: 14px 16px; }
+#ask-form { max-width: none; }

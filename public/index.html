@@ -35,7 +35,7 @@
   <figcaption>From a real answer on 22 December 2026, cut to its first statement. A statement with no matching quote is left out, and RAGMap says so when the servers have no answer.</figcaption>
 </figure>
 
-<p class="actions"><a class="btn primary" href="#ask">Set up answers</a> <a class="btn" href="#search">Search 4,000+ servers</a></p>
+<p class="actions"><a class="btn primary" href="/account">Ask a question</a> <a class="btn" href="#ask">How to connect your AI</a> <a class="btn" href="#search">Search 4,000+ servers</a></p>
 
 <h2 id="search">Find the server that knows</h2>
 <p>A list of 4,000+ remote MCP servers that search a body of knowledge: docs, papers, laws, the web, a product or a topic. Checked every day, free, no sign-in.</p>
@@ -62,7 +62,7 @@
   <li>Open <a href="/account">ragmap.xyz/account</a> and sign in with Google.</li>
   <li>Get an API key from a model provider you have an account with: <a href="https://console.anthropic.com/settings/keys">Anthropic</a>, <a href="https://platform.openai.com/api-keys">OpenAI</a>, <a href="https://aistudio.google.com/apikey">Google Gemini</a> or <a href="https://openrouter.ai/keys">OpenRouter</a>.</li>
   <li>On the account page choose that provider, paste the key under "Your model key" and save. It is stored encrypted and never shown again.</li>
-  <li>Connect <code>https://ragmap.xyz/ask</code> in your AI client, for example <code>claude mcp add --transport http ragmap-ask https://ragmap.xyz/ask</code>. It sends you to RAGMap once to allow it.</li>
+  <li>Ask right there on the account page, or connect <code>https://ragmap.xyz/ask</code> in your AI client, for example <code>claude mcp add --transport http ragmap-ask https://ragmap.xyz/ask</code>. It sends you to RAGMap once to allow it.</li>
 </ol>
 <h3>Or run it on your machine</h3>
 <p><code>ANTHROPIC_API_KEY=your-key npx -y @khalidsaidi/ragmap-mcp</code>. For another provider: <code>RAGMAP_PROVIDER=openai OPENAI_API_KEY=your-key RAGMAP_MODEL=model-name npx -y @khalidsaidi/ragmap-mcp</code> (also <code>gemini</code> with <code>GEMINI_API_KEY</code>, <code>openrouter</code> with <code>OPENROUTER_API_KEY</code>). The key stays on your machine.</p>

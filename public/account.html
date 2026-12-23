@@ -20,6 +20,19 @@
 </section>
 
 <section id="signed-in" hidden>
+  <div class="panel" id="ask-panel">
+  <h2>Ask a question</h2>
+  <form id="ask-form">
+    <p><label for="question">Your question</label><input id="question" type="text" autocomplete="off" required minlength="3" maxlength="2000" placeholder="Which sunscreen ingredients are banned in the EU?"></p>
+    <p class="actions"><button type="submit" id="ask-button">Ask</button> <span id="ask-state" class="meta" role="status"></span></p>
+  </form>
+  <figure class="answer" id="ask-answer" hidden>
+    <p class="reply" id="ask-reply"></p>
+    <ol class="sources" id="ask-sources"></ol>
+    <figcaption id="ask-note"></figcaption>
+  </figure>
+  </div>
+
   <div class="panel">
   <h2>Your model key</h2>
   <p><code>ragmap_ask</code> writes its answers with a model, using a key of your own, so the cost is on your account with that provider and RAGMap pays for nothing. <span id="key-state" class="meta"></span></p>
@@ -45,13 +58,16 @@
   </div>
   <div class="panel">
   <h2>Your own sources</h2>
-  <p>MCP servers only you may search, such as ones that need a key. They must be reachable at an <code>https://</code> address on the internet. Header values are stored encrypted and sent to that source's own address only. Saving replaces the whole list, so include the header values each time.</p>
-  <form id="sources-form">
-    <textarea id="sources" rows="10" spellcheck="false" aria-label="Sources, as JSON">{ "sources": [] }</textarea>
-    <p class="actions"><button type="submit">Save sources</button></p>
-  </form>
+  <p>Knowledge servers only you may search, such as ones that need a key: a company wiki, a paid database. Questions you ask can use them next to the public list.</p>
   <ul id="source-list"></ul>
-
+  <h3>Add a source</h3>
+  <form id="source-form">
+    <p><label>Name <input id="source-name" type="text" autocomplete="off" required maxlength="80" placeholder="acme/wiki"></label></p>
+    <p><label>Address <input id="source-url" type="text" inputmode="url" autocomplete="off" required placeholder="https://wiki.acme.example/mcp"></label> <span class="meta">Its MCP address. It must start with https:// and be reachable on the internet.</span></p>
+    <p><label>What it knows about <input id="source-knowledge" type="text" autocomplete="off" required maxlength="200" placeholder="Acme engineering wiki: runbooks, architecture, on-call"></label> <span class="meta">A few words. This is how questions are matched to it.</span></p>
+    <p><label>Its key, if it needs one <input id="source-key" type="password" autocomplete="off"></label> <span class="meta">Stored encrypted, never shown again, and sent to this source's own address only.</span></p>
+    <p class="actions"><button type="submit">Add source</button></p>
+  </form>
   </div>
   <div class="panel">
   <h2>Connected assistants</h2>

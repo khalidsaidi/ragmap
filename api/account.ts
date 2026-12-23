@@ -2,8 +2,8 @@
 // browser's own Firebase sign-in as a bearer token (not an assistant's token: an assistant can ask
 // questions as the account, it cannot read or change the account).
 //   GET    /api/account          {hasKey, keyEnding, sources: [{name, url, knowledge, headers: [names]}], assistants: [{id, name, connectedAt}]}
-//   PUT    /api/account          {key, provider, model} and/or {sources: "<the sources JSON text>"}
-//   DELETE /api/account          delete the account; ?key removes only the model key; ?assistant=<id> disconnects one assistant
+//   PUT    /api/account          {key, provider, model} and/or {addSource: {name, url, knowledge, key?, header?}}
+//   DELETE /api/account          delete the account; ?key removes only the model key; ?assistant=<id> disconnects one assistant; ?source=<name> removes one source
 // The key and header values are never returned.
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { hosted, signedInAs, SITE } from './_hosted.js';
@@ -29,6 +29,11 @@ export default async function handler(req: IncomingMessage & { body?: unknown },
         if (!(await h.disconnect(tenant, query.get('assistant') ?? ''))) return reply(res, 404, { error: 'That assistant is not connected to this account.' });
         return reply(res, 200, await status());
       }
+      if (query.has('source')) {
+        if (!(await h.accounts.removeSource(tenant, query.get('source') ?? ''))) return reply(res, 404, { error: 'There is no source with that name.' });
+        h.cache.forget(tenant);
+        return reply(res, 200, await status());
+      }
       if (query.has('key')) await h.accounts.removeKey(tenant);
       else {
         await h.accounts.remove(tenant);
@@ -41,9 +46,13 @@ export default async function handler(req: IncomingMessage & { body?: unknown },
       res.setHeader('Allow', 'GET, PUT, DELETE');
       return reply(res, 405, { error: 'Use GET, PUT or DELETE' });
     }
-    const body = (typeof req.body === 'string' ? JSON.parse(req.body) : req.body) as { key?: unknown; provider?: unknown; model?: unknown; anthropicKey?: unknown; sources?: unknown } | null;
+    const body = (typeof req.body === 'string' ? JSON.parse(req.body) : req.body) as { key?: unknown; provider?: unknown; model?: unknown; anthropicKey?: unknown; sources?: unknown; addSource?: Record<string, unknown> } | null;
     const key = typeof body?.key === 'string' ? body.key : typeof body?.anthropicKey === 'string' ? body.anthropicKey : null;
     if (key !== null) await h.accounts.setKey(tenant, key.trim(), typeof body?.provider === 'string' ? body.provider : 'anthropic', typeof body?.model === 'string' ? body.model.trim() : '');
+    if (body?.addSource && typeof body.addSource === 'object') {
+      await h.accounts.addSource(tenant, body.addSource);
+      h.cache.forget(tenant);
+    }
     if (typeof body?.sources === 'string') {
       await h.accounts.setSources(tenant, body.sources);
       // Results fetched with the old sources or credentials are not reused.

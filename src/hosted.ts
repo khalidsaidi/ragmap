@@ -109,6 +109,36 @@ export class Accounts {
     await this.store.set(tenant, { ...record, sources: this.seal(tenant, 'sources', text), updatedAt: this.now() });
   }
 
+  /** Adds one source, or replaces the one with the same name. The key, if given, is sent as a bearer token or in the named header. */
+  async addSource(tenant: string, input: { name?: unknown; url?: unknown; knowledge?: unknown; key?: unknown; header?: unknown }): Promise<void> {
+    const text = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
+    const name = text(input.name);
+    const key = text(input.key);
+    const header = text(input.header) || 'Authorization';
+    if (!/^[A-Za-z0-9-]{1,60}$/.test(header)) throw new AccountError('That header name is not valid.');
+    if (key.length > 4000) throw new AccountError('That key is too long.');
+    const entry = {
+      name,
+      url: text(input.url),
+      knowledge: text(input.knowledge),
+      ...(key ? { headers: { [header]: header.toLowerCase() === 'authorization' && !/^(bearer|basic)\s/i.test(key) ? `Bearer ${key}` : key } } : {})
+    };
+    const current = this.open(tenant, 'sources', (await this.store.get(tenant))?.sources);
+    const existing: unknown[] = current ? ((JSON.parse(current) as { sources?: unknown[] }).sources ?? []) : [];
+    const kept = existing.filter((s) => (s as { name?: string })?.name !== name);
+    await this.setSources(tenant, JSON.stringify({ sources: [...kept, entry] }));
+  }
+
+  /** False when there is no source with that name. */
+  async removeSource(tenant: string, name: string): Promise<boolean> {
+    const current = this.open(tenant, 'sources', (await this.store.get(tenant))?.sources);
+    const existing: unknown[] = current ? ((JSON.parse(current) as { sources?: unknown[] }).sources ?? []) : [];
+    const kept = existing.filter((s) => (s as { name?: string })?.name !== name);
+    if (kept.length === existing.length) return false;
+    await this.setSources(tenant, JSON.stringify({ sources: kept }));
+    return true;
+  }
+
   async removeKey(tenant: string): Promise<void> {
     const record = await this.store.get(tenant);
     if (record) await this.store.set(tenant, { sources: record.sources, updatedAt: this.now() });
