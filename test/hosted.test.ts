@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ResultCache } from '../src/ask.ts';
 import type { Catalog, Server } from '../src/data.ts';
-import { AccountError, Accounts, ASKS_PER_HOUR, challenge, discoverSource, hostedAsk, LimitError, memoryCounter, memoryStore, overLimit, resourceMetadata } from '../src/hosted.ts';
+import { AccountError, Accounts, ASKS_PER_HOUR, challenge, discoverSource, hostedAsk, hostedModels, LimitError, memoryCounter, memoryStore, overLimit, resourceMetadata } from '../src/hosted.ts';
 import type { Model } from '../src/model.ts';
 import type { Connect } from '../src/remote.ts';
 
@@ -231,4 +231,33 @@ test('accounts saved before the catalogue keep working', async () => {
   assert.deepEqual(st.keys.map((k) => k.provider).sort(), ['anthropic', 'google', 'openai']);
   await accounts.setModel('carol', 'gemini-3.8-flash', 'google');
   assert.equal((await accounts.model('carol'))!.apiKey, gemini);
+});
+
+test('an assistant can list the models and choose one per question, only among the account\'s own keys', async () => {
+  const accounts = new Accounts(memoryStore(), SECRET);
+  const openai = 'sk-proj-' + 'b'.repeat(40) + 'OPEN';
+  await accounts.setKey('alice', openai, 'openai', 'gpt-a');
+  await accounts.setKey('alice', KEY);
+  const catalog: Catalog = { generatedAt: new Date().toISOString(), source: 'test', count: 1, servers: [listed('org.handbook/docs', 'public handbook on vacation policy')] };
+  const connect: Connect = async () => ({ tools: async () => [{ name: 'search', description: 'Search', inputSchema: {}, readOnly: true }], call: async () => 'The public handbook says vacation policy is set by each employer.', close: async () => {} });
+  const used: string[] = [];
+  const model = (apiKey: string): Model => ({ plan: async ({ servers }) => { used.push(apiKey.slice(-4)); return servers.map((s) => ({ server: s.server, tool: 'search', arguments: {} })); }, answer: async ({ passages }) => ({ insufficient: false, claims: passages.map((p) => ({ text: 'x', citations: [{ passage: p.id, quote: p.text.slice(0, 30) }] })) }) });
+  const ask = hostedAsk({ accounts, principal: { tenant: 'alice' }, cache: new ResultCache(), accountUrl: 'https://ragmap.xyz/account', model, connect });
+  await ask({ question: 'vacation policy' }, catalog);
+  await ask({ question: 'vacation policy', provider: 'openai', model: 'gpt-b' }, catalog);
+  await ask({ question: 'vacation policy' }, catalog);
+  assert.deepEqual(used, ['WXYZ', 'OPEN', 'WXYZ'], 'one question on another provider does not change the account\'s choice');
+  assert.deepEqual(await accounts.modelNamed('alice', { provider: 'openai' }), { provider: 'openai', apiKey: openai, model: 'gpt-a' });
+  await assert.rejects(ask({ question: 'vacation policy', provider: 'groq' }, catalog), (e: Error & { userFacing?: boolean }) => e.userFacing === true && /no Groq key/.test(e.message));
+  await assert.rejects(ask({ question: 'vacation policy', provider: 'not-a-provider' }, catalog), /does not know a provider/);
+
+  const list = hostedModels({ accounts, principal: { tenant: 'alice' }, accountUrl: 'https://ragmap.xyz/account' });
+  const mine = await list({});
+  assert.deepEqual(mine.inUse, { provider: 'anthropic', model: 'claude-opus-5-6' });
+  assert.deepEqual(mine.providersWithAKey.sort(), ['anthropic', 'openai']);
+  assert.ok(mine.models.length > 0 && mine.models.every((m) => m.hasKey), 'with no search, the models the account can use now');
+  const all = await list({ search: 'gemini flash', limit: 5 });
+  assert.ok(all.models.length > 0 && all.models.every((m) => /gemini/i.test(m.name + m.model)));
+  assert.ok(all.models.some((m) => !m.hasKey), 'a search covers every provider, and says which ones need a key');
+  assert.ok(!JSON.stringify([mine, all]).includes('sk-'), 'no key is ever in the answer');
 });

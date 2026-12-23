@@ -92,6 +92,35 @@ export function modelFor(choice: ModelChoice): Model {
   return openAiCompatibleModel({ apiKey: choice.apiKey, model, baseUrl: choice.baseUrl || p.baseUrl!, provider: p.name, extra: EXTRA[p.id] });
 }
 
+export type ModelListing = { provider: string; providerName: string; model: string; name: string; released: string | null };
+
+/** Models in the catalogue, best match first: by provider (`providers`), by words in the name (`search`), or both. */
+export function findModels(opts: { search?: string; providers?: string[]; limit?: number } = {}): ModelListing[] {
+  const words = (opts.search ?? '').toLowerCase().split(/[^a-z0-9.]+/).filter((w) => w.length > 1);
+  const only = opts.providers ? new Set(opts.providers.map(providerId)) : null;
+  const found: Array<ModelListing & { score: number }> = [];
+  for (const p of providers()) {
+    if (only && !only.has(p.id)) continue;
+    const pHay = `${p.name} ${p.id}`.toLowerCase();
+    p.models.forEach((m, i) => {
+      const hay = `${m.name} ${m.id}`.toLowerCase();
+      let score = 1000 - i + (p.popular ? 3000 : 0) - (SPECIAL.test(m.id) ? 1500 : 0);
+      for (const w of words) {
+        if (hay.includes(w)) score += 2000;
+        else if (pHay.includes(w)) score += 500;
+        else return;
+      }
+      found.push({ provider: p.id, providerName: p.name, model: m.id, name: m.name, released: m.released, score });
+    });
+  }
+  return found.sort((a, b) => b.score - a.score).slice(0, opts.limit ?? 20).map(({ score: _score, ...m }) => m);
+}
+
+/** The key the environment holds for a provider, if any. */
+export function envKey(id: string, env: Record<string, string | undefined> = process.env): string | undefined {
+  return provider(id)?.env.map((name) => env[name]).find(Boolean);
+}
+
 /** Which provider a key is for, from how it starts. Null when it can't be told. */
 export function detectProvider(key: string): Provider | null {
   const found = /^sk-ant-/.test(key) ? 'anthropic' : /^sk-or-/.test(key) ? 'openrouter' : /^AIza/.test(key) ? 'google' : /^gsk_/.test(key) ? 'groq' : /^xai-/.test(key) ? 'xai' : /^pplx-/.test(key) ? 'perplexity' : /^sk-/.test(key) ? 'openai' : null;
@@ -132,7 +161,9 @@ export async function checkKey(id: string, apiKey: string, fetchFn: typeof fetch
  *   OPENAI_BASE_URL  with RAGMAP_PROVIDER=openai, any server that speaks the same API (a local model, a gateway)
  * With no RAGMAP_PROVIDER, the provider is the first popular one whose key is set, Anthropic first.
  */
-export function modelFromEnv(env: Record<string, string | undefined> = process.env): Model {
+export function modelFromEnv(env: Record<string, string | undefined> = process.env, pick: { provider?: string; model?: string } = {}): Model {
+  // One question can name its own provider and model; the key still comes from the environment.
+  if (pick.provider || pick.model) env = { ...env, ...(pick.provider ? { RAGMAP_PROVIDER: pick.provider } : {}), ...(pick.model ? { RAGMAP_MODEL: pick.model } : {}) };
   const keyOf = (p: ProviderInfo) => p.env.map((name) => env[name]).find(Boolean);
   const named = env.RAGMAP_PROVIDER?.trim().toLowerCase();
   if (named && !isProvider(named)) throw new ModelSetupError(`RAGMAP_PROVIDER is "${named}", which RAGMap does not know. Use a provider id such as anthropic, openai, google, openrouter, groq, mistral, xai or deepseek.`);

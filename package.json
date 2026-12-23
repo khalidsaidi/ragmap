@@ -1,6 +1,6 @@
 {
   "name": "@khalidsaidi/ragmap-mcp",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "description": "Find the MCP server that knows a subject, or ask and get an answer with a quote behind every statement. A daily-checked list of remote MCP servers that search a body of knowledge, as a local stdio MCP server or hosted at ragmap.xyz.",
   "keywords": [
     "mcp",

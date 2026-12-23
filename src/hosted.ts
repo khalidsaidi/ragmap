@@ -4,10 +4,10 @@ import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
 import type { Principal, Source } from './access.js';
 import { ask, ResultCache, type Ranker } from './ask.js';
 import type { Model } from './model.js';
-import { checkKey, defaultModel, detectProvider, isProvider, modelFor, provider as providerInfo, providerId, providerName, type Provider } from './providers.js';
+import { checkKey, defaultModel, detectProvider, findModels, isProvider, modelFor, provider as providerInfo, providerId, providerName, type Provider } from './providers.js';
 import { httpConnect, type Connect } from './remote.js';
 import { parseSources, SourcesError } from './sources.js';
-import type { AskTool } from './tools.js';
+import type { AskTool, ModelsTool } from './tools.js';
 
 // ---------- pointing MCP clients at sign-in ----------
 
@@ -81,6 +81,17 @@ export class Accounts {
     return out;
   }
 
+  /** The key, provider and model for one question that names its own: the account must hold a key for that provider. */
+  async modelNamed(tenant: string, pick: { provider?: string; model?: string }): Promise<{ provider: Provider; apiKey: string; model?: string }> {
+    const record = await this.store.get(tenant);
+    const keys = this.keysOf(tenant, record);
+    const current = await this.model(tenant);
+    if (pick.provider && !isProvider(pick.provider)) throw new AccountError(`RAGMap does not know a provider called ${pick.provider}. ragmap_models lists them.`);
+    const provider = pick.provider ? providerId(pick.provider) : current?.provider;
+    if (!provider || !keys[provider]) throw new AccountError(provider ? `This account has no ${providerName(provider)} key. Add one on the account page, or use a provider it has a key for.` : 'This account has no model key yet.');
+    return { provider, apiKey: keys[provider], model: pick.model || (provider === current?.provider ? current.model : record?.picked?.[provider]) || undefined };
+  }
+
   /** The key that answers questions now. */
   async key(tenant: string): Promise<string | null> {
     return (await this.model(tenant))?.apiKey ?? null;
@@ -117,6 +128,11 @@ export class Accounts {
     const model = opts.model || defaultModel(provider) || '';
     if (!model) throw new AccountError(`${providerName(provider)} has no model RAGMap can use.`);
     await this.setKey(tenant, key, provider, provider === 'anthropic' && model === defaultModel('anthropic') ? '' : model);
+  }
+
+  /** The providers the account has a key for. */
+  async providersWithKeys(tenant: string): Promise<Provider[]> {
+    return Object.keys(this.keysOf(tenant, await this.store.get(tenant)));
   }
 
   /** Switches the model in use, to any model of any provider the account has a key for. */
@@ -331,10 +347,27 @@ export function hostedAsk(opts: { accounts: Accounts; principal: Principal; cach
   return async (input, catalog, signal) => {
     const { tenant } = opts.principal;
     if (opts.count && (await overLimit(opts.count, `ask:${tenant}`, ASKS_PER_HOUR, HOUR))) throw new LimitError(`This account has asked ${ASKS_PER_HOUR} questions in the last hour, which is the limit. Try again later.`);
-    const saved = await opts.accounts.model(tenant);
-    if (!saved) throw new AccountError(`ragmap_ask writes its answers with your own model key and this account has none. Add it at ${opts.accountUrl}`);
+    const current = await opts.accounts.model(tenant);
+    if (!current) throw new AccountError(`ragmap_ask writes its answers with your own model key and this account has none. Add it at ${opts.accountUrl}`);
+    const saved = input.provider || input.model ? await opts.accounts.modelNamed(tenant, { provider: input.provider, model: input.model }) : current;
     const privateSources = await opts.accounts.sources(tenant);
     const model = opts.model ? opts.model(saved.apiKey) : modelFor(saved);
     return ask({ ...input, principal: opts.principal, catalog, privateSources, model, connect, cache: opts.cache, rank: opts.rank, signal });
+  };
+}
+
+/** What the models tool answers for a signed-in account: a provider is usable when the account holds a key for it. */
+export function hostedModels(opts: { accounts: Accounts; principal: Principal; accountUrl: string }): ModelsTool {
+  return async ({ search, provider, limit }) => {
+    const { tenant } = opts.principal;
+    const withKey = await opts.accounts.providersWithKeys(tenant);
+    const current = await opts.accounts.model(tenant);
+    const models = findModels({ search, providers: provider ? [provider] : search ? undefined : withKey.length ? withKey : undefined, limit });
+    return {
+      inUse: current ? { provider: current.provider, model: current.model ?? defaultModel(current.provider) ?? '' } : null,
+      providersWithAKey: withKey,
+      models: models.map((m) => ({ ...m, hasKey: withKey.includes(m.provider) })),
+      note: `To use a model, pass its provider and model to ragmap_ask. Keys are added by the account's owner at ${opts.accountUrl}, never through a tool.`
+    };
   };
 }

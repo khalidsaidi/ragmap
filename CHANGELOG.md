@@ -1,5 +1,8 @@
 # Changelog
 
+## v3.3.0 - 2026-12-23
+- `ragmap_ask` takes `provider` and `model`, to write one answer with a different model. New tool `ragmap_models` lists the models you can use (the providers you have a key for, the one in use) and searches the catalogue of over 200 providers. Keys are still only added on the account page or in the environment, never through a tool.
+
 ## v3.2.0 - 2026-12-23
 - Model providers come from a catalogue: every provider reachable with one API key, and its models that support structured output, rebuilt daily from models.dev (`data/providers.json`, 235 providers today). On the account page you browse or search models, pick one and paste your key for its provider; an account keeps a key per provider. In the npm package `RAGMAP_PROVIDER` takes any provider id, and `RAGMAP_MODEL` is optional.
 - Hosted accounts: ask a question on the account page and watch real progress; add a service that needs a key by picking it from a list or pasting its address; pick a single server to ask from the home page's results.

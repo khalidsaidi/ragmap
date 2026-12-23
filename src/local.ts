@@ -3,10 +3,10 @@
 import { ask, keywordRanker, ResultCache, type Ranker } from './ask.js';
 import { localEmbedder } from './embed.js';
 import type { Model } from './model.js';
-import { modelFromEnv } from './providers.js';
+import { envKey, findModels, isProvider, modelFromEnv, providerId, providers } from './providers.js';
 import { httpConnect } from './remote.js';
 import { loadSources } from './sources.js';
-import type { AskTool } from './tools.js';
+import type { AskTool, ModelsTool } from './tools.js';
 import { loadVectors, vectorRanker, type VectorIndex } from './vectors.js';
 
 /** The tenant that owns everything in the local sources file. */
@@ -36,5 +36,21 @@ export function localAsk(opts: { rank?: Ranker } = {}): AskTool {
   const connect = httpConnect({ allowInternal: (source) => source.tenant === LOCAL });
   return async (input, catalog, signal) =>
     // The sources file is read on every question, so a source removed from it is unreadable at once.
-    ask({ ...input, principal, catalog, privateSources: await loadSources(LOCAL), model: model(), connect, cache, rank, signal });
+    ask({ ...input, principal, catalog, privateSources: await loadSources(LOCAL), model: input.provider || input.model ? modelFromEnv(process.env, { provider: input.provider, model: input.model }) : model(), connect, cache, rank, signal });
+}
+
+/** What the models tool answers on this machine: a provider is usable when its key is in the environment. */
+export function localModels(env: Record<string, string | undefined> = process.env): ModelsTool {
+  return async ({ search, provider, limit }) => {
+    const withKey = providers().filter((p) => envKey(p.id, env)).map((p) => p.id);
+    const named = env.RAGMAP_PROVIDER && isProvider(env.RAGMAP_PROVIDER.trim().toLowerCase()) ? providerId(env.RAGMAP_PROVIDER.trim().toLowerCase()) : undefined;
+    const active = named ?? providers().filter((p) => p.popular).find((p) => withKey.includes(p.id))?.id ?? null;
+    const models = findModels({ search, providers: provider ? [provider] : search ? undefined : withKey.length ? withKey : undefined, limit });
+    return {
+      inUse: active ? { provider: active, model: env.RAGMAP_MODEL || findModels({ providers: [active], limit: 1 })[0]?.model || '' } : null,
+      providersWithAKey: withKey,
+      models: models.map((m) => ({ ...m, hasKey: withKey.includes(m.provider) })),
+      note: withKey.length ? 'To use a model, pass its provider and model to ragmap_ask. A provider is usable when its key is in the environment (for example OPENAI_API_KEY).' : 'No model key is set. Set one, for example ANTHROPIC_API_KEY or OPENAI_API_KEY, then ask again.'
+    };
+  };
 }

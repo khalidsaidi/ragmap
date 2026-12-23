@@ -582,6 +582,7 @@ test('ragmap_ask is a fourth tool only when the server is given a way to answer'
   const client = new Client({ name: 'test', version: '0' });
   const server = createServer({
     onToolCall: (c) => calls.push(c),
+    models: async () => ({ inUse: { provider: 'anthropic', model: 'claude-opus-5-6' }, providersWithAKey: ['anthropic'], models: [], note: '' }),
     ask: async ({ question }, catalog) => {
       if (fail) throw new ModelSetupError('ragmap_ask runs on your own Anthropic credentials and found none. Run `ant auth login`, or set ANTHROPIC_API_KEY.');
       return { answer: `Answer to ${question}. [1]`, insufficient: false, claims: [], sources: [{ n: 1, server: 'x/y', url: 'https://x.example/mcp', tool: 'search', retrievedAt: 'now', private: false }], unsupportedClaimsDropped: 0, passagesLeftOut: 0, consulted: [], timings: { selectMs: 0, connectMs: 0, planMs: 0, searchMs: 0, answerMs: 0, totalMs: 0 }, checkedAt: catalog.generatedAt };
@@ -589,7 +590,9 @@ test('ragmap_ask is a fourth tool only when the server is given a way to answer'
   });
   await Promise.all([server.connect(a), client.connect(b)]);
   const { tools } = await client.listTools();
-  assert.deepEqual(tools.map((t) => t.name).sort(), ['ragmap_ask', 'ragmap_find', 'ragmap_get', 'ragmap_install']);
+  assert.deepEqual(tools.map((t) => t.name).sort(), ['ragmap_ask', 'ragmap_find', 'ragmap_get', 'ragmap_install', 'ragmap_models']);
+  const listed2: any = await client.callTool({ name: 'ragmap_models', arguments: { search: 'x' } });
+  assert.deepEqual(JSON.parse(listed2.content[0].text).providersWithAKey, ['anthropic']);
   const askTool = tools.find((t) => t.name === 'ragmap_ask')!;
   assert.equal(askTool.annotations?.readOnlyHint, true);
   assert.equal(askTool.annotations?.openWorldHint, true, 'it reaches third-party servers, unlike the list tools');
@@ -600,6 +603,6 @@ test('ragmap_ask is a fourth tool only when the server is given a way to answer'
   const err: any = await client.callTool({ name: 'ragmap_ask', arguments: { question: 'what is the policy' } });
   assert.equal(err.isError, true);
   assert.match(err.content[0].text, /ant auth login/);
-  assert.deepEqual(calls, [{ tool: 'ragmap_ask', outcome: 'ok', results: 1 }, { tool: 'ragmap_ask', outcome: 'error', results: undefined }], 'the question itself is never reported');
+  assert.deepEqual(calls, [{ tool: 'ragmap_models', outcome: 'no_match', results: 0 }, { tool: 'ragmap_ask', outcome: 'ok', results: 1 }, { tool: 'ragmap_ask', outcome: 'error', results: undefined }], 'the question itself is never reported');
   await client.close();
 });
