@@ -35,12 +35,21 @@
   <figcaption>From a real answer on 22 December 2026, cut to its first statement. A statement with no matching quote is left out, and RAGMap says so when the servers have no answer.</figcaption>
 </figure>
 
-<p class="actions"><a class="btn primary" href="/account">Ask a question</a> <a class="btn" href="#ask">How to connect your AI</a> <a class="btn" href="#search">Search 4,000+ servers</a></p>
+<form class="ask-here" action="/account" method="get">
+  <label for="hero-q">Ask your own question</label>
+  <div class="row"><input id="hero-q" name="q" type="text" autocomplete="off" required minlength="3" maxlength="2000" placeholder="Which sunscreen ingredients are banned in the EU?"><button type="submit">Ask</button></div>
+</form>
+<p class="chips"><span class="meta">Or try one:</span>
+  <a class="chip" href="/account?q=What%20was%20the%20strongest%20earthquake%20this%20week%3F">What was the strongest earthquake this week?</a>
+  <a class="chip" href="/account?q=How%20many%20days%20of%20annual%20leave%20do%20workers%20get%20in%20Austria%3F">How many days of annual leave do workers get in Austria?</a>
+  <a class="chip" href="/account?q=What%20is%20new%20in%20PostgreSQL%27s%20latest%20release%3F">What is new in PostgreSQL's latest release?</a>
+</p>
 
 <h2 id="search">Find the server that knows</h2>
 <p>A list of 4,000+ remote MCP servers that search a body of knowledge: docs, papers, laws, the web, a product or a topic. Checked every day, free, no sign-in.</p>
 <p class="meta">How the list is made: every day RAGMap checks the keyless remote servers in the official MCP Registry that describe search or knowledge, and keeps the ones that answer, offer a search tool and really do retrieval.</p>
-<input type="search" id="q" placeholder="What do you need to know about? e.g. EU regulation, PubMed, Kubernetes docs" autocomplete="off">
+<p class="chips" id="topics"></p>
+<input type="search" id="q" placeholder="Or type what you need to know about" autocomplete="off">
 <p class="views"><a href="/" id="view-all">All servers</a> · <a href="/?view=new" id="view-new">New servers</a></p>
 <label class="notify" id="notify" hidden><input type="checkbox"> Notify me when new servers are listed<span class="meta"></span></label>
 <div class="meta" id="meta">Loading the list…</div>
@@ -134,6 +143,20 @@
   }
   fetch('/servers.json').then((r) => r.json()).then((d) => {
     servers = d.servers; checked = d.generatedAt.slice(0, 10); render();
+    // Browse by topic with one click: the most common topics in the list.
+    const counts = new Map();
+    for (const s of servers) for (const t of s.topics) counts.set(t, (counts.get(t) ?? 0) + 1);
+    const box = document.getElementById('topics');
+    for (const [topic] of [...counts].sort((a, b) => b[1] - a[1]).slice(0, 16)) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = topic;
+      b.addEventListener('click', () => {
+        const on = b.getAttribute('aria-pressed') === 'true';
+        box.querySelectorAll('.chip').forEach((c) => c.removeAttribute('aria-pressed'));
+        if (!on) b.setAttribute('aria-pressed', 'true');
+        q.value = on ? '' : topic; render();
+      });
+      box.appendChild(b);
+    }
   }).catch(() => { meta.textContent = 'Could not load the list. It is also on GitHub: github.com/khalidsaidi/ragmap'; });
   // The copy buttons on each result.
   out.addEventListener('click', (e) => {

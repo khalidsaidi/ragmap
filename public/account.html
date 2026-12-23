@@ -28,6 +28,12 @@
     <p id="asking-only" hidden><span>Asking only <strong id="asking-name"></strong></span> <button type="button" id="asking-clear">Ask all servers</button></p>
     <p><label for="question">Your question</label><input id="question" type="text" autocomplete="off" required minlength="3" maxlength="2000" placeholder="Which sunscreen ingredients are banned in the EU?"></p>
     <p class="actions"><button type="submit" id="ask-button">Ask</button> <span id="ask-state" class="meta" role="status"></span></p>
+    <p class="chips" id="ask-examples"><span class="meta">Or try one:</span>
+      <button type="button" class="chip">Which sunscreen ingredients are banned in the EU?</button>
+      <button type="button" class="chip">What was the strongest earthquake this week?</button>
+      <button type="button" class="chip">How many days of annual leave do workers get in Austria?</button>
+      <button type="button" class="chip">What is new in PostgreSQL's latest release?</button>
+    </p>
   </form>
   <figure class="answer" id="ask-answer" hidden>
     <p class="reply" id="ask-reply"></p>
@@ -36,28 +42,27 @@
   </figure>
   </div>
 
-  <div class="panel">
+  <div class="panel" id="key-panel">
   <h2>Your model key</h2>
-  <p><code>ragmap_ask</code> writes its answers with a model, using a key of your own, so the cost is on your account with that provider and RAGMap pays for nothing. <span id="key-state" class="meta"></span></p>
-  <ol>
-    <li>Pick the provider you have an account with.</li>
-    <li>Create an API key there: <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Anthropic</a>, <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI</a>, <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google Gemini</a> or <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter</a>. It is a long code the provider shows you once.</li>
-    <li>Paste it below and save. RAGMap stores it encrypted and never shows it again.</li>
-  </ol>
-  <p class="meta">Tested by RAGMap with Anthropic, OpenAI and Google Gemini. OpenRouter uses the same interface but has not been confirmed end to end.</p>
-  <form id="key-form">
-    <p><label>Provider
-      <select id="provider">
-        <option value="anthropic">Anthropic</option>
-        <option value="openai">OpenAI</option>
-        <option value="gemini">Google Gemini</option>
-        <option value="openrouter">OpenRouter</option>
-      </select></label></p>
-    <p><label>Model <input id="model" type="text" autocomplete="off" spellcheck="false" aria-describedby="model-help"></label> <span id="model-help" class="meta"></span></p>
-    <p><label>API key <input id="key" type="password" autocomplete="off" required></label></p>
-    <p class="actions"><button type="submit">Save key</button> <button id="key-remove" type="button">Remove key</button></p>
-  </form>
-
+  <p id="key-state" class="saved"></p>
+  <div id="key-change" hidden>
+    <p><label for="model-pick">Model</label><select id="model-pick"></select></p>
+  </div>
+  <div id="key-entry">
+    <p>Answers are written by an AI model, on a key of your own, so the cost is on your account with that provider and RAGMap pays for nothing.</p>
+    <form id="key-form">
+      <p><label for="key">Paste your API key</label><input id="key" type="password" autocomplete="off" required placeholder="From Anthropic, OpenAI, Google Gemini or OpenRouter"></p>
+      <p class="chips" id="provider-pick" hidden><span class="meta">Which provider is it from?</span>
+        <button type="button" class="chip" data-provider="anthropic">Anthropic</button>
+        <button type="button" class="chip" data-provider="openai">OpenAI</button>
+        <button type="button" class="chip" data-provider="gemini">Google Gemini</button>
+        <button type="button" class="chip" data-provider="openrouter">OpenRouter</button>
+      </p>
+      <p class="actions"><button type="submit" id="key-save">Save key</button> <span id="key-progress" class="meta" role="status"></span></p>
+    </form>
+    <p class="meta">No key yet? Create one at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Anthropic</a>, <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI</a>, <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google Gemini</a> or <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter</a>, then paste it here. RAGMap works out which one it is, checks it, and picks a model. It is stored encrypted and never shown again.</p>
+  </div>
+  <p class="actions" id="key-actions" hidden><button type="button" id="key-replace">Use a different key</button> <button id="key-remove" type="button">Remove key</button></p>
   </div>
   <div class="panel">
   <h2>Services that need a key</h2>
@@ -65,7 +70,8 @@
   <ul id="source-list"></ul>
 
   <h3>Add one</h3>
-  <p><label for="keyed-q">Find the service</label><input id="keyed-q" type="search" autocomplete="off" placeholder="Search 1,300+ services, for example: patents, Notion, legal research"></p>
+  <p class="chips" id="keyed-cats"></p>
+  <p><label for="keyed-q">Or search by name</label><input id="keyed-q" type="search" autocomplete="off" placeholder="For example: patents, Notion, legal research"></p>
   <p id="keyed-state" class="meta" role="status"></p>
   <div id="keyed-results"></div>
 
@@ -80,7 +86,8 @@
   </div>
   <div class="panel">
   <h2>Connect your AI assistant</h2>
-  <p>Add this address in your AI client as an MCP server or connector: <code>https://ragmap.xyz/ask</code>. In Claude Code: <code>claude mcp add --transport http ragmap-ask https://ragmap.xyz/ask</code>. It sends you here once to allow it.</p>
+  <p>Let your AI assistant ask for you. Add RAGMap to it once; it sends you back here to allow it.</p>
+  <p class="actions"><button type="button" data-copy="https://ragmap.xyz/ask" data-done="Address copied. Add it as a connector or MCP server in your AI client.">Copy the address</button> <button type="button" data-copy="claude mcp add --transport http ragmap-ask https://ragmap.xyz/ask" data-done="Command copied. Paste it in your terminal.">Copy the Claude Code command</button> <span class="meta copied" role="status"></span></p>
   <h3>Connected now</h3>
   <p class="meta">Disconnecting one stops it at once; the others keep working.</p>
   <ul id="assistant-list"></ul>

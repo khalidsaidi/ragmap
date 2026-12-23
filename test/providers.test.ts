@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { Accounts, memoryStore } from '../src/hosted.ts';
 import { ModelError, ModelSetupError } from '../src/model.ts';
 import { openAiCompatibleModel } from '../src/openai.ts';
-import { modelFromEnv, PROVIDERS } from '../src/providers.ts';
+import { detectProvider, listModels, modelFromEnv, PROVIDERS } from '../src/providers.ts';
 
 // A stand-in for an OpenAI-compatible API: records what it was sent and replies as told.
 function provider(reply: (body: any) => { status?: number; message?: unknown; text?: string }) {
@@ -124,4 +124,53 @@ test('accounts: a key is saved with its provider and model', async () => {
   await accounts.removeKey('alice');
   assert.equal(await accounts.model('alice'), null);
   assert.deepEqual(await accounts.status('alice'), { hasKey: false, keyEnding: null, provider: null, model: null, sources: [] });
+});
+
+test('a pasted key is enough: the provider is read from it, it is checked, and a model is picked', async () => {
+  assert.equal(detectProvider('sk-ant-api03-abc'), 'anthropic');
+  assert.equal(detectProvider('sk-or-v1-abc'), 'openrouter');
+  assert.equal(detectProvider('AIzaSyabc'), 'gemini');
+  assert.equal(detectProvider('sk-proj-abc'), 'openai');
+  assert.equal(detectProvider('something-else'), null);
+
+  const api = (status: number, data: unknown[]) => (async (url: string, init: RequestInit) => {
+    calls.push({ url: String(url), headers: Object.fromEntries(new Headers(init.headers)) });
+    return new Response(JSON.stringify({ data, has_more: false }), { status, headers: { 'content-type': 'application/json' } });
+  }) as typeof fetch;
+  const calls: Array<{ url: string; headers: Record<string, string> }> = [];
+  // OpenAI: the newest general model first; audio, image and other special models left out.
+  const openai = await listModels('openai', 'sk-proj-x', api(200, [{ id: 'gpt-6.1-terra', created: 100 }, { id: 'gpt-live-1.2', created: 400 }, { id: 'gpt-6.3-astra', created: 300 }, { id: 'gpt-6.2-sol-healthcare', created: 350 }, { id: 'text-embedding-9', created: 500 }, { id: 'gpt-6.2-sol', created: 200 }]));
+  assert.deepEqual(openai, ['gpt-6.3-astra', 'gpt-6.2-sol', 'gpt-6.1-terra']);
+  assert.equal(calls[0].url, 'https://api.openai.com/v1/models');
+  assert.equal(calls[0].headers.authorization, 'Bearer sk-proj-x');
+  // Gemini: the newest numbered flash model first.
+  const gemini = await listModels('gemini', 'AIzax', api(200, [{ id: 'models/gemini-pro-latest' }, { id: 'models/gemini-3.5-flash' }, { id: 'models/gemini-3.8-flash' }, { id: 'models/gemini-3.8-live' }, { id: 'models/gemini-3.8-flash-lite' }, { id: 'models/gemini-nano-banana-3' }]));
+  assert.equal(gemini[0], 'gemini-3.8-flash');
+  assert.equal(gemini[1], 'gemini-3.5-flash');
+  assert.ok(!gemini.some((m) => /live|banana/.test(m)));
+  // Anthropic: the default first, with its own header.
+  const anthropic = await listModels('anthropic', 'sk-ant-x', api(200, [{ id: 'claude-sonnet-5-6' }, { id: 'claude-opus-5-6' }]));
+  assert.deepEqual(anthropic, ['claude-opus-5-6', 'claude-sonnet-5-6']);
+  assert.match(calls.at(-1)!.url, /^https:\/\/api\.anthropic\.com\/v1\/models/);
+  // A refused key is said plainly.
+  await assert.rejects(listModels('openai', 'sk-bad', api(401, [])), /OpenAI refused that key/);
+  await assert.rejects(listModels('anthropic', 'sk-ant-bad', (async () => new Response(JSON.stringify({ type: 'error', error: { type: 'authentication_error', message: 'invalid x-api-key' } }), { status: 401, headers: { 'content-type': 'application/json' } })) as typeof fetch), /Anthropic refused that key/);
+
+  const accounts = new Accounts(memoryStore(), Buffer.alloc(32, 7));
+  const key = 'sk-proj-' + 'b'.repeat(40) + 'ABCD';
+  const models = await accounts.saveKey('alice', key, { fetch: api(200, [{ id: 'gpt-6.2-sol', created: 200 }, { id: 'gpt-6.3-astra', created: 300 }]) });
+  assert.deepEqual(models, ['gpt-6.3-astra', 'gpt-6.2-sol']);
+  assert.deepEqual(await accounts.model('alice'), { provider: 'openai', apiKey: key, model: 'gpt-6.3-astra' });
+  await accounts.setModel('alice', 'gpt-6.2-sol');
+  assert.equal((await accounts.status('alice')).model, 'gpt-6.2-sol');
+  // Anthropic keeps its default; nothing is saved when the key is refused or its provider can't be told.
+  const ant = 'sk-ant-api03-' + 'a'.repeat(40) + 'WXYZ';
+  await accounts.saveKey('bob', ant, { fetch: api(200, [{ id: 'claude-opus-5-6' }]) });
+  assert.deepEqual(await accounts.status('bob'), { hasKey: true, keyEnding: 'WXYZ', provider: 'anthropic', model: 'claude-opus-5-6', sources: [] });
+  await assert.rejects(accounts.saveKey('carol', key, { fetch: api(401, []) }), /refused that key/);
+  await assert.rejects(accounts.saveKey('carol', 'mystery-key-' + 'z'.repeat(30)), /could not tell which provider/);
+  assert.equal(await accounts.model('carol'), null);
+  await accounts.saveKey('carol', 'mystery-key-' + 'z'.repeat(30), { provider: 'openrouter', fetch: api(200, [{ id: 'vendor/model-a' }]) });
+  assert.equal((await accounts.model('carol'))!.model, 'openrouter/auto');
+  await assert.rejects(accounts.setModel('dave', 'x-model'), /Save a key first/);
 });

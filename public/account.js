@@ -4,6 +4,7 @@
   var A = window.RagmapAuth;
   // Arriving from "Ask it a question" on a search result: the one server to ask.
   var only = new URLSearchParams(location.search).get('server');
+  var pendingQuestion = (new URLSearchParams(location.search).get('q') || '').trim().slice(0, 2000) || null;
   function say(text) { $('status').textContent = text; }
   function fail(err) { say(err && err.message ? err.message : 'Something went wrong. Try again.'); }
   function api(method, path, body) {
@@ -20,10 +21,13 @@
     if (!account) return say('Signed out.');
     var user = A.user();
     say('Signed in' + (user && user.email ? ' as ' + user.email : '') + '.');
-    $('key-state').textContent = account.hasKey ? 'Saved: ' + (NAMES[account.provider] || account.provider) + ' key ending in ' + account.keyEnding + ', model ' + account.model + '.' : 'No key saved yet.';
-    if (account.hasKey) { $('provider').value = account.provider; $('model').value = account.model || ''; }
-    modelHelp();
-    $('key-remove').hidden = !account.hasKey;
+    $('key-state').textContent = account.hasKey ? 'Ready: ' + (NAMES[account.provider] || account.provider) + ' key ending in ' + account.keyEnding + ', using ' + account.model + '.' : '';
+    $('key-state').hidden = !account.hasKey;
+    $('key-entry').hidden = account.hasKey;
+    $('key-actions').hidden = !account.hasKey;
+    $('key-change').hidden = !account.hasKey;
+    if (account.hasKey) fillModels(account.models || [account.model], account.model);
+    showAssistants(account);
     var list = $('source-list');
     list.textContent = '';
     if (!account.sources.length) {
@@ -47,8 +51,15 @@
       list.appendChild(li);
     });
     $('ask-panel').hidden = !account.hasKey;
+    if (pendingQuestion && account.hasKey) {
+      var q = pendingQuestion;
+      pendingQuestion = null;
+      history.replaceState(null, '', '/account' + (only ? '?server=' + encodeURIComponent(only) : ''));
+      $('question').value = q;
+      setTimeout(function () { $('ask-form').requestSubmit(); }, 0);
+    }
     $('need-key').hidden = account.hasKey;
-    $('need-key').textContent = 'One step left before you can ask' + (only ? ' ' + only : '') + ': save a model key below.';
+    $('need-key').textContent = (pendingQuestion ? 'One step left before your answer' : 'One step left before you can ask' + (only ? ' ' + only : '')) + ': paste a model key below.';
   }
   function showAssistants(account) {
     var list = $('assistant-list');
@@ -74,20 +85,51 @@
     });
   }
   var NAMES = { anthropic: 'Anthropic', openai: 'OpenAI', gemini: 'Google Gemini', openrouter: 'OpenRouter' };
-  function modelHelp() {
-    var anthropic = $('provider').value === 'anthropic';
-    $('model').required = !anthropic;
-    $('model').placeholder = anthropic ? 'claude-opus-5-6' : 'the model name, as the provider writes it';
-    $('model-help').textContent = anthropic ? 'Leave empty for claude-opus-5-6.' : 'Required: the exact model name from ' + NAMES[$('provider').value] + ', one that supports structured output' + ({ openai: ' (for example gpt-6.2-sol).', gemini: ' (for example gemini-3.8-flash).' }[$('provider').value] || '.');
+  function fillModels(models, current) {
+    var pick = $('model-pick');
+    pick.textContent = '';
+    (models.indexOf(current) < 0 ? [current].concat(models) : models).forEach(function (m) {
+      var o = document.createElement('option'); o.value = m; o.textContent = m; o.selected = m === current;
+      pick.appendChild(o);
+    });
+    pick.dataset.full = models.length > 1 ? 'yes' : '';
   }
-  $('provider').addEventListener('change', function () { $('model').value = ''; modelHelp(); });
+  // The full list of models is fetched the first time the list is opened.
+  $('model-pick').addEventListener('focus', function () {
+    var pick = $('model-pick');
+    if (pick.dataset.full) return;
+    pick.dataset.full = 'yes';
+    api('GET', '?models').then(function (r) { fillModels(r.models, pick.value); }).catch(function () { pick.dataset.full = ''; });
+  });
+  $('model-pick').addEventListener('change', function () {
+    api('PUT', '', { model: $('model-pick').value }).then(function (a) { a.models = [].map.call($('model-pick').options, function (o) { return o.value; }); show(a); say('Now using ' + a.model + '.'); }).catch(fail);
+  });
+  $('key-replace').addEventListener('click', function () { $('key-entry').hidden = false; $('key').focus(); });
   function load() { return api('GET').then(show); }
 
   $('sign-in').addEventListener('click', function () { A.signIn().then(load).catch(fail); });
   $('sign-out').addEventListener('click', function () { A.signOut().then(function () { show(null); }).catch(fail); });
-  $('key-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    api('PUT', '', { key: $('key').value, provider: $('provider').value, model: $('model').value }).then(function (a) { $('key').value = ''; show(a); say('Key saved.'); }).catch(fail);
+  var chosenProvider = null;
+  function saveKey() {
+    var button = $('key-save');
+    button.disabled = true;
+    $('key-progress').textContent = 'Checking the key and choosing a model…';
+    api('PUT', '', chosenProvider ? { key: $('key').value, provider: chosenProvider } : { key: $('key').value })
+      .then(function (a) { $('key').value = ''; chosenProvider = null; $('provider-pick').hidden = true; $('key-progress').textContent = ''; show(a); say('Key saved. You can ask now.'); $('question').focus(); })
+      .catch(function (err) {
+        var message = err && err.message ? err.message : 'That did not work. Try again.';
+        // The key's own shape did not say whose it is: ask, with buttons.
+        if (/which provider/i.test(message)) $('provider-pick').hidden = false;
+        $('key-progress').textContent = message;
+      })
+      .then(function () { button.disabled = false; });
+  }
+  $('key-form').addEventListener('submit', function (e) { e.preventDefault(); saveKey(); });
+  $('provider-pick').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-provider]');
+    if (!b) return;
+    chosenProvider = b.dataset.provider;
+    saveKey();
   });
   $('key-remove').addEventListener('click', function () { api('DELETE', '?key').then(function (a) { show(a); say('Key removed.'); }).catch(fail); });
   $('source-form').addEventListener('submit', function (e) {
@@ -110,19 +152,23 @@
   function terms(text) { return String(text || '').toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return w.length > 1; }); }
   function renderKeyed() {
     var query = terms($('keyed-q').value), box = $('keyed-results');
-    box.textContent = '';
-    if (!query.length) { $('keyed-state').textContent = ''; return; }
+    if (!query.length && !activeCat) { box.textContent = ''; $('keyed-state').textContent = ''; return; }
     loadKeyed().then(function (all) {
       var found = all.map(function (s) {
         var hay = (s.name + ' ' + (s.title || '') + ' ' + (s.description || '')).toLowerCase();
         var title = ((s.title || '') + ' ' + s.name).toLowerCase();
-        var score = 0;
+        var score = activeCat ? (activeCat[1].test(hay) ? 1 : -100) : 0;
         query.forEach(function (w) { if (title.indexOf(w) >= 0) score += 3; else if (hay.indexOf(w) >= 0) score += 1; else score -= 100; });
         return { s: s, score: score };
-      }).filter(function (x) { return x.score > 0; }).sort(function (a, b) { return b.score - a.score || a.s.name.localeCompare(b.s.name); });
-      $('keyed-state').textContent = found.length ? (found.length > 6 ? 'Showing 6 of ' + found.length + '. Type more to narrow it down.' : '') : 'Nothing by that name. You can add it by its address below.';
+      }).filter(function (x) { return x.score > 0; }).sort(function (a, b) { return b.score - a.score || (a.s.title || a.s.name).localeCompare(b.s.title || b.s.name); });
+      $('keyed-state').textContent = found.length ? found.length + ' service' + (found.length === 1 ? '' : 's') + (activeCat ? ' in ' + activeCat[0] : '') + '.' : 'Nothing found. You can add it by its address below.';
       box.textContent = '';
-      found.slice(0, 6).forEach(function (x) { box.appendChild(keyedRow(x.s)); });
+      found.slice(0, shown).forEach(function (x) { box.appendChild(keyedRow(x.s)); });
+      if (found.length > shown) {
+        var more = document.createElement('button'); more.type = 'button'; more.textContent = 'Show more';
+        more.addEventListener('click', function () { shown += 12; renderKeyed(); });
+        box.appendChild(more);
+      }
     }).catch(function (err) { $('keyed-state').textContent = err.message; });
   }
   function keyedRow(s) {
@@ -154,8 +200,28 @@
     row.appendChild(h); row.appendChild(d); row.appendChild(choose); row.appendChild(form);
     return row;
   }
+  // Browse without typing: one click on a kind of service.
+  var CATS = [
+    ['Web search', /web search|google|serp|scrap|crawl|search engine/i], ['Documents and wikis', /notion|confluence|wiki|knowledge base|drive|documents?\b|notes/i],
+    ['Law and regulation', /\blaw|legal|regulat|compliance|court|statute/i], ['Patents and trademarks', /patent|trademark|prior art/i],
+    ['Research papers', /papers?\b|research|academic|scholar|arxiv|pubmed|journal/i], ['Finance and markets', /financ|stock|market data|sec filing|crypto|invest/i],
+    ['Companies and people', /compan(y|ies)|business data|crm|linkedin|leads|contacts/i], ['News and social', /\bnews|social|reddit|twitter|youtube|tiktok/i],
+    ['Health', /health|medical|clinical|drug|pharma/i], ['Jobs', /\bjobs?\b|hiring|recruit/i], ['Real estate', /real estate|property|housing/i], ['Developer docs', /\bapi\b|sdk|developer|documentation|\bdocs\b/i]
+  ];
+  var activeCat = null, shown = 6;
+  function drawCats() {
+    var box = $('keyed-cats');
+    box.textContent = '';
+    CATS.forEach(function (c) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = c[0];
+      if (activeCat === c) b.setAttribute('aria-pressed', 'true');
+      b.addEventListener('click', function () { activeCat = activeCat === c ? null : c; shown = 6; $('keyed-q').value = ''; drawCats(); renderKeyed(); });
+      box.appendChild(b);
+    });
+  }
+  drawCats();
   var keyedTimer;
-  $('keyed-q').addEventListener('input', function () { clearTimeout(keyedTimer); keyedTimer = setTimeout(renderKeyed, 150); });
+  $('keyed-q').addEventListener('input', function () { clearTimeout(keyedTimer); shown = 6; if ($('keyed-q').value && activeCat) { activeCat = null; drawCats(); } keyedTimer = setTimeout(renderKeyed, 150); });
   $('keyed-q').addEventListener('focus', function () { loadKeyed().catch(function () {}); });
 
   // Servers answer in JSON or Markdown. A quote is shown as plain words: the same text, without the punctuation of the format.
@@ -204,22 +270,39 @@
     $('asking-only').hidden = !only;
     $('asking-name').textContent = only || '';
     if (only) $('why-sign-in').textContent = 'Sign in to ask ' + only + ' a question. It takes a Google account and a model key of your own.';
+    else if (pendingQuestion) $('why-sign-in').textContent = 'Sign in to get your answer. It takes a Google account and a model key of your own; your question is kept.';
   }
   showOnly();
   $('asking-clear').addEventListener('click', function () { only = null; history.replaceState(null, '', '/account'); showOnly(); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-copy]');
+    if (!b) return;
+    var note = b.parentElement.querySelector('.copied');
+    navigator.clipboard.writeText(b.dataset.copy).then(function () { note.textContent = b.dataset.done; }, function () { note.textContent = b.dataset.copy; });
+  });
+  $('ask-examples').addEventListener('click', function (e) {
+    var b = e.target.closest('button.chip');
+    if (!b) return;
+    $('question').value = b.textContent;
+    $('ask-form').requestSubmit();
+  });
   $('ask-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var button = $('ask-button');
     button.disabled = true;
     $('ask-answer').hidden = true;
-    $('ask-state').textContent = 'Searching the servers and writing the answer. This takes about 20 seconds.';
+    // Say what is happening while it works; the stages are timed, the result is real.
+    var stages = ['Choosing the servers that know about this…', 'Searching them…', 'Reading what they returned…', 'Writing the answer and checking every quote…'];
+    var stage = 0;
+    $('ask-state').textContent = stages[0];
+    var ticker = setInterval(function () { stage = Math.min(stage + 1, stages.length - 1); $('ask-state').textContent = stages[stage]; }, 4500);
     A.idToken().then(function (token) {
       return fetch('/api/ask', { method: 'POST', headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' }, body: JSON.stringify(only ? { question: $('question').value, servers: [only] } : { question: $('question').value }) });
     }).then(function (r) {
       return r.json().then(function (data) { if (!r.ok) throw new Error(data.error || ('RAGMap answered ' + r.status)); return data; });
     }).then(function (a) { $('ask-state').textContent = ''; showAnswer(a); })
       .catch(function (err) { $('ask-state').textContent = err && err.message ? err.message : 'Something went wrong. Try again.'; })
-      .then(function () { button.disabled = false; });
+      .then(function () { clearInterval(ticker); button.disabled = false; });
   });
 
   $('delete').addEventListener('click', function () {

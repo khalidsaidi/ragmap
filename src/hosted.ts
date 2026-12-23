@@ -4,7 +4,7 @@ import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
 import type { Principal, Source } from './access.js';
 import { ask, ResultCache, type Ranker } from './ask.js';
 import type { Model } from './model.js';
-import { isProvider, modelFor, PROVIDERS, type Provider } from './providers.js';
+import { detectProvider, isProvider, listModels, modelFor, PROVIDERS, type Provider } from './providers.js';
 import { httpConnect, type Connect } from './remote.js';
 import { parseSources, SourcesError } from './sources.js';
 import type { AskTool } from './tools.js';
@@ -79,6 +79,43 @@ export class Accounts {
     const apiKey = this.open(tenant, 'key', record?.key);
     if (!apiKey) return null;
     return { provider: isProvider(record?.provider) ? record.provider : 'anthropic', apiKey, model: record?.model || undefined };
+  }
+
+  /**
+   * Saves a key given nothing but the key: works out whose it is from how it starts, checks it with
+   * that provider, and picks a model. Returns the models the key can use, for a "change model" list.
+   */
+  async saveKey(tenant: string, key: string, opts: { provider?: string; model?: string; fetch?: typeof fetch } = {}): Promise<string[]> {
+    const provider = opts.provider && isProvider(opts.provider) ? opts.provider : detectProvider(key);
+    if (!provider) throw new AccountError('RAGMap could not tell which provider that key is from. Choose the provider and paste the key again.');
+    let models: string[];
+    try {
+      models = await listModels(provider, key, opts.fetch);
+    } catch (err) {
+      throw new AccountError((err as Error).message);
+    }
+    const model = opts.model || models[0] || PROVIDERS[provider].defaultModel || '';
+    if (!model) throw new AccountError(`${PROVIDERS[provider].name} listed no model this key can use.`);
+    await this.setKey(tenant, key, provider, model === PROVIDERS[provider].defaultModel ? '' : model);
+    return models;
+  }
+
+  /** The models the saved key can use. */
+  async models(tenant: string, fetchFn?: typeof fetch): Promise<string[]> {
+    const saved = await this.model(tenant);
+    if (!saved) return [];
+    try {
+      return await listModels(saved.provider, saved.apiKey, fetchFn);
+    } catch (err) {
+      throw new AccountError((err as Error).message);
+    }
+  }
+
+  async setModel(tenant: string, model: string): Promise<void> {
+    const record = await this.store.get(tenant);
+    if (!record?.key) throw new AccountError('Save a key first.');
+    if (!/^[A-Za-z0-9][A-Za-z0-9._:\/-]{1,99}$/.test(model)) throw new AccountError('That does not look like a model name.');
+    await this.store.set(tenant, { ...record, model, updatedAt: this.now() });
   }
 
   async setKey(tenant: string, key: string, provider: string = 'anthropic', model: string = ''): Promise<void> {
