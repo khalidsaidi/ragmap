@@ -147,7 +147,9 @@
     const counts = new Map();
     for (const s of servers) for (const t of s.topics) counts.set(t, (counts.get(t) ?? 0) + 1);
     const box = document.getElementById('topics');
-    for (const [topic] of [...counts].sort((a, b) => b[1] - a[1]).slice(0, 16)) {
+    // Words that say nothing about the subject are left out.
+    const vague = new Set(['mcp', 'us', 'directory', 'ai', 'api', 'dataset', 'catalog', 'company', 'products', 'agents', 'ai agents', 'ai tools']);
+    for (const [topic] of [...counts].filter(([t]) => !vague.has(t)).sort((a, b) => b[1] - a[1]).slice(0, 16)) {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = topic;
       b.addEventListener('click', () => {
         const on = b.getAttribute('aria-pressed') === 'true';
