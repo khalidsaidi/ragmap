@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T14:21:19.562Z",
+ "generatedAt": "2026-12-24T14:15:11.926Z",
  "source": "https://models.dev/api.json",
  "count": 235,
  "providers": [
@@ -336,6 +336,11 @@
    ],
    "popular": true,
    "models": [
+    {
+     "id": "tencent/hy4.1-flash",
+     "name": "Hy4.1 flash",
+     "released": "2026-12-24"
+    },
     {
      "id": "anthropic/claude-opus-5.6",
      "name": "Claude Opus 5.6",
@@ -729,11 +734,6 @@
     {
      "id": "openai/gpt-6-luna",
      "name": "GPT-6 Luna",
-     "released": "2026-09-22"
-    },
-    {
-     "id": "openai/gpt-6-luna-pro",
-     "name": "GPT-6 Luna Pro",
      "released": "2026-09-22"
     }
    ]
@@ -1849,6 +1849,11 @@
      "released": "2026-12-01"
     },
     {
+     "id": "zai-org/GLM-5.4",
+     "name": "GLM-5.4",
+     "released": "2026-11-23"
+    },
+    {
      "id": "gemini-4-neon",
      "name": "Gemini 4 Neon",
      "released": "2026-11-18"
@@ -2950,6 +2955,11 @@
      "released": "2026-12-01"
     },
     {
+     "id": "zai-org/glm-5.4",
+     "name": "GLM-5.4",
+     "released": "2026-11-23"
+    },
+    {
      "id": "moonshotai/kimi-k3.1-pro",
      "name": "Kimi K3.1 Pro",
      "released": "2026-10-23"
@@ -3121,6 +3131,11 @@
      "id": "gemini/gemini-4-carbon",
      "name": "Gemini 4 Carbon",
      "released": "2026-11-10"
+    },
+    {
+     "id": "anthropic/claude-fable-5-2",
+     "name": "Claude Fable 5.2",
+     "released": "2026-11-09"
     },
     {
      "id": "deepseek/deepseek-flash",
@@ -8285,11 +8300,6 @@
      "released": "2026-06-12"
     },
     {
-     "id": "kimi-k2-7-code-highspeed",
-     "name": "Kimi K2.7 Code Highspeed",
-     "released": "2026-06-12"
-    },
-    {
      "id": "qwen3-7-plus",
      "name": "Qwen3.7 Plus",
      "released": "2026-06-02"
@@ -8952,11 +8962,6 @@
     "FRIENDLI_TOKEN"
    ],
    "models": [
-    {
-     "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-     "name": "DeepSeek V4.1 Flash 1214",
-     "released": "2026-12-14"
-    },
     {
      "id": "zai-org/GLM-5.4",
      "name": "GLM-5.4",
@@ -9775,6 +9780,11 @@
      "released": "2026-12-01"
     },
     {
+     "id": "zai-org/GLM-5.4",
+     "name": "GLM-5.4",
+     "released": "2026-11-23"
+    },
+    {
      "id": "thinkingmachines/Inkling-2-Mini",
      "name": "Inkling 2 Mini",
      "released": "2026-11-20"
@@ -10132,11 +10142,6 @@
     {
      "id": "Qwen/Qwen3-30B-A3B",
      "name": "Qwen3 30B A3B",
-     "released": "2025-04-28"
-    },
-    {
-     "id": "Qwen/Qwen3-32B",
-     "name": "Qwen3 32B",
      "released": "2025-04-28"
     }
    ]
@@ -11293,6 +11298,11 @@
    ],
    "models": [
     {
+     "id": "tencent/hy4.1-flash",
+     "name": "Tencent: Hy4.1 flash (new)",
+     "released": "2026-12-24"
+    },
+    {
      "id": "anthropic/claude-opus-5.6",
      "name": "Anthropic: Claude Opus 5.6 (new)",
      "released": "2026-12-21"
@@ -11344,7 +11354,7 @@
     },
     {
      "id": "nex-agi/nex-ic",
-     "name": "Nex AGI: Nex-IC (new)",
+     "name": "Nex AGI: Nex-IC",
      "released": "2026-12-17"
     },
     {
@@ -11686,11 +11696,6 @@
      "id": "nvidia/nemotron-3.5-super-vl",
      "name": "NVIDIA: Nemotron 3.5 Super VL",
      "released": "2026-10-15"
-    },
-    {
-     "id": "nvidia/nemotron-3.5-super-vl:free",
-     "name": "NVIDIA: Nemotron 3.5 Super VL (free)",
-     "released": "2026-10-15"
     }
    ]
   },
@@ -11924,6 +11929,11 @@
      "released": "2026-12-18"
     },
     {
+     "id": "flexai/muse-glimmer-1.5",
+     "name": "Muse Glimmer 1.5 (flexai)",
+     "released": "2026-12-18"
+    },
+    {
      "id": "google-ai-studio/gemini-helium",
      "name": "Gemini Helium (Google AI Studio)",
      "released": "2026-12-18"
@@ -12149,6 +12159,11 @@
      "released": "2026-11-23"
     },
     {
+     "id": "flexai/glm-5.4",
+     "name": "GLM-5.4 (flexai)",
+     "released": "2026-11-23"
+    },
+    {
      "id": "mistral/glm-5.4",
      "name": "GLM-5.4 (Mistral AI)",
      "released": "2026-11-23"
@@ -12267,16 +12282,6 @@
      "id": "baidu/ernie-5.5-flash-preview",
      "name": "ERNIE 5.5 Flash Preview (Baidu)",
      "released": "2026-11-11"
-    },
-    {
-     "id": "google-ai-studio/gemini-4-carbon",
-     "name": "Gemini 4 Carbon (Google AI Studio)",
-     "released": "2026-11-10"
-    },
-    {
-     "id": "google-vertex/gemini-4-carbon",
-     "name": "Gemini 4 Carbon (Google Vertex AI)",
-     "released": "2026-11-10"
     }
    ]
   },
@@ -12628,11 +12633,6 @@
      "id": "deepseek-v4.1-flash-1214",
      "name": "DeepSeek V4.1 Flash 1214",
      "released": "2026-12-14"
-    },
-    {
-     "id": "amazon-ergo",
-     "name": "Ergo 1.0",
-     "released": "2026-12-01"
     },
     {
      "id": "kimi-k3.1-pro",
@@ -13162,6 +13162,16 @@
    ],
    "models": [
     {
+     "id": "abliteration-ai/arlen-1",
+     "name": "Arlen 1",
+     "released": "2026-12-23"
+    },
+    {
+     "id": "orca/orcacyber-glm-5.4",
+     "name": "OrcaCyber GLM 5.4",
+     "released": "2026-12-23"
+    },
+    {
      "id": "TEE/kimi-k3.1-pro-uncensored",
      "name": "Phala: Kimi K3.1 Pro Uncensored",
      "released": "2026-12-19"
@@ -13550,16 +13560,6 @@
      "id": "orca/orcacyber-mimo-flash",
      "name": "OrcaCyber MiMo V2.6 Flash",
      "released": "2026-11-09"
-    },
-    {
-     "id": "inclusionai/ling-3.2-flash",
-     "name": "Ling 3.2 Flash",
-     "released": "2026-11-05"
-    },
-    {
-     "id": "orca/orcacyber-k3.1-pro",
-     "name": "OrcaCyber K3.1 Pro Uncensored",
-     "released": "2026-11-05"
     }
    ]
   },
@@ -13572,6 +13572,11 @@
     "NEARAI_API_KEY"
    ],
    "models": [
+    {
+     "id": "google/gemini-helium",
+     "name": "Gemini Helium",
+     "released": "2026-12-18"
+    },
     {
      "id": "moonshotai/kimi-k3.1-pro-abliterated",
      "name": "Kimi K3.1 Pro Abliterated",
@@ -14937,11 +14942,6 @@
      "released": "2026-12-07"
     },
     {
-     "id": "subq-savant-1.4-free",
-     "name": "SubQ Savant 1.4 Free",
-     "released": "2026-12-04"
-    },
-    {
      "id": "gemini-4-neon",
      "name": "Gemini 4 Neon",
      "released": "2026-11-18"
@@ -15218,6 +15218,16 @@
      "released": "2026-12-22"
     },
     {
+     "id": "subq-savant-1.4",
+     "name": "SubQ Savant 1.4",
+     "released": "2026-12-22"
+    },
+    {
+     "id": "subq-savant-1.5",
+     "name": "SubQ Savant 1.5",
+     "released": "2026-12-22"
+    },
+    {
      "id": "glm-5.3-fast",
      "name": "GLM-5.3 Fast",
      "released": "2026-12-20"
@@ -15243,11 +15253,6 @@
      "released": "2026-12-14"
     },
     {
-     "id": "subq-savant-1.4-free",
-     "name": "SubQ Savant 1.4 Free",
-     "released": "2026-12-06"
-    },
-    {
      "id": "glm-5.4",
      "name": "GLM-5.4",
      "released": "2026-12-03"
@@ -15264,7 +15269,7 @@
     },
     {
      "id": "hy4-flash",
-     "name": "Hy4 flash",
+     "name": "Hy4.1 flash",
      "released": "2026-11-30"
     },
     {
@@ -15620,6 +15625,16 @@
     "ORCAROUTER_API_KEY"
    ],
    "models": [
+    {
+     "id": "anthropic/claude-opus-5.6",
+     "name": "Claude Opus 5.6",
+     "released": "2026-12-21"
+    },
+    {
+     "id": "anthropic/claude-sonnet-5.6",
+     "name": "Claude Sonnet 5.6",
+     "released": "2026-12-21"
+    },
     {
      "id": "deepseek/deepseek-v4.1-flash-1214",
      "name": "DeepSeek V4.1 Flash 1214",
@@ -16008,16 +16023,6 @@
     {
      "id": "qwen/qwen3.5-27b",
      "name": "Qwen3.5 27B",
-     "released": "2026-02-23"
-    },
-    {
-     "id": "qwen/qwen3.5-35b-a3b",
-     "name": "Qwen3.5 35B-A3B",
-     "released": "2026-02-23"
-    },
-    {
-     "id": "qwen/qwen3.5-flash",
-     "name": "Qwen3.5 Flash",
      "released": "2026-02-23"
     }
    ]
@@ -19207,6 +19212,11 @@
      "released": "2026-09-16"
     },
     {
+     "id": "deepseek-v4.1-flash",
+     "name": "DeepSeek V4.1 Flash",
+     "released": "2026-09-10"
+    },
+    {
      "id": "step-3.7-flash",
      "name": "Step 3.7 Flash",
      "released": "2026-05-29"
@@ -19272,6 +19282,11 @@
      "id": "step-5",
      "name": "Step 5",
      "released": "2026-12-01"
+    },
+    {
+     "id": "deepseek-v4.1-flash",
+     "name": "DeepSeek V4.1 Flash",
+     "released": "2026-09-10"
     },
     {
      "id": "step-3.7-flash",
@@ -21096,12 +21111,32 @@
    ],
    "models": [
     {
+     "id": "kimi-k3.2-flash",
+     "name": "Kimi K3.2 Flash",
+     "released": "2026-12-22"
+    },
+    {
+     "id": "coze-2.2-turbo",
+     "name": "Coze 2.2 Turbo",
+     "released": "2026-12-16"
+    },
+    {
+     "id": "doubao-seed-2.2-turbo",
+     "name": "Seed 2.2 Turbo",
+     "released": "2026-12-16"
+    },
+    {
      "id": "deepseek-v4.1-flash",
      "name": "DeepSeek V4.1 Flash 1214",
      "released": "2026-12-14"
     },
     {
      "id": "deepseek-v4.1-flash-1214",
+     "name": "DeepSeek V4.1 Flash 1214",
+     "released": "2026-12-14"
+    },
+    {
+     "id": "deepseek-v4.1-flash-economy",
      "name": "DeepSeek V4.1 Flash 1214",
      "released": "2026-12-14"
     },
@@ -21116,19 +21151,9 @@
      "released": "2026-10-23"
     },
     {
-     "id": "deepseek-v4.1-flash-economy",
-     "name": "DeepSeek V4.1 Flash 1017",
-     "released": "2026-10-17"
-    },
-    {
      "id": "doubao-seed-2.1-lite",
      "name": "Seed 2.1 Lite",
      "released": "2026-09-15"
-    },
-    {
-     "id": "kimi-k2.8-preview",
-     "name": "Kimi K2.8 Preview",
-     "released": "2026-09-11"
     },
     {
      "id": "glm-5.3-flash",
@@ -21139,11 +21164,6 @@
      "id": "deepseek-v4-pro",
      "name": "DeepSeek V4 Pro 0813",
      "released": "2026-08-13"
-    },
-    {
-     "id": "deepseek-v4-flash",
-     "name": "DeepSeek V4 Flash 0731",
-     "released": "2026-07-31"
     },
     {
      "id": "doubao-seed-2.1-pro",
@@ -21207,6 +21227,16 @@
     "WAFER_API_KEY"
    ],
    "models": [
+    {
+     "id": "DeepSeek-V4.1-Flash-1214",
+     "name": "DeepSeek V4.1 Flash 1214",
+     "released": "2026-12-14"
+    },
+    {
+     "id": "Ergo",
+     "name": "Ergo 1.0",
+     "released": "2026-12-01"
+    },
     {
      "id": "Kimi-K3.1-Pro",
      "name": "Kimi K3.1 Pro",
