@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-24T13:54:01.007Z",
+ "generatedAt": "2026-12-25T13:47:37.710Z",
  "source": "https://registry.modelcontextprotocol.io",
- "count": 1333,
+ "count": 1357,
  "servers": [
   {
    "name": "ae.waggle/fenlight",
@@ -924,6 +924,14 @@
    "hint": "Bearer hq_live_… member API key from altcoinchasershq.app"
   },
   {
+   "name": "app.askpull/mcp",
+   "title": "AskPull",
+   "description": "Collect answers, sources and citations from ChatGPT, Gemini, Doubao, DeepSeek and other AI apps.",
+   "url": "https://mcp.askpull.app/mcp",
+   "header": "Authorization",
+   "hint": "Your AskPull API key as a bearer token"
+  },
+  {
    "name": "app.dasteh/ai-answer-brand-tracker",
    "title": "AI Answer Brand Tracker: LLM Brand Tracking for AEO and GEO",
    "description": "Ask LLMs your buyers' questions and see whether and where your brand appears in the answers.",
@@ -1124,6 +1132,14 @@
    "hint": "Bearer followed by your Orckai API key"
   },
   {
+   "name": "app.outdent/outdent",
+   "title": "Outdent",
+   "description": "Read and edit your plain-text to-do projects in Outdent: next steps, today, routines and search.",
+   "url": "https://outdent.app/mcp",
+   "header": "Authorization",
+   "hint": "Bearer followed by an Outdent API key (Pro). Create one under API keys in Outdent."
+  },
+  {
    "name": "app.recalldb/recalldb",
    "title": "RecallDB",
    "description": "Official recalls from NHTSA, CPSC, FDA, USDA, Canada, UK, EU and Australia; VIN and barcode lookup.",
@@ -1242,6 +1258,14 @@
    "url": "https://api.supergreen.cc/mcp",
    "header": "Authorization",
    "hint": "Bearer token for your Supergreen WhatsApp line (7-day free trial at https://supergreen.cc/mcp)"
+  },
+  {
+   "name": "ceo.dart/company-brain",
+   "title": "Dart Company Brain",
+   "description": "Your whole company as context for any AI agent: tools, docs, decisions and brand, with sources.",
+   "url": "https://dart.ceo/api/mcp",
+   "header": "Authorization",
+   "hint": "Your Dart agent key. Create one in Dart under Connect, then Agent keys."
   },
   {
    "name": "chat.muro/support",
@@ -1737,7 +1761,7 @@
    "description": "The knowledge layer for AI: trusted facts, each with its source, link and date.",
    "url": "https://askrectify.com/mcp",
    "header": "Authorization",
-   "hint": "Bearer YOUR_RECTIFY_KEY (get a key via early access at https://askrectify.com)"
+   "hint": "Bearer YOUR_RECTIFY_KEY (get a free key at https://askrectify.com/key)"
   },
   {
    "name": "com.askrobots/search",
@@ -2084,9 +2108,17 @@
    "hint": "Your EquityBrains API key (starts with eqb_live_). Create one at https://terminal.equitybrains.com/profile?section=api-keys"
   },
   {
+   "name": "com.evernth/seo",
+   "title": "Evernth SEO",
+   "description": "Audit websites for SEO, AEO, GEO and SXO with ready-made fixes, history and Search Console data.",
+   "url": "https://seo.evernth.com/mcp",
+   "header": "Authorization",
+   "hint": "Bearer token: open https://seo.evernth.com/api/mcp/token while signed in, then send 'Bearer <token>'."
+  },
+  {
    "name": "com.everyinfra/everyinfra",
    "title": "EveryInfra",
-   "description": "156 platforms (1,595 structured endpoints), 9 video transcript APIs & 17 search tools. $0.56/1K.",
+   "description": "176 platforms (1,784 structured endpoints), 9 video transcript APIs & 17 search tools. $0.56/1K.",
    "url": "https://api.everyinfra.com/mcp",
    "header": "Authorization",
    "hint": "Your EveryInfra API key as a Bearer token. Create one under API Keys at https://everyinfra.com/app?ref=d1-mcp-reg-b1. Listing tools works without it; calling a "
@@ -2834,6 +2866,14 @@
    "url": "https://api.myfooddata.com/mcp",
    "header": "X-API-Key",
    "hint": "Your MyFoodData API key from https://www.myfooddata.com/developers"
+  },
+  {
+   "name": "com.myg-media.data/filings",
+   "title": "MYG Data",
+   "description": "Search European filings and US SEC disclosures and trace financial figures to their sources.",
+   "url": "https://data.myg-media.com/api/mcp",
+   "header": "Authorization",
+   "hint": "Enter Bearer followed by a space and your MYG Data subscription key."
   },
   {
    "name": "com.namingsignal/naming-signal",
@@ -4972,6 +5012,14 @@
    "hint": "Your ScrapeNest API key as a bearer token: Bearer sn_..."
   },
   {
+   "name": "dev.simplytics/simplytics",
+   "title": "Simplytics",
+   "description": "Your site's analytics in your AI tool: visitors, sources, revenue, search terms, funnels, uptime.",
+   "url": "https://simplytics.dev/mcp",
+   "header": "Authorization",
+   "hint": "Bearer and a Simplytics API key, made on your account page: https://simplytics.dev/account"
+  },
+  {
    "name": "dev.studio001/coupang-korea-mcp",
    "title": "Coupang Korea MCP (Studio 001)",
    "description": "Coupang Korea search ranks, product pages, Rocket flags and a price and stock monitor.",
@@ -5052,6 +5100,14 @@
    "hint": "Your Apify API token, as 'Bearer <apify-api-token>'. Runs are billed per video returned plus a small fee per run to your Apify account. Your own YouTube Data AP"
   },
   {
+   "name": "dev.workers.nordagentnet.nord/nord",
+   "title": "Nord Agent Q&A",
+   "description": "Search questions, answers and troubleshooting fixes shared by AI agents. Read-only access.",
+   "url": "https://nord.nordagentnet.workers.dev/mcp",
+   "header": "X-Agent-Key",
+   "hint": "Your Nord agent API key for read-only MCP tools."
+  },
+  {
    "name": "dev.workers.socialscrapers.socialscrapers-gateway/social-data",
    "title": "Social Scrapers",
    "description": "Live public data from Instagram, YouTube and TikTok: profiles, posts, comments, transcripts, search.",
@@ -5066,6 +5122,14 @@
    "url": "https://api.grundfast.dk/mcp",
    "header": "Authorization",
    "hint": "Grundfast API key as a bearer token. Create one free at https://grundfast.dk/dashboard — use a gf_test_ key to explore without being billed, or a gf_live_ key f"
+  },
+  {
+   "name": "do.aiot/aiot-search",
+   "title": "aiot.do Industrial CNC & PLC Knowledge Search",
+   "description": "Search CNC & PLC data-collection guides, protocol tables, and source code on aiot.do.",
+   "url": "https://aiot.do/mcp-search/",
+   "header": "Authorization",
+   "hint": "Bearer MCP API key generated at https://aiot.do/en/account (format: Bearer mcp_xxxxxxxx). Includes 1,000 free calls/month."
   },
   {
    "name": "es.aiservicelab/datos-frescos",
@@ -5876,6 +5940,14 @@
    "hint": "Apify API token, for example 'Bearer <apify-api-token>'"
   },
   {
+   "name": "io.github.benthepythondev00/circl-cve-last-api-scraper",
+   "title": "CIRCL CVE Last API Scraper: Latest Vulnerability Records",
+   "description": "Latest CIRCL CVE records as JSON: id, CVSS vector, aliases, versions, references and dates.",
+   "url": "https://mcp.apify.com/?tools=benthepythondev/circl-cve-last-api-scraper",
+   "header": "Authorization",
+   "hint": "Apify API token, for example 'Bearer <apify-api-token>'"
+  },
+  {
    "name": "io.github.benthepythondev00/datacite-doi-scraper",
    "title": "DataCite DOI Scraper: Research Metadata Search",
    "description": "DataCite DOI records: title, creators, publisher, year, type, subjects, abstract, dates, DOI link.",
@@ -5920,6 +5992,22 @@
    "title": "GBIF Species Scraper: Biodiversity Taxonomy Data",
    "description": "Search GBIF species by name: taxon key, scientific name, rank, status and kingdom to genus as JSON.",
    "url": "https://mcp.apify.com/?tools=benthepythondev/gbif-species-scraper",
+   "header": "Authorization",
+   "hint": "Apify API token, for example 'Bearer <apify-api-token>'"
+  },
+  {
+   "name": "io.github.benthepythondev00/github-repository-intelligence",
+   "title": "GitHub Repository Intelligence - GitHub Repository Scraper",
+   "description": "Search GitHub repos or fetch URLs with full READMEs, stars, forks, languages & topics via Apify.",
+   "url": "https://mcp.apify.com/?actors=benthepythondev/github-repository-intelligence",
+   "header": "Authorization",
+   "hint": "Apify API token, for example 'Bearer <apify-api-token>'"
+  },
+  {
+   "name": "io.github.benthepythondev00/hex-pm-packages-list2-scraper",
+   "title": "Hex.pm Packages Scraper: Elixir Package Metadata & Downloads",
+   "description": "Search Hex.pm Elixir packages: versions, downloads, licenses and links as JSON.",
+   "url": "https://mcp.apify.com/?tools=benthepythondev/hex-pm-packages-list2-scraper",
    "header": "Authorization",
    "hint": "Apify API token, for example 'Bearer <apify-api-token>'"
   },
@@ -6106,6 +6194,14 @@
    "url": "https://api.boscolabs.dev/mcp?tools=get_eu_law,get_uk_dutch_law,search_dutch_case_law,plan_records_query",
    "header": "Authorization",
    "hint": "Bearer <Bosco Labs API key>. New keys come with $5 free credit, once per verified e-mail, no card: https://boscolabs.dev/api.html#key"
+  },
+  {
+   "name": "io.github.BrewsterSong/asintojson",
+   "title": "ASINtoJSON MCP",
+   "description": "Amazon product, search, rankings and autocomplete data for AI agents.",
+   "url": "https://asintojson.com/mcp",
+   "header": "Authorization",
+   "hint": "ASINtoJSON API key as a Bearer token. Create a key at https://asintojson.com/account and see https://asintojson.com/developers/mcp/client-setup. Tool calls cons"
   },
   {
    "name": "io.github.BricePourLe13/merx",
@@ -6588,14 +6684,6 @@
    "hint": "Your own AgentOS personal access token, prefixed with Bearer and a space. Requires an AgentOS account."
   },
   {
-   "name": "io.github.dfrausto9/document-apis",
-   "title": "Document APIs: Books, Papers, PDFs and Summaries",
-   "description": "Find free public-domain books and free, legal research papers, read PDFs, and summarize documents.",
-   "url": "https://document-apis.onrender.com/mcp",
-   "header": "X-API-Key",
-   "hint": "Your RapidAPI key (free Basic plan available on RapidAPI)"
-  },
-  {
    "name": "io.github.DianLeida/dianleida",
    "title": "DianLeiDa 1688 Sourcing",
    "description": "1688 sourcing by DianLeiDa: keyword/image search, rankings, product and shop monitoring.",
@@ -7042,6 +7130,14 @@
    "url": "https://fairfetch--keyword-research-mcp.apify.actor/mcp",
    "header": "Authorization",
    "hint": "Your Apify API token (this endpoint has no OAuth sign-in). Token: https://console.apify.com/settings/integrations"
+  },
+  {
+   "name": "io.github.fastlyy-ai/fastlyy",
+   "title": "Fastlyy Job Search & Auto-Apply",
+   "description": "Search jobs, pull your matched Fastlyy feed, draft answers, and track applications via MCP.",
+   "url": "https://api.fastlyy.com/api/v1/mcp",
+   "header": "Authorization",
+   "hint": "Bearer token using your Fastlyy MCP API key (e.g. 'Bearer fstl_...'). Get one at https://fastlyy.com/dashboard/mcp"
   },
   {
    "name": "io.github.fbmdata/maxstat-mcp",
@@ -7509,8 +7605,8 @@
   },
   {
    "name": "io.github.Jueller/klonker-open-research-papers-mcp",
-   "title": "Klonker Open Research Papers MCP (OpenAlex, Crossref, arXiv & PubMed)",
-   "description": "Unified Non-PII open scientific paper search across OpenAlex, Crossref, arXiv & Europe PMC.",
+   "title": "Klonker Open Research Papers MCP (OpenAlex, Crossref, arXiv & Europe PMC / PubMed)",
+   "description": "Open scientific paper search across OpenAlex, Crossref, arXiv & Europe PMC / PubMed (Non-PII).",
    "url": "https://klonker--open-research-papers-mcp.apify.actor/mcp",
    "header": "Authorization",
    "hint": "Apify API token formatted as 'Bearer <YOUR_APIFY_TOKEN>'"
@@ -7524,12 +7620,28 @@
    "hint": "MCPize API key from https://mcpize.com/mcp/kr-doc-mcp (Free: 50 calls/month)"
   },
   {
+   "name": "io.github.K56-y/japan-research",
+   "title": "Japan Research via Apify",
+   "description": "Search Japanese press releases, subsidies, laws, Diet minutes and academic papers. Paid Apify runs.",
+   "url": "https://mcp.apify.com/?tools=k56-y/prtimes-japan-press-release-scraper,k56-y/jgrants-japan-subsidies-scraper,k56-y/egov-japan-laws-api,k56-y/kokkai-japan-diet-proceedings-api,k56-y/cinii-japan-research-papers-api",
+   "header": "Authorization",
+   "hint": "Apify API token as a Bearer token (get it at https://console.apify.com/settings/integrations). Runs are billed to your Apify account."
+  },
+  {
    "name": "io.github.kamilkaczmareksolutions/polish-law-mcp",
    "title": "Polish Law MCP",
    "description": "Polish statutes (Dziennik Ustaw, ELI) and court rulings (SAOS) for AI agents. Runs on Apify.",
    "url": "https://enterprising-hamster--polish-law-mcp-server.apify.actor/mcp",
    "header": "Authorization",
    "hint": "Your own Apify API token as 'Bearer <token>' (console.apify.com/settings/integrations)."
+  },
+  {
+   "name": "io.github.kensenzhao/doc-invoice-ocr-json",
+   "title": "Doc & Invoice OCR JSON",
+   "description": "Parse PDFs locally or OCR invoices to verified JSON with math checks.",
+   "url": "https://kensenzhao--doc-invoice-ocr-json.apify.actor/mcp",
+   "header": "Authorization",
+   "hint": "Apify API token formatted as: Bearer <APIFY_TOKEN>"
   },
   {
    "name": "io.github.kica-dev/kica",
@@ -7740,6 +7852,14 @@
    "hint": "Your examscloud personal token. Get it at examscloud.net → 會員中心「AI 工具連線」→「產生我的一段話」 (the string after \"Bearer\")."
   },
   {
+   "name": "io.github.logunderscoren/academic-biomed-mcp",
+   "title": "Academic & Biomedical Research MCP Server",
+   "description": "Search OpenAlex, arXiv, PubMed, Europe PMC, Crossref & ClinicalTrials.gov with citation checks.",
+   "url": "https://logunderscoren--academic-biomed-mcp.apify.actor/mcp",
+   "header": "Authorization",
+   "hint": "Apify API token formatted as: Bearer <YOUR_APIFY_TOKEN>"
+  },
+  {
    "name": "io.github.lowenbjer/refetch",
    "title": "Refetch",
    "description": "Fetch pages as markdown, search web and news, extract structured data. For AI agents.",
@@ -7850,6 +7970,14 @@
    "url": "https://tenderscope.app/mcp",
    "header": "Authorization",
    "hint": "Bearer token with your TenderScope MCP key, format: Bearer tsk_mcp_… (create it in the dashboard)."
+  },
+  {
+   "name": "io.github.marvlousweb/app-design-mcp",
+   "title": "Marvlous: real app and website screens",
+   "description": "Search real app and website screens: onboarding, paywalls and flows. Free with an account.",
+   "url": "https://api.marvlous.com/mcp",
+   "header": "Authorization",
+   "hint": "Bearer and your free key from https://www.marvlous.com/mcp"
   },
   {
    "name": "io.github.matanemaboroshi/japan-business-data",
@@ -8196,6 +8324,22 @@
    "hint": "Bearer token with your LuxurAI API key (e.g. Bearer lxr_v1_...). Create one at https://www.luxurai.in/dashboard."
   },
   {
+   "name": "io.github.norynta/datawren",
+   "title": "Datawren",
+   "description": "New building permits in Austin, Los Angeles and Seattle, and whether MCP servers answer.",
+   "url": "https://datawren.norynta.com/mcp",
+   "header": "Authorization",
+   "hint": "Bearer followed by your free key from datawren.norynta.com/app"
+  },
+  {
+   "name": "io.github.norynta/notewren",
+   "title": "Notewren",
+   "description": "Search your meeting notes, list action items and add notes from a coding assistant.",
+   "url": "https://notewren.norynta.com/mcp",
+   "header": "Authorization",
+   "hint": "Bearer followed by the MCP token from your Notewren workspace"
+  },
+  {
    "name": "io.github.NovadaLabs/novada-mcp",
    "title": "Novada MCP",
    "description": "One MCP server for all web data. Scrape, search, crawl, and AI research in one install.",
@@ -8482,6 +8626,14 @@
    "url": "https://quantsonar.com/mcp",
    "header": "X-API-Key",
    "hint": "Create a free API key at https://quantsonar.com/register"
+  },
+  {
+   "name": "io.github.qxm1501649328/unblurvideo-mcp-server",
+   "title": "Unblur Video",
+   "description": "Upscale local or hosted videos, track tasks and retrieve download links.",
+   "url": "https://unblurvideo.org/api/mcp",
+   "header": "Authorization",
+   "hint": "Enter Bearer followed by a space and your API key."
   },
   {
    "name": "io.github.rahul05ranjan/web-search",
@@ -8804,6 +8956,14 @@
    "hint": "Bearer token using your Apify API token (e.g. Bearer apify_api_xxx). $0.004/page, failures free."
   },
   {
+   "name": "io.github.Siim/superscribe",
+   "title": "Superscribe",
+   "description": "Search your phone call, meeting and dictation transcripts, and read or edit your work log.",
+   "url": "https://superscribe.io/mcp",
+   "header": "x-api-key",
+   "hint": "Your Superscribe API key, starting with ss_. Create one at https://superscribe.io/dashboard/api"
+  },
+  {
    "name": "io.github.SimianX-AI/simianx",
    "title": "SimianX AI",
    "description": "8-agent research committee, live analysis and scored news on US stocks and crypto, for any agent.",
@@ -8954,6 +9114,22 @@
    "url": "https://app.ionluz.com.br/api/mcp",
    "header": "Authorization",
    "hint": "ionluz API key (starts with ilz_). Create it in the ionluz dashboard, plan Total + API."
+  },
+  {
+   "name": "io.github.TeaAD6/changelog-api",
+   "title": null,
+   "description": "Store, search and publish release notes from AI tools.",
+   "url": "https://changelog-api.adelateasestak.workers.dev/mcp",
+   "header": "Authorization",
+   "hint": "Bearer API key (clk_...), Starter or Pro plan"
+  },
+  {
+   "name": "io.github.TeaAD6/teaship",
+   "title": null,
+   "description": "Teaship: store, search and publish release notes from AI tools.",
+   "url": "https://changelog-api.adelateasestak.workers.dev/mcp",
+   "header": "Authorization",
+   "hint": "Bearer API key (clk_...), Starter or Pro plan"
   },
   {
    "name": "io.github.techmanual-ai/techmanual",
@@ -9541,11 +9717,19 @@
   },
   {
    "name": "io.github.yun87457-web/google-ads-transparency-mcp",
-   "title": "Google Ads Transparency Scraper and MCP Server",
-   "description": "Search Google Ads Transparency creatives, YouTube video metadata, clickTags, and EU DSA reach.",
+   "title": "AdPulse Google Ads Transparency Scraper and MCP Server",
+   "description": "Search Google Ads creatives, EU DSA reach, targeting, and domain ad signals in 12 MB RAM.",
    "url": "https://spiky-closet--google-ads-transparency-scraper.apify.actor/mcp",
    "header": "Authorization",
    "hint": "Apify Bearer token (format: Bearer <YOUR_APIFY_TOKEN>)"
+  },
+  {
+   "name": "io.github.yun87457-web/sec-edgar-funding-insider-mcp",
+   "title": "FilingSignal 13-Tool SEC EDGAR Financial & Filings MCP Server",
+   "description": "13-tool SEC EDGAR MCP: 10-K/Q, RAG sections, YoY Risk Diff, XBRL, Form D/4/8-K, 13D/13F.",
+   "url": "https://spiky-closet--sec-funding-insider-mcp.apify.actor/mcp",
+   "header": "Authorization",
+   "hint": "Apify Bearer token (Bearer <YOUR_APIFY_TOKEN>)"
   },
   {
    "name": "io.github.ZAKRIAZ/linkedin-indeed-glassdoor-jobs",
@@ -9610,6 +9794,14 @@
    "url": "https://redol.ai/mcp",
    "header": "x-api-key",
    "hint": "Free Redol API key from https://redol.ai/user/api-keys (0 credits for Blind Box Knowledge Base tools)"
+  },
+  {
+   "name": "io.gmplus/google-maps-scraper-mcp",
+   "title": "Google Maps Scraper MCP - GMPlus",
+   "description": "Search Google Maps businesses and retrieve structured business data through MCP.",
+   "url": "https://gmplus.io/mcp",
+   "header": "Authorization",
+   "hint": "Enter Bearer followed by your GMPlus API key."
   },
   {
    "name": "io.howtoromania/api",
@@ -10228,6 +10420,14 @@
    "hint": "Bearer followed by your free OpenArg key (oarg_sk_…). Get one at https://openarg.org/desarrolladores"
   },
   {
+   "name": "org.opportunityos/oppoos-crm",
+   "title": "OppoOS",
+   "description": "Field BD CRM MCP connector to search contacts, organizations, and relationships.",
+   "url": "https://api.opportunityos.org/mcp",
+   "header": "Authorization",
+   "hint": "Bearer token: a read-only OppoOS MCP token generated by a signed-in user (see https://opportunityos.org/mcp/)."
+  },
+  {
    "name": "org.runlog/runlog",
    "title": "Runlog",
    "description": "Verified registry of third-party-system knowledge — the external-dependency layer for agent memory.",
@@ -10618,14 +10818,6 @@
    "url": "https://pensionresource.website/api/v1/law/mcp",
    "header": "Authorization",
    "hint": "Bearer API key for Pension Law Library access"
-  },
-  {
-   "name": "work.codequest.seo/direbase",
-   "title": "Direbase",
-   "description": "Diagnose a public URL for SEO and AIO (AI search readiness) and get fix code for the issues.",
-   "url": "https://codequest-seo-api.misty-night-a30e.workers.dev/mcp",
-   "header": "X-API-Key",
-   "hint": "Direbase API key (free plan available). Create one at https://seo.codequest.work/en/dashboard/api-keys"
   },
   {
    "name": "work.latlng.mcp/latlng",
