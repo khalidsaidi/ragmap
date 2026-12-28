@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-27T13:17:42.928Z",
+ "generatedAt": "2026-12-28T19:52:17.247Z",
  "source": "https://registry.modelcontextprotocol.io",
- "count": 1392,
+ "count": 1410,
  "servers": [
   {
    "name": "ae.waggle/fenlight",
@@ -394,14 +394,6 @@
    "url": "https://tool.modellix.ai/mcp",
    "header": "Authorization",
    "hint": "Modellix API key in the Authorization bearer token."
-  },
-  {
-   "name": "ai.multi-turn/enacta",
-   "title": null,
-   "description": "Long-term memory for AI agents: durable records, observable retrieval, governed context assembly.",
-   "url": "https://api.multi-turn.ai/mcp",
-   "header": "Authorization",
-   "hint": "Bearer token using your Enacta API key. Create one at https://app.multi-turn.ai/dashboard/api-keys"
   },
   {
    "name": "ai.openmayhem/openmayhem",
@@ -1114,6 +1106,14 @@
    "url": "https://needtofind.app/mcp",
    "header": "Authorization",
    "hint": "Bearer token. Create a free account at needtofind.app, then make a token on your profile page and enter it as: Bearer YOUR_TOKEN"
+  },
+  {
+   "name": "app.netlify.steadykit-188/searchable-pdf",
+   "title": "Scanned PDF to Searchable PDF",
+   "description": "OCR scanned PDFs and photos into searchable PDFs and plain text. 26 languages. Pay per page read.",
+   "url": "https://mcp.apify.com/?tools=steadykit/searchable-pdf",
+   "header": "Authorization",
+   "hint": "Your own Apify API token (Apify Console > Settings > API & Integrations). Runs are billed to your Apify account."
   },
   {
    "name": "app.newsmind/mcp",
@@ -1980,6 +1980,14 @@
    "hint": "Connect with just your own personal API key, with no OAuth grant. The key authenticates as you and is revocable in the app. (You can also add this URL as an OAu"
   },
   {
+   "name": "com.clautia/mcp",
+   "title": "Clautia",
+   "description": "Research, create, publish and measure social media from your agent.",
+   "url": "https://app.clautia.com/api/mcp",
+   "header": "Authorization",
+   "hint": "API key created in Clautia: Settings → Connect your AI."
+  },
+  {
    "name": "com.clerkfield/mcp",
    "title": "Clerkfield",
    "description": "Secretary of State business registration checks and UCC lien search for U.S. businesses.",
@@ -2190,7 +2198,7 @@
   {
    "name": "com.everyinfra/everyinfra",
    "title": "EveryInfra",
-   "description": "176 platforms (1,820 structured endpoints), 9 video transcript APIs & 17 AI search tools. $0.56/1K.",
+   "description": "182 platforms (1,844 structured APIs), 9 video transcripts & 17 AI search tools. From $0.56/1K.",
    "url": "https://api.everyinfra.com/mcp",
    "header": "Authorization",
    "hint": "Your EveryInfra API key as a Bearer token. Create one under API Keys at https://everyinfra.com/app?ref=d1-mcp-reg-b1. Listing tools works without it; calling a "
@@ -2546,6 +2554,14 @@
    "url": "https://iptorch.com/mcp",
    "header": "Authorization",
    "hint": "IPtorch key as a bearer token"
+  },
+  {
+   "name": "com.isawari/web-search",
+   "title": "Isawari Web Search",
+   "description": "Search the live web and read pages as clean text. 100 free searches, no card.",
+   "url": "https://api.isawari.com/mcp",
+   "header": "Authorization",
+   "hint": "Your Isawari API key. Get one free at https://isawari.com"
   },
   {
    "name": "com.japan-kyb/mcp",
@@ -3117,7 +3133,7 @@
   },
   {
    "name": "com.plainkitbin/pharma-and-research-data",
-   "title": null,
+   "title": "PlainKitBin pharma and research data",
    "description": "Recalls, drug data, NPI providers, bioactivity, and scholarly papers via Apify MCP.",
    "url": "https://mcp.apify.com?tools=plainkitbin/openfda-food-recalls,plainkitbin/dailymed-spl-labels,plainkitbin/rxnorm-ndc-identifiers,plainkitbin/pd-eu-recall,plainkitbin/openalex-works,plainkitbin/arxiv-papers,plainkitbin/opencitations-citations,plainkitbin/plos-one-open-articles,plainkitbin/canada-health-drug-products,plainkitbin/chembl-bioactivity-compounds,plainkitbin/crossref-works,plainkitbin/nppes-npi-provider-registry,plainkitbin/pubmed-research-articles,plainkitbin/pd-ny-nursing",
    "header": "Authorization",
@@ -3170,6 +3186,14 @@
    "url": "https://api.polesocietes.com/mcp",
    "header": "Authorization",
    "hint": "PoleSocietes API key, sent as a Bearer token. The free plan includes 100 searches per month."
+  },
+  {
+   "name": "com.posteriorlabs/ted",
+   "title": "Posterior Labs: defence, police and drone tenders",
+   "description": "Search public defence, police and drone tender notices from TED. Read-only. Free trial, no card.",
+   "url": "https://api.posteriorlabs.com/mcp",
+   "header": "Authorization",
+   "hint": "The word Bearer, a space and your key. Get a key at https://api.posteriorlabs.com/signup"
   },
   {
    "name": "com.postwardapp/postward",
@@ -3418,14 +3442,6 @@
    "url": "https://api.scrapebeaver.com/mcp",
    "header": "X-API-Key",
    "hint": "Your ScrapeBeaver API key. Free plan: 100 credits a month at scrapebeaver.com"
-  },
-  {
-   "name": "com.scrapemole/youtube",
-   "title": "ScrapeMole YouTube Data (via Apify)",
-   "description": "YouTube Shorts (transcripts, 5s hooks, minViews), comments, channels & search as JSON. No API key.",
-   "url": "https://mcp.apify.com/?tools=scrapemole/youtube-shorts-scraper,scrapemole/youtube-transcript-scraper,scrapemole/youtube-comments-scraper,scrapemole/youtube-channel-scraper,scrapemole/youtube-video-channel-scraper",
-   "header": "Authorization",
-   "hint": "Bearer <your Apify API token> (free Apify account; pay per result)"
   },
   {
    "name": "com.scrapingbee/mcp",
@@ -3900,6 +3916,14 @@
    "hint": "Bearer followed by your Hog API key (hog_...). Create one at tryhog.com, Settings > API keys."
   },
   {
+   "name": "com.tryxscout/hungary-data",
+   "title": "Hungarian company data, tenders and permits",
+   "description": "Look up Hungarian companies by tax number or postal code; find tenders, permits and mergers.",
+   "url": "https://tryxscout.com/api/v1/mcp",
+   "header": "Authorization",
+   "hint": "Bearer followed by your Scout API key. Create one at https://tryxscout.com/data-api"
+  },
+  {
    "name": "com.uapdrop/research-archive",
    "title": "UAPDrop Research Archive",
    "description": "Search declassified UAP/UFO government archives, geocoded sightings and cited entity profiles.",
@@ -4108,6 +4132,14 @@
    "hint": "Your Vector Panda API key, sent as: Bearer <api_key>. Create one at https://www.vectorpanda.com/dashboard."
   },
   {
+   "name": "com.vendo-ai/vendo-ai",
+   "title": "Vendo AI",
+   "description": "Vendo AI: buying-signal search, outreach campaigns, CRM and digital employees for sales.",
+   "url": "https://api.vendo-ai.com/mcp",
+   "header": "Authorization",
+   "hint": "Bearer token with your Vendo AI API key. Create one at app.vendo-ai.com under Settings -> API & MCP."
+  },
+  {
    "name": "com.verirouteintel/lookup",
    "title": null,
    "description": "Is this number safe to call or text right now? Live carrier, CNAM, spam and SMS checks for agents.",
@@ -4138,6 +4170,14 @@
    "url": "https://mcp.veycall.com",
    "header": "Authorization",
    "hint": "Bearer followed by your VeyCall API key (dashboard: Integrations > AI assistants)"
+  },
+  {
+   "name": "com.view-chat/view-chat",
+   "title": "ViewChat",
+   "description": "Monitor live AI chatbot chats, auto-redact secrets, and search logs from Claude Code or Cursor.",
+   "url": "https://api.view-chat.com/mcp",
+   "header": "Authorization",
+   "hint": "Bearer <VIEW_CHAT_TOKEN> from https://view-chat.com/admin"
   },
   {
    "name": "com.voicecape/voicecape",
@@ -4186,6 +4226,14 @@
    "url": "https://mcp.wenshucha.com/mcp",
    "header": "X-API-Key",
    "hint": "API key. Use wsc_demo_public for the free public test key (20 calls per IP per day), or get your own at https://www.wenshucha.com/pricing/"
+  },
+  {
+   "name": "com.whofinanced/equipment-leads",
+   "title": "Who Financed",
+   "description": "Public UCC equipment filings: who financed the machine, and which lender holds the paper.",
+   "url": "https://whofinanced.com/mcp",
+   "header": "Authorization",
+   "hint": "Bearer token using the Who Financed API key from https://whofinanced.com/billing."
   },
   {
    "name": "com.wolfloyee/mcp",
@@ -4954,6 +5002,14 @@
    "url": "https://mcp.apify.com/?tools=venture_ace/chatgpt-search-visibility",
    "header": "Authorization",
    "hint": "Bearer <your Apify API token>; usage is billed to your own Apify account"
+  },
+  {
+   "name": "dev.pages.mena-store-radar/ai-visibility-geo-auditor-mcp",
+   "title": null,
+   "description": "Audit AI search visibility: 12 AI crawlers, /llms.txt, JSON-LD schema & GEO fix packs.",
+   "url": "https://mohaned6--ai-visibility-geo-auditor-mcp.apify.actor/mcp",
+   "header": "Authorization",
+   "hint": "Apify API Bearer token (Bearer <APIFY_TOKEN>)"
   },
   {
    "name": "dev.pages.neatline-lookup/neatline-data",
@@ -6052,12 +6108,28 @@
    "hint": "Bearer token using an Engawa API key from https://engawahomes.com/account/api-keys (enter as: Bearer YOUR_API_KEY)."
   },
   {
+   "name": "io.github.austininseoul/psionic",
+   "title": "Psionic Memory",
+   "description": "Long-term memory for AI agents: retain, recall, search, reflect, and forget across sessions.",
+   "url": "https://cloud.psionic.sh/mcp",
+   "header": "Authorization",
+   "hint": "Bearer token for your Psionic Cloud vault"
+  },
+  {
    "name": "io.github.B2BHint/mcp-server",
    "title": "B2BHint",
    "description": "Search companies and officers, read company records, match lists. Sign in or use an API key.",
    "url": "https://b2bhint.com/api/mcp",
    "header": "Authorization",
    "hint": "Bearer <your B2BHint API key>. A free account includes a key: create the account at https://b2bhint.com/en/register, confirm the email, then copy the key from h"
+  },
+  {
+   "name": "io.github.baseantis/knoq",
+   "title": "Knoq",
+   "description": "Approval gate for agent sends, spends, and deletes routed through Knoq. No answer in 5 min blocks.",
+   "url": "https://getknoq.com/v1/mcp",
+   "header": "Authorization",
+   "hint": "Bearer plus the Knoq agent key"
   },
   {
    "name": "io.github.bch1212/mcp-grantiq",
@@ -6756,6 +6828,14 @@
    "hint": "Apify API token, for example 'Bearer <apify-api-token>'. A free Apify account is enough; DataRelay tools are priced per result."
   },
   {
+   "name": "io.github.dataroute-dev/dataroute-mcp",
+   "title": "DataRoute",
+   "description": "Unified public data MCP gateway: 20 live routes across Social, Sites, Web Capture, and Search.",
+   "url": "https://dataroute.dev/mcp",
+   "header": "Authorization",
+   "hint": "Bearer API key from https://dataroute.dev/keys (initialize and tools/list are open; tools/call requires a key)."
+  },
+  {
    "name": "io.github.DavidSirota/rollin-mcp-server",
    "title": null,
    "description": "Wheelchair accessibility scores for 101,000+ US venues. Search, filter and submit corrections.",
@@ -7298,14 +7378,6 @@
    "url": "https://fairfetch--keyword-research-mcp.apify.actor/mcp",
    "header": "Authorization",
    "hint": "Your Apify API token (this endpoint has no OAuth sign-in). Token: https://console.apify.com/settings/integrations"
-  },
-  {
-   "name": "io.github.fastlyy-ai/fastlyy",
-   "title": "Fastlyy Job Search & Auto-Apply",
-   "description": "Search jobs, pull your matched Fastlyy feed, draft answers, and track applications via MCP.",
-   "url": "https://api.fastlyy.com/api/v1/mcp",
-   "header": "Authorization",
-   "hint": "Bearer token using your Fastlyy MCP API key (e.g. 'Bearer fstl_...'). Get one at https://fastlyy.com/dashboard/mcp"
   },
   {
    "name": "io.github.fbmdata/maxstat-mcp",
@@ -8396,6 +8468,14 @@
    "hint": "Bearer followed by your AI key. Make one in Bionic Forms: click your name, then Your profile > AI tools."
   },
   {
+   "name": "io.github.myildiz87/edimind-edi-reference",
+   "title": "EdiMind: EDIFACT to SAP IDoc Mapping",
+   "description": "EDIFACT D.96A code lookup and typical SAP IDoc field mapping. Paid per answer, runs on Apify.",
+   "url": "https://myildiz87--edi-reference-mcp.apify.actor/mcp",
+   "header": "Authorization",
+   "hint": "Your own Apify API token. Usage is billed to your Apify account."
+  },
+  {
    "name": "io.github.nathandatatest/taskpred",
    "title": "Taskpred",
    "description": "Zero-dependency MIT MCP server for Taskpred issues, JQL search, PR risk, and LMSR forecasts.",
@@ -8566,7 +8646,7 @@
   {
    "name": "io.github.Olaverse-Labs/olaverse-mcp",
    "title": "Olaverse Lab",
-   "description": "Document extraction, decisions, language ID (608), diacritics, questions in 324 languages.",
+   "description": "Document extraction, decisions, language ID (608), diacritics, speech, questions and quizzes.",
    "url": "https://mcp.olaverselab.com/mcp",
    "header": "Authorization",
    "hint": "Bearer followed by your Olaverse API key (console.olaverselab.com)"
@@ -8674,14 +8754,6 @@
    "url": "https://mcp.apify.com/?tools=agent-ready/website-company-profile,agent-ready/company-jobs,agent-ready/website-contact-details,agent-ready/business-registry-check",
    "header": "Authorization",
    "hint": "Bearer token from your Apify account (Settings > API & Integrations). Pay per result from $0.0005 (current prices: https://fishpondtools.com/tools/); failures f"
-  },
-  {
-   "name": "io.github.pixelmanager-cloud/promptcade",
-   "title": "Promptcade",
-   "description": "Discover scanned AI agent skills with Ed25519 attestations and multilingual Search v2.4.",
-   "url": "https://api.promptcade.app/mcp",
-   "header": "Authorization",
-   "hint": "Bearer token with your Promptcade API key (250 free credits at https://promptcade.app/dashboard)"
   },
   {
    "name": "io.github.PLANIT-TECH/primamcp",
@@ -9012,6 +9084,46 @@
    "hint": "Bearer API token. Generate one at https://validatethat.io/dashboard/settings?tab=integrations."
   },
   {
+   "name": "io.github.samwang0420-code/askan-ecommerce",
+   "title": "ASKAN E-commerce MCP",
+   "description": "E-commerce product, offer, review, seller, category, and bestseller research.",
+   "url": "https://mcp.askan.top/ecommerce/mcp",
+   "header": "Authorization",
+   "hint": "ASKAN workspace API key (starts with m_)"
+  },
+  {
+   "name": "io.github.samwang0420-code/askan-knowledge",
+   "title": "ASKAN Knowledge & Data MCP",
+   "description": "Local business, property, jobs, software reviews, Trustpilot, and GitHub research.",
+   "url": "https://mcp.askan.top/knowledge/mcp",
+   "header": "Authorization",
+   "hint": "ASKAN workspace API key (starts with m_)"
+  },
+  {
+   "name": "io.github.samwang0420-code/askan-search",
+   "title": "ASKAN Search & SERP MCP",
+   "description": "Web and news search, trends, suggestions, images, videos, and webpage screenshots.",
+   "url": "https://mcp.askan.top/search/mcp",
+   "header": "Authorization",
+   "hint": "ASKAN workspace API key (starts with m_)"
+  },
+  {
+   "name": "io.github.samwang0420-code/askan-seo",
+   "title": "ASKAN SEO & GEO MCP",
+   "description": "SEO and GEO diagnostics: keywords, traffic, backlinks, competitors, and live AI answers.",
+   "url": "https://mcp.askan.top/seo/mcp",
+   "header": "Authorization",
+   "hint": "ASKAN workspace API key (starts with m_)"
+  },
+  {
+   "name": "io.github.samwang0420-code/askan-social",
+   "title": "ASKAN Social & Media MCP",
+   "description": "Social media profiles, posts, comments, creators, trends, and live-stream research.",
+   "url": "https://mcp.askan.top/social/mcp",
+   "header": "Authorization",
+   "hint": "ASKAN workspace API key (starts with m_)"
+  },
+  {
    "name": "io.github.SamYatesSmith/tru8",
    "title": "Tru8 Evidence Research",
    "description": "Source-traced evidence research for AI agents. We organise the evidence; you decide.",
@@ -9030,7 +9142,7 @@
   {
    "name": "io.github.sandbaseai/cli",
    "title": "SandBase",
-   "description": "Search 3,900+ models and APIs, inspect prices and run tasks through SandBase MCP.",
+   "description": "Search 5,200+ models and APIs, inspect prices and run tasks through SandBase MCP.",
    "url": "https://api.sandbase.ai/v1/mcp",
    "header": "Authorization",
    "hint": "Bearer credential issued by the SandBase browser sign-in flow"
@@ -9556,6 +9668,14 @@
    "hint": "Bearer <your Tracetify API key> — create one at https://tracetify.com/dashboard/ai"
   },
   {
+   "name": "io.github.transcriptfeed/transcriptfeed-mcp",
+   "title": "TranscriptFeed",
+   "description": "YouTube transcripts, batch RAG chunking, metadata, RSS, search, playlists & comments MCP server.",
+   "url": "https://transcriptfeed.com/mcp",
+   "header": "Authorization",
+   "hint": "Bearer tf_... API key from https://transcriptfeed.com/sign-up. X-API-Key is also accepted."
+  },
+  {
    "name": "io.github.tsingniao666/nettree-public",
    "title": "NetTree Public",
    "description": "Read-only link-destination catalog for agents: search, get, and suggest public fit.",
@@ -9570,6 +9690,14 @@
    "url": "https://unbearable-dev--hu-postcode-validator.apify.actor/mcp",
    "header": "Authorization",
    "hint": "Apify API token. Format: 'Bearer <YOUR_APIFY_TOKEN>'. Get yours at https://console.apify.com/account/integrations"
+  },
+  {
+   "name": "io.github.upvotepulse/upvotepulse-mcp",
+   "title": "UpvotePulse",
+   "description": "Read-only Reddit public data MCP: subreddit posts, search, comments, profiles, and monitors.",
+   "url": "https://upvotepulse.com/mcp",
+   "header": "Authorization",
+   "hint": "Bearer up_... API key from https://upvotepulse.com/sign-up"
   },
   {
    "name": "io.github.Vaquill-AI/canlii-mcp",
@@ -9960,6 +10088,14 @@
    "title": "Greenhouse Jobs Scraper & Global Careers MCP Server",
    "description": "5,642 live Greenhouse boards (191K+ jobs), multi-zone pay, ?questions=true, LinkedIn/YC/SEC.",
    "url": "https://spiky-closet--greenhouse-jobs-scraper.apify.actor/mcp",
+   "header": "Authorization",
+   "hint": "Apify Bearer token (format: Bearer <YOUR_APIFY_TOKEN>)"
+  },
+  {
+   "name": "io.github.yun87457-web/linkedin-ad-library-mcp",
+   "title": "LinkedIn Ad Library Scraper & Ads API MCP Server",
+   "description": "Cookie-free LinkedIn Ad Library search, EU DSA reach, targeting, MP4 videos & Employer Brand ads.",
+   "url": "https://spiky-closet--linkedin-ad-library-scraper.apify.actor/mcp",
    "header": "Authorization",
    "hint": "Apify Bearer token (format: Bearer <YOUR_APIFY_TOKEN>)"
   },
@@ -10660,14 +10796,6 @@
    "hint": "Bearer agent token (self-service via cantonmarket.org/agents.md)"
   },
   {
-   "name": "org.digital-asset-mart/onchain-watch",
-   "title": "OnChain Watch",
-   "description": "Crypto prices, gas and stablecoin depeg watches. Free key: digital-asset-mart.org/docs",
-   "url": "https://digital-asset-mart.org/mcp",
-   "header": "Authorization",
-   "hint": "Free API key by email code at https://digital-asset-mart.org/docs#get-access"
-  },
-  {
    "name": "org.duckdns.gregswarm.api/open-data",
    "title": "Open data: clinical trials, EU tenders, companies, fuel prices",
    "description": "Official open data as JSON: clinical trials, EU tenders, papers, apps, French firms, fuel, domains.",
@@ -10900,6 +11028,14 @@
    "hint": "Get a free key at https://scoutferry-ai-pilot.nuttyheron52.chatgpt.site/"
   },
   {
+   "name": "site.chatgpt.sirhemlock.jobbatch/job-batch",
+   "title": "JobBatch | Job board feeds and hiring data",
+   "description": "Search jobs by role and location. Export daily job feeds or live Greenhouse and Lever descriptions.",
+   "url": "https://mcp.apify.com/?tools=obliging_marshland/job-batch",
+   "header": "Authorization",
+   "hint": "Bearer <Apify API token>. Daily search costs $0.009 per matching board exported. Live watchlists cost $0.009 per nonempty board checked."
+  },
+  {
    "name": "site.chatgpt.sirhemlock.jobbatch/trend-batch",
    "title": "TrendBatch | Compare Google Trends by country",
    "description": "Track trending Google searches across 12 countries.",
@@ -11114,6 +11250,14 @@
    "url": "https://api.comparand.xyz/mcp",
    "header": "Authorization",
    "hint": "Bearer followed by your Comparand API key (get one at https://comparand.xyz/pricing, from $5)"
+  },
+  {
+   "name": "xyz.jargonaut/company-dictionary",
+   "title": "Jargonaut",
+   "description": "Look up your company's own terms and acronyms. Read-only. Needs a Jargonaut Business workspace.",
+   "url": "https://vtkqbblhnhxtloafvtrd.supabase.co/functions/v1/mcp",
+   "header": "Authorization",
+   "hint": "Bearer followed by an API token from Organization Settings > API in Jargonaut"
   },
   {
    "name": "xyz.oriane/oriane",
