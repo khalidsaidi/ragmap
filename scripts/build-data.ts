@@ -300,7 +300,13 @@ async function main() {
   if (needLabel.length && process.env.ANTHROPIC_API_KEY) {
     for (let i = 0; i < needLabel.length; i += 25) {
       const batch = needLabel.slice(i, i + 25);
-      const result = await labelWithClaude(batch);
+      // One bad reply must not stop the day's list: try the batch again, then leave it for tomorrow.
+      const result = await labelWithClaude(batch)
+        .catch(() => labelWithClaude(batch))
+        .catch((err) => {
+          console.warn(`labelling skipped for ${batch.length} servers: ${(err as Error).message.slice(0, 160)}`);
+          return new Map<string, Omit<Label, 'hash' | 'by'>>();
+        });
       for (const p of batch) {
         const l = result.get(p.server.name);
         if (l) labels[p.server.name] = { hash: labelHash(p), ...l, by: MODEL };
