@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-31T14:32:43.522Z",
+ "generatedAt": "2027-01-01T14:58:25.299Z",
  "source": "https://registry.modelcontextprotocol.io",
- "count": 1452,
+ "count": 1458,
  "servers": [
   {
    "name": "ae.waggle/fenlight",
@@ -442,14 +442,6 @@
    "url": "https://proven-decisions.ai/mcp",
    "header": "Authorization",
    "hint": "Bearer <your API key> (Standard or Pro plan; create one under Settings, API keys)"
-  },
-  {
-   "name": "ai.rejstrik/mcp",
-   "title": "Rejstřík AI",
-   "description": "Czech company registry: search, profiles, relationships, status and evidence by ICO.",
-   "url": "https://rejstrik.ai/mcp",
-   "header": "Authorization",
-   "hint": "Bearer token: an API key from https://rejstrik.ai/developers/keys, or an OAuth access token. Send as: Authorization: Bearer <token>."
   },
   {
    "name": "ai.reka/mcp",
@@ -1034,6 +1026,14 @@
    "url": "https://holdsup.app/mcp",
    "header": "Authorization",
    "hint": "Bearer hu_live_... key from https://holdsup.app/developers"
+  },
+  {
+   "name": "app.hujja/hujja",
+   "title": "Hujja",
+   "description": "Multilingual semantic hadith search, takhrij, wording comparison and translations with sources.",
+   "url": "https://mcp.hujja.app/mcp/key",
+   "header": "X-API-Key",
+   "hint": "Personal API key from My Account on hujja.app"
   },
   {
    "name": "app.ideacard/cards",
@@ -1756,6 +1756,14 @@
    "hint": "API key from the Tilek dashboard. Free tier, no card needed."
   },
   {
+   "name": "com.aithatsee/utah",
+   "title": "Utah MCP Server",
+   "description": "Streamable HTTP MCP for Utah models, web search, browser, cloud computer, and REA.",
+   "url": "https://aithatsee.com/utah/mcp",
+   "header": "Authorization",
+   "hint": "Bearer Utah API key from aithatsee.com/docs"
+  },
+  {
    "name": "com.alignmentapps/dns-dmarc-watch",
    "title": "DNS & DMARC Watch",
    "description": "Audit SPF 10-lookup limits, DMARC policies, DKIM selectors, CAA rules, and DNS drift.",
@@ -2262,7 +2270,7 @@
   {
    "name": "com.everyinfra/everyinfra",
    "title": "EveryInfra",
-   "description": "184 platforms (1,913 structured APIs), 9 video transcripts & 17 AI search tools. From $0.56/1K.",
+   "description": "184 platforms (1,914 structured APIs), 9 video transcripts & 17 AI search tools. From $0.56/1K.",
    "url": "https://api.everyinfra.com/mcp",
    "header": "Authorization",
    "hint": "Your EveryInfra API key as a Bearer token. Create one under API Keys at https://everyinfra.com/app?ref=d1-mcp-reg-b1. Listing tools works without it; calling a "
@@ -2986,14 +2994,6 @@
    "url": "https://console.meorvo.com/mcp/",
    "header": "Authorization",
    "hint": null
-  },
-  {
-   "name": "com.metadani/tender-radar",
-   "title": "Metadani Tender Radar",
-   "description": "Search public tenders from Ukraine (Prozorro), the EU's TED and national portals in one format.",
-   "url": "https://metadani.com/v1/mcp",
-   "header": "Authorization",
-   "hint": "Bearer token with your Metadani API key: Bearer rdr_live_… (get a key at https://metadani.com/en/developers)"
   },
   {
    "name": "com.mintspread/usaspending-contracts-radar",
@@ -8132,6 +8132,38 @@
    "hint": "Bearer API key (kica_live_…) or OAuth access token"
   },
   {
+   "name": "io.github.kkhomej33-netizen/google-ads-transparency-mcp",
+   "title": "Google Ads Transparency MCP",
+   "description": "Search Google Ads Transparency creatives, EU DSA impressions, and landing pages via Apify Standby.",
+   "url": "https://kkhome--google-ads-transparency-scraper.apify.actor/mcp",
+   "header": "Authorization",
+   "hint": "Apify API token sent as a Bearer token (console.apify.com > Settings > API & Integrations)."
+  },
+  {
+   "name": "io.github.kkhomej33-netizen/unified-ats-jobs-mcp",
+   "title": "Multi-ATS Jobs Scraper MCP (7 Boards)",
+   "description": "Search 780K+ active jobs across 4,064 employers on Workday, Greenhouse, Ashby, and Lever via Apify.",
+   "url": "https://kkhome--unified-ats-jobs.apify.actor/mcp",
+   "header": "Authorization",
+   "hint": "Apify API token sent as a Bearer token (console.apify.com > Settings > API & Integrations)."
+  },
+  {
+   "name": "io.github.kkhomej33-netizen/workday-jobs-mcp",
+   "title": "Fortune 500 Workday Jobs MCP",
+   "description": "Search 554K+ jobs across 1,514 Fortune 500 Workday portals with salary and tech signals via Apify.",
+   "url": "https://kkhome--workday-jobs-scraper.apify.actor/mcp",
+   "header": "Authorization",
+   "hint": "Apify API token sent as a Bearer token (console.apify.com > Settings > API & Integrations)."
+  },
+  {
+   "name": "io.github.kkhomej33-netizen/yc-startup-leads-mcp",
+   "title": "Y Combinator Startup & Founder Leads MCP",
+   "description": "Search 6,400+ Y Combinator startups with public emails, ATS boards, and tech signals via Apify.",
+   "url": "https://kkhome--yc-startup-founder-leads.apify.actor/mcp",
+   "header": "Authorization",
+   "hint": "Apify API token sent as a Bearer token (console.apify.com > Settings > API & Integrations)."
+  },
+  {
    "name": "io.github.KonstantinStarovoytov/agent-docs",
    "title": "Agent Docs",
    "description": "Claude Code, Cursor, Codex, MCP docs. Needs X-Cohere-Api-Key header, free at dashboard.cohere.com",
@@ -11140,6 +11172,14 @@
    "hint": "Required: Bearer rk_... API key from https://redai.pl/en/search. Paid: 0.1 USD per 1000 queries, first 1000 queries a day per key included."
   },
   {
+   "name": "pro.itseo/mcp",
+   "title": "ITSEO SEO & Search Analytics MCP",
+   "description": "48 SEO tools via Remote MCP: Site Auditor, Rank Tracker, SERP, Backlinks, Wordstat & GEO Auditor.",
+   "url": "https://itseo.pro/api/v1/mcp",
+   "header": "Authorization",
+   "hint": "ITSEO API Bearer token (Bearer <token>) from https://itseo.pro/account/api"
+  },
+  {
    "name": "pro.logobaker/connector",
    "title": "Logobaker",
    "description": "Search logos, browse feeds and blogs, check your stats — from your AI chat.",
@@ -11154,6 +11194,14 @@
    "url": "https://playbook-mcp.plainsight.pro/mcp",
    "header": "Authorization",
    "hint": "Bearer token from https://playbook-mcp.plainsight.pro/authorize"
+  },
+  {
+   "name": "pro.skillmd/skillmd",
+   "title": "Skillmd",
+   "description": "Search 1,800+ agent skills (SKILL.md) and load them into Claude Code, Codex, Cursor and more.",
+   "url": "https://skillmd.pro/api/mcp",
+   "header": "Authorization",
+   "hint": "Your Skillmd API key: Bearer skmd_… Create one at https://skillmd.pro/app/api-keys"
   },
   {
    "name": "pro.tvarka/due-diligence",
