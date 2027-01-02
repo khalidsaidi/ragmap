@@ -1,7 +1,7 @@
 {
- "generatedAt": "2027-01-01T15:18:43.167Z",
+ "generatedAt": "2027-01-02T14:05:03.044Z",
  "source": "https://models.dev/api.json",
- "count": 238,
+ "count": 239,
  "providers": [
   {
    "id": "anthropic",
@@ -1892,6 +1892,11 @@
      "id": "gpt-6.3-astra",
      "name": "GPT-6.3 Astra",
      "released": "2026-12-11"
+    },
+    {
+     "id": "muse-ember-1.1",
+     "name": "Muse Ember 1.1",
+     "released": "2026-12-08"
     },
     {
      "id": "us.amazon.ergo-1.0",
@@ -4035,14 +4040,14 @@
    ],
    "models": [
     {
+     "id": "Hy4.1-flash",
+     "name": "Hy4.1 flash",
+     "released": "2026-12-24"
+    },
+    {
      "id": "Qwen4-35B-A3B",
      "name": "Qwen4 35B-A3B",
      "released": "2026-12-04"
-    },
-    {
-     "id": "Hy4-flash",
-     "name": "Hy4 flash",
-     "released": "2026-11-16"
     },
     {
      "id": "DeepSeek-V4.1-Flash",
@@ -11575,7 +11580,7 @@
     },
     {
      "id": "moonshotai/kimi-k3.2-flash",
-     "name": "MoonshotAI: Kimi K3.2 Flash (new)",
+     "name": "MoonshotAI: Kimi K3.2 Flash",
      "released": "2026-12-22"
     },
     {
@@ -13424,6 +13429,11 @@
    ],
    "models": [
     {
+     "id": "synth-2.6-flash-r",
+     "name": "Synth 2.6 Flash R",
+     "released": "2027-01-01"
+    },
+    {
      "id": "qwen/qwen4-35b-a3b-fp8-abliterated",
      "name": "Qwen4 35B A3B FP8 Abliterated",
      "released": "2026-12-31"
@@ -13456,21 +13466,6 @@
     {
      "id": "openuncensored/deepseek-rsi:thinking",
      "name": "DeepSeek-RSI (Thinking)",
-     "released": "2026-12-30"
-    },
-    {
-     "id": "openuncensored/inkling-2-mini-uncensored",
-     "name": "Inkling 2 Mini Uncensored (non-TEE)",
-     "released": "2026-12-30"
-    },
-    {
-     "id": "openuncensored/inkling-2-small-uncensored",
-     "name": "Inkling 2 Small Uncensored",
-     "released": "2026-12-30"
-    },
-    {
-     "id": "openuncensored/kimi-k3.1-pro-uncensored",
-     "name": "Kimi K3.1 Pro Uncensored (OpenUncensored)",
      "released": "2026-12-30"
     },
     {
@@ -13822,6 +13817,16 @@
      "id": "thinkingmachines/inkling-2-mini",
      "name": "Inkling 2 Mini",
      "released": "2026-11-20"
+    },
+    {
+     "id": "inclusionai/lingsante-3.1-air-vl",
+     "name": "LingSante 3.1 Air VL",
+     "released": "2026-11-19"
+    },
+    {
+     "id": "google/gemini-4-neon",
+     "name": "Gemini 4 Neon",
+     "released": "2026-11-18"
     }
    ]
   },
@@ -20376,6 +20381,42 @@
      "id": "text-standard",
      "name": "Text Standard",
      "released": "2026-02-26"
+    }
+   ]
+  },
+  {
+   "id": "therouter",
+   "name": "TheRouter",
+   "baseUrl": "https://api.therouter.ai/v1",
+   "keysUrl": "https://therouter.ai/docs/quickstart/",
+   "env": [
+    "THEROUTER_API_KEY"
+   ],
+   "models": [
+    {
+     "id": "openai/gpt-5.5",
+     "name": "GPT-5.5",
+     "released": "2026-04-23"
+    },
+    {
+     "id": "anthropic/claude-opus-4.7",
+     "name": "Claude Opus 4.7",
+     "released": "2026-04-16"
+    },
+    {
+     "id": "openai/gpt-5.4",
+     "name": "GPT-5.4",
+     "released": "2026-03-05"
+    },
+    {
+     "id": "anthropic/claude-sonnet-4.6",
+     "name": "Claude Sonnet 4.6",
+     "released": "2026-02-17"
+    },
+    {
+     "id": "anthropic/claude-opus-4.6",
+     "name": "Claude Opus 4.6",
+     "released": "2026-02-05"
     }
    ]
   },

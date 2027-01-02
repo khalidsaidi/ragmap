@@ -1,7 +1,7 @@
 {
- "generatedAt": "2027-01-01T14:58:25.299Z",
+ "generatedAt": "2027-01-02T13:44:52.280Z",
  "source": "https://registry.modelcontextprotocol.io",
- "count": 1458,
+ "count": 1461,
  "servers": [
   {
    "name": "ae.waggle/fenlight",
@@ -234,6 +234,14 @@
    "url": "https://dibri.ai/mcp",
    "header": "Authorization",
    "hint": "Your Dibri agent token, as 'Bearer <token>'. Create one free at https://dibri.ai (Agents → New agent)."
+  },
+  {
+   "name": "ai.discoverlayer/discovery",
+   "title": "DiscoverLayer Discovery",
+   "description": "Read-only MCP search of approved DiscoverLayer product profiles.",
+   "url": "https://discoverlayer.ai/mcp",
+   "header": "Authorization",
+   "hint": "DiscoverLayer API key sent as Bearer ilk_..."
   },
   {
    "name": "ai.dos/law",
@@ -1244,6 +1252,14 @@
    "hint": "WorldEye API key (starts with wek_) as a bearer token. Create a free key at https://worldeye.app/settings/api-keys"
   },
   {
+   "name": "biz.aivis/cite-ledger",
+   "title": "AiVIS Cite Ledger",
+   "description": "Audits how ready a web page is to be cited by AI answers. Free plan 3 audits a month. Paid from $15.",
+   "url": "https://api.aivis.biz/api/mcp",
+   "header": "Authorization",
+   "hint": "AiVIS API key sent as Bearer avis_*"
+  },
+  {
    "name": "biz.icecat/mcp",
    "title": "Icecat",
    "description": "Retrieve product specifications and technical details from Icecat's database",
@@ -1474,6 +1490,14 @@
    "url": "https://api.gleanit.co/api/mcp",
    "header": "Authorization",
    "hint": "Bearer token: OAuth access token (recommended) or glean_ API key from Settings → MCP"
+  },
+  {
+   "name": "co.herakraft.neon.api/neontools-api",
+   "title": "NeonTools API — Public Tenders & 11 MCP Tools",
+   "description": "UK/EU/US/BR public tender search + 11 MCP tools (PDF, web, news, crypto, audio); $19 Docker kit.",
+   "url": "https://glama.ai/endpoints/openapi/vlcyi0kygz/mcp",
+   "header": "Authorization",
+   "hint": "Bearer followed by your Glama key for NeonTools API"
   },
   {
    "name": "co.immit/dictionary",
@@ -2270,10 +2294,10 @@
   {
    "name": "com.everyinfra/everyinfra",
    "title": "EveryInfra",
-   "description": "184 platforms (1,914 structured APIs), 9 video transcripts & 17 AI search tools. From $0.56/1K.",
+   "description": "Read-only HTTPS MCP (9/10 readOnly): 184 platforms, 1,914 APIs & 17 AI search. USD from $0.56/1K.",
    "url": "https://api.everyinfra.com/mcp",
    "header": "Authorization",
-   "hint": "Your EveryInfra API key as a Bearer token. Create one under API Keys at https://everyinfra.com/app?ref=d1-mcp-reg-b1. Listing tools works without it; calling a "
+   "hint": "Bearer token for EveryInfra API calls (failed synchronous calls are not charged; balance from $10 never expires). Get an instant key at https://everyinfra.com/e"
   },
   {
    "name": "com.eveses/eveses",
@@ -3798,7 +3822,7 @@
   {
    "name": "com.thejobsapi/jobs",
    "title": "The Jobs API",
-   "description": "Search jobs in the US, Canada, the UK, Australia and Germany. Get job details and application links.",
+   "description": "Search jobs across 59 countries, compare employer requirements and explore regional hiring trends.",
    "url": "https://api.thejobsapi.com/mcp",
    "header": "X-API-Key",
    "hint": "Your The Jobs API key from https://thejobsapi.com"
@@ -4298,6 +4322,14 @@
    "url": "https://api.vviinn.com/mcp",
    "header": "Authorization",
    "hint": "Bearer <jwt> (read-only token) or Basic <…> (site credentials). Issued in your vviinn site settings."
+  },
+  {
+   "name": "com.wagglet/wagglet",
+   "title": "Wagglet task tracker for people and AI agents",
+   "description": "Search notes and meeting transcripts, draft tickets from requests and deliver work for review.",
+   "url": "https://wagglet.com/api/mcp",
+   "header": "Authorization",
+   "hint": null
   },
   {
    "name": "com.waimaozu/waimaozu-crm",
@@ -5596,14 +5628,6 @@
    "hint": "Bearer followed by your Antaeus API key with decisions:create scope."
   },
   {
-   "name": "io.apidirect/api-direct",
-   "title": "API Direct",
-   "description": "Search social media, reviews, app stores, jobs and news: LinkedIn, X, Reddit, Yelp, G2, Crunchbase.",
-   "url": "https://apidirect.io/mcp",
-   "header": "X-API-Key",
-   "hint": "Your API Direct API key. Sign up at https://apidirect.io to get one."
-  },
-  {
    "name": "io.apitube/news",
    "title": "APITube News",
    "description": "Real-time news search across 500,000+ sources in 60+ languages with sentiment and entities.",
@@ -6312,6 +6336,14 @@
    "title": "Anime & Manga Scraper for AniList: Scores, Genres, Studios",
    "description": "Search AniList anime and manga by title, season or genre: scores, genres, studios, dates.",
    "url": "https://mcp.apify.com/?tools=benthepythondev/anilist-anime-scraper",
+   "header": "Authorization",
+   "hint": "Apify API token, for example 'Bearer <apify-api-token>'"
+  },
+  {
+   "name": "io.github.benthepythondev00/apec-jobs-scraper",
+   "title": "APEC Jobs Scraper - French Executive Jobs",
+   "description": "Search executive jobs on APEC France with salary, contract and telework via Apify.",
+   "url": "https://mcp.apify.com/?actors=benthepythondev/apec-jobs-scraper",
    "header": "Authorization",
    "hint": "Apify API token, for example 'Bearer <apify-api-token>'"
   },
@@ -7132,6 +7164,22 @@
    "hint": "Bearer token"
   },
   {
+   "name": "io.github.diyqiao/domain-geo-dns-intel-mcp",
+   "title": "Domain RDAP & GEO Intel MCP",
+   "description": "Batch RDAP expiry lookup, Cloudflare DoH DNS, AI/GEO readiness audit, and Wayback history.",
+   "url": "https://breathtaking-tourist--domain-geo-dns-intel-mcp.apify.actor/mcp",
+   "header": "Authorization",
+   "hint": "Your Apify API token formatted as 'Bearer <apify-api-token>'"
+  },
+  {
+   "name": "io.github.diyqiao/sec-edgar-filings-mcp",
+   "title": "SEC EDGAR Filings MCP",
+   "description": "SEC company CIK lookup, recent 10-K/10-Q/8-K filings, and US GAAP XBRL financial metrics.",
+   "url": "https://breathtaking-tourist--sec-edgar-filings-mcp.apify.actor/mcp",
+   "header": "Authorization",
+   "hint": "Your Apify API token formatted as 'Bearer <apify-api-token>'"
+  },
+  {
    "name": "io.github.dmae97/adaptorch-mcp",
    "title": "AdaptOrch",
    "description": "Hosted review records for AI coding agent changes: inputs, outputs, checks, open questions.",
@@ -7521,7 +7569,7 @@
    "description": "2-col academic/invoice PDF de-interleaving, citations/DOIs, JSON/CSV tables & semantic RAG chunks.",
    "url": "https://everlasting-card--pdf-to-markdown-tables-mcp.apify.actor/mcp",
    "header": "Authorization",
-   "hint": "Apify API token sent as a Bearer token (console.apify.com > Settings > API & Integrations). Agents without an account can buy prepaid x402/MPP/Skyfire tokens at"
+   "hint": "Optional fallback Bearer token for headless/CI or x402/MPP agents (https://agi.apify.com). Interactive IDE/desktop clients use remotes[0] zero-token OAuth 2.1 ("
   },
   {
    "name": "io.github.exla-ai/libra-logs-mcp",
@@ -8396,6 +8444,14 @@
    "hint": "Your refetch.cloud API key (starts with ftch_). Get one free at https://www.refetch.cloud/console"
   },
   {
+   "name": "io.github.lucas-debize/sec-edgar-intelligence-mcp",
+   "title": "SEC EDGAR Financial & Filings Intelligence MCP",
+   "description": "SEC EDGAR MCP for 4-year XBRL financials, Form D funding, Form 4 insider & full-text search.",
+   "url": "https://lucas-dbz--sec-edgar-intelligence-mcp.apify.actor/mcp",
+   "header": "Authorization",
+   "hint": "Apify API token formatted as 'Bearer <APIFY_TOKEN>'"
+  },
+  {
    "name": "io.github.lucaspissaia/company-registry-lookup",
    "title": "Company Registry Lookup: UK and LEI",
    "description": "UK Companies House and LEI lookup, name matching, weekly changes. Legal persons only.",
@@ -8442,6 +8498,14 @@
    "url": "https://api.casenode.ai/mcp",
    "header": "X-API-Key",
    "hint": "Free key: sign up at casenode.ai/api/signup → Dashboard → API keys (prefix cng_). Send as X-API-Key header."
+  },
+  {
+   "name": "io.github.lxoklee-a11y/caprounds",
+   "title": "CapRounds",
+   "description": "Read website feedback pins and export Markdown on the free tier. https://caprounds.com/docs/mcp",
+   "url": "https://api.caprounds.com/api/mcp",
+   "header": "Authorization",
+   "hint": "Enter Bearer followed by a space and your project MCP token. See https://caprounds.com/docs/mcp"
   },
   {
    "name": "io.github.lyf-wxy/spomory",
@@ -10268,6 +10332,14 @@
    "hint": "Worklist API key (dashboard > Settings > Agents and API). Format: Bearer wl_..."
   },
   {
+   "name": "io.github.worknote-it/sap-abap-st22-dump-mcp",
+   "title": "SAP ABAP ST22 Dump Diagnostics MCP — Runtime Error Reference",
+   "description": "SAP ABAP ST22 dump diagnostics: 45 runtime errors, causes and ABAP fix patterns.",
+   "url": "https://mcp.apify.com/?actors=worknote-it/sap-abap-st22-dump-mcp",
+   "header": "Authorization",
+   "hint": "Your Apify API token, sent as a Bearer token (console.apify.com > Settings > API & Integrations). Runs bill to your Apify account."
+  },
+  {
    "name": "io.github.wrenlore/wrenlore",
    "title": "WrenLore",
    "description": "Self-hosted wiki with permission-scoped search, reading and revision-safe editing for MCP agents.",
@@ -10314,14 +10386,6 @@
    "url": "https://api.carmotif.com/mcp",
    "header": "Authorization",
    "hint": "Bearer CARMOTIF API key created in account settings."
-  },
-  {
-   "name": "io.github.xiaoxihexiaoyu/everyinfra",
-   "title": "EveryInfra",
-   "description": "156 platforms (1,595 structured endpoints), 9 video transcript APIs & 17 search tools. $0.56/1K.",
-   "url": "https://api.everyinfra.com/mcp",
-   "header": "Authorization",
-   "hint": "Your EveryInfra API key as a Bearer token. Create one under API Keys at https://everyinfra.com/app?ref=d1-mcp-reg-b1. Listing tools works without it; calling a "
   },
   {
    "name": "io.github.XieWxx/maxhub-social-data",
@@ -10404,38 +10468,6 @@
    "hint": "Bearer <APIFY_TOKEN> from Apify Console (https://console.apify.com/settings/integrations)"
   },
   {
-   "name": "io.github.yun87457-web/greenhouse-jobs-scraper-mcp",
-   "title": "Greenhouse Jobs Scraper & Global Careers MCP Server",
-   "description": "5,642 live Greenhouse boards (191K+ jobs), multi-zone pay, ?questions=true, LinkedIn/YC/SEC.",
-   "url": "https://spiky-closet--greenhouse-jobs-scraper.apify.actor/mcp",
-   "header": "Authorization",
-   "hint": "Apify Bearer token (format: Bearer <YOUR_APIFY_TOKEN>)"
-  },
-  {
-   "name": "io.github.yun87457-web/linkedin-ad-library-mcp",
-   "title": "LinkedIn Ad Library Scraper & Ads API MCP Server",
-   "description": "Cookie-free LinkedIn Ad Library search, EU DSA reach, targeting, MP4 videos & Employer Brand ads.",
-   "url": "https://spiky-closet--linkedin-ad-library-scraper.apify.actor/mcp",
-   "header": "Authorization",
-   "hint": "Apify Bearer token (format: Bearer <YOUR_APIFY_TOKEN>)"
-  },
-  {
-   "name": "io.github.yun87457-web/linkedin-jobs-scraper-mcp",
-   "title": "LinkedIn Jobs Scraper & ATS Ghost-Job Verifier MCP Server",
-   "description": "Cookie-free LinkedIn jobs search, 13,000+ board 4-ATS ghost-job check & direct apply URLs.",
-   "url": "https://spiky-closet--linkedin-jobs-scraper.apify.actor/mcp",
-   "header": "Authorization",
-   "hint": "Apify Bearer token (format: Bearer <YOUR_APIFY_TOKEN>)"
-  },
-  {
-   "name": "io.github.yun87457-web/sec-edgar-funding-insider-mcp",
-   "title": "FilingSignal 13-Tool SEC EDGAR Financial & Filings MCP Server",
-   "description": "13-tool SEC EDGAR MCP: 10-K/Q, RAG sections, YoY Risk Diff, XBRL, Form D/4/8-K, 13D/13F.",
-   "url": "https://spiky-closet--sec-funding-insider-mcp.apify.actor/mcp",
-   "header": "Authorization",
-   "hint": "Apify Bearer token (Bearer <YOUR_APIFY_TOKEN>)"
-  },
-  {
    "name": "io.github.ZAKRIAZ/linkedin-indeed-glassdoor-jobs",
    "title": "LinkedIn, Indeed & Glassdoor Jobs Scraper (via Apify MCP)",
    "description": "Search LinkedIn, Indeed, Glassdoor and 8 more job boards in one call; one deduplicated row per job.",
@@ -10514,6 +10546,14 @@
    "url": "https://api.howtoromania.io/mcp",
    "header": "Authorization",
    "hint": "Bearer <api_key>. Get a free key: POST https://api.howtoromania.io/v1/keys {\"email\":\"you@example.com\"}"
+  },
+  {
+   "name": "io.hyjobs/job-postings",
+   "title": "HyJobs: European job postings",
+   "description": "Search live job postings in 11 European countries by keyword, country, sector, contract or remote.",
+   "url": "https://api.hyjobs.io/mcp",
+   "header": "X-API-Key",
+   "hint": "Your HyJobs API key, free at https://hyjobs.io/signup"
   },
   {
    "name": "io.ioswarm/swarmio",
@@ -10778,22 +10818,6 @@
    "url": "https://api.klisten.co.kr/mcp/toolrank",
    "header": "Authorization",
    "hint": "Bearer YOUR_KLISTEN_API_KEY. Use your own product-scoped customer key."
-  },
-  {
-   "name": "kr.eocpa/myfss",
-   "title": "MyFSS",
-   "description": "Full-text search over FSS/FSC accounting supervision documents for Korean accounting professionals",
-   "url": "https://myfss.eocpa.kr/mcp",
-   "header": "x-eocpa-token",
-   "hint": "eocpa token (https://eocpa.kr/token) — shared across MyDART·MyKIFRS·MyFSS. Required for tool calls; discovery (tools/list) works without it."
-  },
-  {
-   "name": "kr.eocpa/mykifrs",
-   "title": "MyKIFRS",
-   "description": "Full-text search over K-IFRS/K-GAAP standards, Q&A and KASB/KICPA material for Korean accountants",
-   "url": "https://mykifrs.eocpa.kr/mcp",
-   "header": "x-eocpa-token",
-   "hint": "eocpa token (https://eocpa.kr/token) — shared across MyDART·MyKIFRS·MyFSS. Required for tool calls; discovery (tools/list) works without it."
   },
   {
    "name": "kr.wandsol/patent-search",
@@ -11166,10 +11190,10 @@
   {
    "name": "pl.redai/search",
    "title": "redAi Web Search API",
-   "description": "Low-cost European web search for AI: businesses and websites in 12 countries, REST and MCP.",
+   "description": "Low-cost European web search for AI: businesses and websites in 26 countries, REST and MCP.",
    "url": "https://search.redai.pl/mcp",
    "header": "Authorization",
-   "hint": "Required: Bearer rk_... API key from https://redai.pl/en/search. Paid: 0.1 USD per 1000 queries, first 1000 queries a day per key included."
+   "hint": "Required: Bearer rk_... API key from https://redai.pl/en/search. Paid: 0.1 USD per 1000 queries, first 30 queries a day per person included."
   },
   {
    "name": "pro.itseo/mcp",
